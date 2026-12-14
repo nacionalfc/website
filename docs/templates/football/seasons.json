@@ -1,0 +1,9 @@
+[
+  {
+    "seasonId": "__FILL_IN_YEAR_ID__",
+    "name": "__FILL_IN_SEASON_NAME__",
+    "startDate": null,
+    "endDate": null,
+    "status": "__FILL_IN_upcoming_active_or_completed__"
+  }
+]

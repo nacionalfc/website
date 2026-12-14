@@ -1,0 +1,37 @@
+{
+  "id": "amazonense-2026-021",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "first-turn-final",
+    "type": "knockout",
+    "groups": null,
+    "round": null,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "101",
+  "awayTeamId": "100",
+  "score": {
+    "home": 0,
+    "away": 0
+  },
+  "penaltyShootout": {
+    "home": 5,
+    "away": 3
+  },
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/imagens/sumula/20260209113112sa_jg_21__final_amazonas_0_x_0_nacional__nas_decises_de_tiro_penais_amazonas_.pdf",
+    "verified": true
+  },
+  "slug": "amazonas-vs-nacional-first-turn-final-2026",
+  "date": "2026-02-08",
+  "kickoff": "2026-02-08T17:00:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

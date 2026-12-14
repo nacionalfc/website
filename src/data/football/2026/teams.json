@@ -1,0 +1,58 @@
+[
+  {
+    "id": "100",
+    "name": "Nacional Futebol Clube",
+    "popularName": "Nacional-AM",
+    "slug": "nacional",
+    "abbreviation": "NAM"
+  },
+  {
+    "id": "101",
+    "name": "Amazonas Futebol Clube",
+    "popularName": "Amazonas",
+    "slug": "amazonas",
+    "abbreviation": "AMA"
+  },
+  {
+    "id": "102",
+    "name": "Manaus Futebol Clube",
+    "popularName": "Manaus",
+    "slug": "manaus",
+    "abbreviation": "MAN"
+  },
+  {
+    "id": "103",
+    "name": "Manauara Esporte Clube",
+    "popularName": "Manauara",
+    "slug": "manauara",
+    "abbreviation": "MRA"
+  },
+  {
+    "id": "104",
+    "name": "São Raimundo Esporte Clube",
+    "popularName": "São Raimundo",
+    "slug": "sao-raimundo",
+    "abbreviation": "SRM"
+  },
+  {
+    "id": "105",
+    "name": "Itacoatiara Futebol Clube",
+    "popularName": "Itacoatiara",
+    "slug": "itacoatiara",
+    "abbreviation": "IFC"
+  },
+  {
+    "id": "106",
+    "name": "RPE Parintins Futebol Clube",
+    "popularName": "Parintins",
+    "slug": "rpe-parintins",
+    "abbreviation": "PAR"
+  },
+  {
+    "id": "107",
+    "name": "Princesa do Solimões Esporte Clube",
+    "popularName": "Princesa do Solimões",
+    "slug": "princesa-do-solimoes",
+    "abbreviation": "PSO"
+  }
+]

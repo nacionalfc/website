@@ -1,0 +1,34 @@
+{
+  "id": "__FILL_IN_STABLE_MATCH_ID__",
+  "slug": "__FILL_IN_STABLE_MATCH_PAGE_SLUG__",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "__FILL_IN_STABLE_PHASE_ID__",
+    "type": "__FILL_IN_group_or_knockout__",
+    "groups": { "home": "__FILL_IN_HOME_GROUP__", "away": "__FILL_IN_AWAY_GROUP__" },
+    "round": "__FILL_IN_POSITIVE_ROUND_OR_NULL__",
+    "leg": null
+  },
+  "status": "played",
+  "date": "__FILL_IN_YYYY_MM_DD__",
+  "kickoff": "__FILL_IN_ISO_TIMESTAMP_WITH_OFFSET__",
+  "venue": {
+    "name": "__FILL_IN_CONFIRMED_VENUE__",
+    "city": "__FILL_IN_CITY__",
+    "state": "__FILL_IN_STATE__",
+    "country": "__FILL_IN_COUNTRY_CODE__"
+  },
+  "homeTeamId": "__FILL_IN_HOME_TEAM_ID__",
+  "awayTeamId": "__FILL_IN_AWAY_TEAM_ID__",
+  "score": {
+    "home": "__FILL_IN_HOME_SCORE__",
+    "away": "__FILL_IN_AWAY_SCORE__"
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "__FILL_IN_MATCH_SPECIFIC_FAF_SUMULA_URL__",
+    "verified": false
+  }
+}

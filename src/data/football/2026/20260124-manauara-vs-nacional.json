@@ -1,0 +1,37 @@
+{
+  "id": "amazonense-2026-010",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "first-turn-group",
+    "type": "group",
+    "groups": {
+      "home": "A",
+      "away": "B"
+    },
+    "round": 3,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "103",
+  "awayTeamId": "100",
+  "score": {
+    "home": 1,
+    "away": 1
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/imagens/sumula/20260128001911sa_r3_j9__manauara_1_x_1_nacional_2.pdf",
+    "verified": true
+  },
+  "slug": "manauara-vs-nacional-2026",
+  "date": "2026-01-24",
+  "kickoff": "2026-01-24T15:30:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

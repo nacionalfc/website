@@ -1,0 +1,37 @@
+{
+  "id": "amazonense-2026-025",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "second-turn-group-b",
+    "type": "group",
+    "groups": {
+      "home": "B",
+      "away": "B"
+    },
+    "round": 1,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "104",
+  "score": {
+    "home": 3,
+    "away": 0
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/imagens/sumula/20260212005304sa_r1_2ot_j24_nacional_03_x_00_sa771o_raimundo__1.pdf",
+    "verified": true
+  },
+  "slug": "nacional-vs-sao-raimundo-2026",
+  "date": "2026-02-11",
+  "kickoff": "2026-02-11T20:30:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

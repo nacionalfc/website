@@ -1,0 +1,37 @@
+{
+  "id": "amazonense-2026-033",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "second-turn-group-b",
+    "type": "group",
+    "groups": {
+      "home": "B",
+      "away": "B"
+    },
+    "round": 3,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "107",
+  "awayTeamId": "100",
+  "score": {
+    "home": 2,
+    "away": 2
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/imagens/sumula/20260301210939sa__2t__r03__j33__princesa_do_solimo771es_2_x_2_nacional.pdf",
+    "verified": true
+  },
+  "slug": "princesa-vs-nacional-2026",
+  "date": "2026-03-01",
+  "kickoff": "2026-03-01T16:00:00-04:00",
+  "venue": {
+    "name": "Estádio Gilberto Mestrinho",
+    "city": "Manacapuru",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

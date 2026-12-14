@@ -1,0 +1,37 @@
+{
+  "id": "amazonense-2026-013",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "first-turn-group",
+    "type": "group",
+    "groups": {
+      "home": "A",
+      "away": "B"
+    },
+    "round": 4,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "106",
+  "awayTeamId": "100",
+  "score": {
+    "home": 0,
+    "away": 1
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/imagens/sumula/20260128204421sar4j13_parintins_0_x_1_nacional..pdf",
+    "verified": true
+  },
+  "slug": "parintins-vs-nacional-2026",
+  "date": "2026-01-28",
+  "kickoff": "2026-01-28T15:30:00-04:00",
+  "venue": {
+    "name": "Estádio Francisco Garcia",
+    "city": "Rio Preto da Eva",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

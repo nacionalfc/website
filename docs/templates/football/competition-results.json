@@ -1,0 +1,31 @@
+{
+  "seasonId": "2026",
+  "competitionId": "__FILL_IN_COMPETITION_EDITION_ID__",
+  "source": {
+    "type": "official",
+    "reference": "__FILL_IN_OFFICIAL_RESULTS_SOURCE_URL__",
+    "verified": false
+  },
+  "results": [
+    {
+      "date": "__FILL_IN_YYYY_MM_DD__",
+      "stage": {
+        "id": "__FILL_IN_STABLE_PHASE_ID__",
+        "type": "__FILL_IN_group_or_knockout__",
+        "groups": {
+          "home": "__FILL_IN_HOME_GROUP_OR_NULL__",
+          "away": "__FILL_IN_AWAY_GROUP_OR_NULL__"
+        },
+        "round": "__FILL_IN_POSITIVE_ROUND_OR_NULL__",
+        "leg": null
+      },
+      "homeTeamId": "__FILL_IN_HOME_TEAM_ID__",
+      "awayTeamId": "__FILL_IN_AWAY_TEAM_ID__",
+      "score": {
+        "home": "__FILL_IN_HOME_SCORE__",
+        "away": "__FILL_IN_AWAY_SCORE__"
+      },
+      "penaltyShootout": null
+    }
+  ]
+}

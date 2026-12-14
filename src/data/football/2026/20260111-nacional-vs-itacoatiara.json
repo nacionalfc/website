@@ -1,0 +1,37 @@
+{
+  "id": "amazonense-2026-002",
+  "seasonId": "2026",
+  "competitionId": "campeonato-amazonense-serie-a-2026",
+  "stage": {
+    "id": "first-turn-group",
+    "type": "group",
+    "groups": {
+      "home": "B",
+      "away": "A"
+    },
+    "round": 1,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "105",
+  "score": {
+    "home": 3,
+    "away": 0
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/imagens/sumula/20260111200806sa_jg02_ro01_nacional_3_x_0_itacoatiara.pdf",
+    "verified": true
+  },
+  "slug": "nacional-vs-itacoatiara-2026",
+  "date": "2026-01-11",
+  "kickoff": "2026-01-11T15:30:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

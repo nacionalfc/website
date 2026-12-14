@@ -1,0 +1,39 @@
+[
+  {
+    "id": "campeonato-amazonense-serie-a-2026",
+    "seasonId": "2026",
+    "name": "Campeonato Amazonense Série A 2026",
+    "slug": "campeonato-amazonense-serie-a-2026",
+    "format": "hybrid",
+    "participantTeamIds": [
+      "100",
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106",
+      "107"
+    ],
+    "resultsCoverage": "complete",
+    "expectedMatchCount": 39,
+    "regulationsReference": "https://fafamazonas.com.br/site/arquivos/download/arqeditor/regulamento_amazonense_2026.pdf",
+    "standings": {
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "goalDifference",
+        "goalsFor",
+        "goalsAgainst",
+        "headToHead",
+        "redCards",
+        "yellowCards",
+        "lottery"
+      ]
+    }
+  }
+]

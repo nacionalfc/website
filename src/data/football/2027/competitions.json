@@ -1,0 +1,67 @@
+[
+  {
+    "id": "amazonense-2027",
+    "seasonId": "2027",
+    "name": "Campeonato Amazonense Série A 2027",
+    "slug": "amazonense-2027",
+    "format": "hybrid",
+    "participantTeamIds": [
+        "100",
+        "101",
+        "102",
+        "103",
+        "108",
+        "105",
+        "106",
+        "107"
+    ],
+    "resultsCoverage": "complete",
+    "expectedMatchCount": 39,
+    "standings": {
+      "points": {
+        "win": 0,
+        "draw": 0,
+        "loss": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "goalDifference",
+        "goalsFor",
+        "goalsAgainst",
+        "headToHead",
+        "redCards",
+        "yellowCards",
+        "lottery"
+      ]
+    }
+  },
+  {
+    "id": "serie-c-2027",
+    "seasonId": "2027",
+    "name": "Campeonato Brasileiro - Série C 2027",
+    "slug": "brasileirao-serie-c-2027",
+    "format": "hybrid",
+    "participantTeamIds": [
+        "100"
+    ],
+    "resultsCoverage": "complete",
+    "expectedMatchCount": 64,
+    "standings": {
+      "points": {
+        "win": 0,
+        "draw": 0,
+        "loss": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "goalDifference",
+        "goalsFor",
+        "goalsAgainst",
+        "headToHead",
+        "redCards",
+        "yellowCards",
+        "lottery"
+      ]
+    }
+  }
+]
