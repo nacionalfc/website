@@ -33,7 +33,7 @@ The results response has `seasonId`, `competitionId`, `status`, `expectedMatchCo
 ## Feature scope for the next implementation
 
 - Build the fixtures and results experience from the existing Jogos e Resultados placeholder, using one combined match list and the canonical season/competition metadata.
-- Present calculated standings from competition data and clearly distinguish partial/provisional coverage from complete results. Never imply a partial table is final.
+- Present calculated standings from competition data and clearly distinguish upcoming/partial provisional coverage from complete results. Never imply an upcoming or partial table is final.
 - Build reusable, concise widgets from the same functions and records. Follow the existing design-system reservation for future widgets; confirm their final page placement and content with the Tech Lead during feature work.
 - A match row may link to Nacional's detail JSON. A public match report page is not part of this phase unless separately approved; opponent detail pages are not available in the source model.
 
@@ -43,11 +43,19 @@ Keep domain calculations in `src/lib/football.ts` or a dedicated domain module, 
 
 - The validator checks structure, IDs, references, duplicate games, filenames, and declared counts. It cannot verify facts against the referenced source.
 - `expectedMatchCount` matching `resultCount` supports a completeness check but does not prove every result is correct.
-- Standings are calculated from played group-stage matches. The UI must respect coverage metadata and avoid presenting incomplete standings as final.
+- Standings start with configured group participants at zero, then calculate from played group-stage matches. The UI must respect `upcoming`, `partial`, and `complete` coverage and avoid presenting incomplete standings as final.
 - Confirm table output against the competition's official rules and published table, including participants with no played matches and any tie-break rule that needs data not stored in the current model, such as cards or a lottery.
 - Do not invent missing dates, kickoff times, venues, scores, standings, match reports, or club facts. Keep unknown data unknown.
 
-Current data note (checked 2026-12-14): `regulationsReference` is optional; omit it when no valid source URL is available. The 2027 competitions declare complete coverage and expected counts, but there are no 2027 result rows yet. Do not display those 2027 results or tables as complete; resolve their coverage and regulations from authoritative sources before using them.
+Current data note (checked 2026-12-14): `regulationsReference` is optional. The Amazonense 2027 record expects 37 matches for the full edition and is `upcoming`; its zero table is seeded from the first-phase Group A definition. Final-phase match records are not included yet. The Série C 2027 record remains `upcoming` with its existing expected count.
+
+## Updating results during the season
+
+- Before any result is entered, keep the competition at `resultsCoverage: "upcoming"` and the compact results array empty. The configured Amazonense Group A still produces a table with all participants and zero statistics.
+- After a match is played, update only canonical source data. For a Nacional match, create or update its individual match record, keep its stable ID, set `status` to `played`, add the verified score/date/stage/source, and name the file with the local date and home/away slugs. For a match without Nacional, append one compact result row to the competition results file.
+- After the first result, change coverage to `partial`. Keep `expectedMatchCount` at 37 for the entire Amazonense edition; it includes later phases even though their match records are intentionally not included yet.
+- When final-phase fixtures and results are confirmed, add those records in a later update. Set coverage to `complete` only when the combined Nacional and compact result count reaches 37 and all entries have been source-checked.
+- For every update, run `npm run validate:football` and `npm run build`, inspect the generated results and standings JSON, and compare the entries with FAF sources. Correct an existing record in place rather than adding a duplicate.
 
 ## Verification before acceptance
 

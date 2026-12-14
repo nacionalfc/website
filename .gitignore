@@ -23,3 +23,4 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 victory-demo/
+docs/2027-amazonense-example-graphql-ge.json

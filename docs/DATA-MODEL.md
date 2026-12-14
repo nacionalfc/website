@@ -119,18 +119,21 @@ Allowed season statuses are `upcoming`, `active`, and `completed`. Dates are cal
     "slug": "<stable-url-slug>",
     "format": "hybrid",
     "participantTeamIds": ["<team-id>"],
-    "resultsCoverage": "partial",
-    "expectedMatchCount": 39,
-    "regulationsReference": "<official-regulations-url>",
+    "resultsCoverage": "upcoming",
+    "expectedMatchCount": 37,
+    "regulationsReference": "<optional-official-regulations-url>",
     "standings": {
+      "groups": [
+        { "stageId": "first-phase", "groupId": "A", "teamIds": ["<team-id>"] }
+      ],
       "points": { "win": 3, "draw": 1, "loss": 0 },
-      "tieBreakers": ["wins", "goalDifference", "goalsFor", "goalsAgainst", "headToHead", "redCards", "yellowCards", "lottery"]
+      "tieBreakers": ["wins", "goalDifference", "headToHead", "goalsFor", "goalsAgainst", "lottery"]
     }
   }
 ]
 ```
 
-Allowed formats are `league`, `cup`, `hybrid`, and `other`. `participantTeamIds` names the teams registered for this edition. `resultsCoverage` is `partial` while any required results are missing; set it to `complete` only after the edition's relevant results have been entered and checked. `expectedMatchCount` lets validation compare the declared count with combined Nacional match files and compact results rows; it does not prove that the scores or records are factually correct. A results list may be shown with its coverage clearly identified. A table derived from partial coverage must be labelled provisional or withheld; the consumer should not present it as final. `standings` is optional for competitions without a table. Points are applied first; `tieBreakers` stores the ordered criteria from the competition's regulations after points. Supported criteria are `wins`, `goalDifference`, `goalsFor`, `goalsAgainst`, `headToHead`, `redCards`, `yellowCards`, and `lottery`. `regulationsReference` is optional and records the source of the competition rules when known. Standings are calculated by `getCompetitionStandings` in `src/lib/football.ts` from played group-stage matches. The feature implementation must confirm the calculated rows against official tables, ensure every registered group participant is handled, and communicate unresolved ordering where the configured rules require data not present in the records (such as disciplinary totals or a lottery). When a competition has multiple phases or groups, calculate separate tables from matches marked with the same stage ID and each match's home and away group assignments. This supports formats where a match contributes to two different group tables. A matching count cannot prove that every result is correct or exhaustive.
+Allowed formats are `league`, `cup`, `hybrid`, and `other`. `participantTeamIds` names the teams registered for this edition. `resultsCoverage` is `upcoming` before results exist, `partial` while some results are recorded, and `complete` only after all expected matches are entered and checked. `expectedMatchCount` is the expected total for the whole edition, including phases whose fixtures are not yet known. Validation permits a lower count for `upcoming` and `partial` coverage, rejects counts above the expected total, and requires exact equality for `complete`; it does not prove factual accuracy. A results list may be shown with its coverage clearly identified. A table derived from upcoming or partial coverage must be labelled provisional or withheld; the consumer should not present it as final. `standings` is optional for competitions without a table. Its optional `groups` lists `stageId`, `groupId`, and participating `teamIds` to seed zero-stat rows before any results exist and retain teams with no played matches. Points are applied first; `tieBreakers` stores the ordered criteria from the competition's regulations after points. Supported criteria are `wins`, `goalDifference`, `headToHead`, `goalsFor`, `goalsAgainst`, `redCards`, `yellowCards`, and `lottery`. `regulationsReference` is optional and records the source of the competition rules when known. Standings are calculated by `getCompetitionStandings` in `src/lib/football.ts` from seeded group configuration and played group-stage matches. The feature implementation must confirm the calculated rows against official tables and communicate unresolved ordering where the configured rules require data not present in the records (such as disciplinary totals or a lottery). When a competition has multiple phases or groups, calculate separate tables from matches marked with the same stage ID and each match's home and away group assignments. This supports formats where a match contributes to two different group tables. A matching count cannot prove that every result is correct or exhaustive.
 
 ### Team record
 
@@ -252,7 +255,7 @@ Run `npm run validate:football` to validate the canonical records. The validator
 
 ### Domain validation
 - Only played matches contribute to standings.
-- Competition points and tie-breakers are configurable per competition.
+- Competition group membership, points, and tie-breakers are configurable per competition edition.
 - Corrections to historical results retain provenance.
 - Match events and player attribution will be modelled before player statistics are calculated.
 
@@ -265,7 +268,7 @@ Run `npm run validate:football` to validate the canonical records. The validator
 3. Run `npm run validate:football` and `npm run build`, then inspect the generated endpoints under `dist/api/v1/football/`. Confirm result totals against `expectedMatchCount` and check that every Nacional result has a valid detail URL.
 4. Review the Git diff so corrections retain their source references and do not alter unrelated historical records.
 
-A matching result count is a completeness signal only; it is not factual verification. For partially collected data, retain `resultsCoverage: "partial"` and treat generated standings as provisional.
+A matching result count is a completeness signal only; it is not factual verification. Before the first result, use `resultsCoverage: "upcoming"`; after result entry begins, use `partial` and treat generated standings as provisional.
 
 ## 8. Derived data
 
@@ -292,6 +295,6 @@ The public API is generated during the Astro build from canonical source files. 
 /api/v1/football/seasons/{seasonId}/matches/{matchId}.json
 ```
 
-A competition results document contains all known match summaries in one `results` array, merging compact opponent rows with Nacional records. Its `status`, `expectedMatchCount`, and `resultCount` fields communicate declared coverage. Nacional rows include `matchId` and `detailsUrl`; that URL returns the full Nacional record. Opponent rows do not receive individual detail files. A standings document includes the same coverage fields and `groups` of calculated rows. Consumers must not present incomplete results as a final table.
+A competition results document contains all known match summaries in one `results` array, merging compact opponent rows with Nacional records. Its `status`, `expectedMatchCount`, and `resultCount` fields communicate declared coverage. Nacional rows include `matchId` and `detailsUrl`; that URL returns the full Nacional record. Opponent rows do not receive individual detail files. A standings document includes the same coverage fields and `groups` of calculated rows, including configured zero-stat teams before kickoff. Consumers must not present upcoming or partial tables as final.
 
 Cloudflare Pages `_headers` assigns shorter cache lifetimes to upcoming and active seasons and longer, revalidating cache lifetimes to completed seasons. Source JSON remains canonical; generated API files and headers must not be edited manually.

@@ -8,7 +8,7 @@ For each competition, copy `competition-results.json` to `<competition-slug>-res
 
 The public API generates one combined results list per competition and a details URL for each Nacional match. Opponent results do not need individual files.
 
-Replace every `__FILL_IN__` value. Team IDs are numeric strings starting with `100` for Nacional FC and must be reused across seasons. Competition participants must reference teams in that season's `teams.json`. Set `expectedMatchCount` when known. Keep `resultsCoverage` as `partial` until the competition's relevant results have been entered and verified; only then set it to `complete`.
+Replace every `__FILL_IN__` value. Team IDs are numeric strings starting with `100` for Nacional FC and must be reused across seasons. Competition participants must reference teams in that season's `teams.json`. Set `expectedMatchCount` when known. Use `upcoming` before results exist, `partial` while any expected results remain, and `complete` only when the full expected count is present and verified. `expectedMatchCount` can remain set while coverage is upcoming or partial.
 
 Use the match-specific official source for Nacional records and a shared source for compact result rows. A verified record must have a reference. `regulationsReference` is optional; omit it when no valid regulation source URL is available. Use `date` as `YYYY-MM-DD` in `America/Manaus` and `kickoff` as an ISO timestamp with an explicit offset. Leave unknown facts null or omit them; never invent values. Season start and end dates may be null for historical seasons when unknown.
 
@@ -16,9 +16,9 @@ These templates intentionally contain placeholders and will fail validation unti
 
 ## Update and verification steps
 
-1. Add or correct canonical JSON records in the appropriate season directory. When a match is rescheduled, update its record and date-based filename while keeping the stable match ID.
+1. Keep a competition `upcoming` before results are entered. When a match is played, add/update a full individual record for Nacional or append one compact row for a match without Nacional; preserve stable IDs and use the local date in the Nacional filename.
 2. Compare each changed result with its cited official source. Check match date, teams, home/away order, score, penalties, and stage. Independently compare calculated group totals and standings with the official competition table.
 3. Run `npm run validate:football` for schema and consistency checks, then `npm run build` to generate the site and API files.
 4. Inspect the relevant files under `dist/api/v1/football/`. Confirm result totals, coverage status, Nacional detail URLs, and standings. Review the Git diff before submitting the update.
 
-The validator cannot fetch sources or prove factual accuracy. Matching `expectedMatchCount` confirms only the declared record count; it does not verify the results themselves.
+The validator allows fewer rows than `expectedMatchCount` for upcoming/partial coverage, but rejects more than expected and requires an exact count for complete coverage. It cannot fetch sources or prove factual accuracy. Matching `expectedMatchCount` confirms only the declared record count; it does not verify the results themselves.
