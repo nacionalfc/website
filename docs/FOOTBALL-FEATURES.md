@@ -6,6 +6,18 @@ The canonical football data model, validator, domain loader, and versioned stati
 
 Read this guide with `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/DATA-MODEL.md`, and `docs/DESIGN-SYSTEM.md` before implementing a feature.
 
+## Handoff for the next implementation session
+
+Implement the first public football pages and widgets using the canonical data and functions described below. This scope is approved in `AGENTS.md`; do not wait for another architecture approval. Start by inspecting the Git state, current routes, page content, shared layout, and styles. Preserve any pending user changes. Keep Astro SSG and the existing CSS approach; do not add a UI framework or data dependency.
+
+1. Replace the placeholder for `jogos-e-resultados` with a responsive fixtures/results view using `getSeasons`, `getCompetitions`, and `getCompetitionMatches`. Include scheduled and played matches, make the selected season/competition understandable, group or label rounds, show unknown kickoff times as “Horário a definir”, and show scores only for played matches. Use Manaus local time. Avoid fetching an individual JSON file for each row.
+2. Replace the `competicoes` placeholder with calculated standings from `getCompetitionStandings`. Preserve seeded zero-stat teams. Label upcoming/partial tables as provisional and complete tables according to coverage; do not claim a table is final without complete coverage.
+3. Add reusable match and standings widgets from the same functions, with no duplicated data. Follow the design-system sidebar reservation and existing responsive patterns. Keep widgets concise and link to the relevant full page.
+4. Ensure the editorial `[slug].astro` route and any fixed route do not generate conflicting pages for the football slugs. Keep keyboard access, semantic table markup, focus states, and mobile layouts in scope.
+5. Run `npm run validate:football`, `npx astro check`, and `npm run build`. Inspect the rendered pages at desktop and mobile widths and inspect generated API responses under `dist/api/v1/football/`.
+
+Current data baseline (checked 2026-12-14): Amazonense 2027 has 28 confirmed first-phase fixtures in rounds 1–7, including all seven Nacional match files. It remains `upcoming`, with 0 played results and the seeded zero table; the 37-match expected edition total includes later phases, whose fixtures are intentionally not included. Round 7 has a confirmed date and venue but no kickoff times in the official schedule. Do not fill those times by inference. The Série C 2027 entry has no match data. The specific 2027 data source and in-season update workflow are documented below and in `docs/DATA-MODEL.md`.
+
 ## Data access
 
 For pages and widgets rendered by Astro, import the build-time functions from `src/lib/football.ts`:

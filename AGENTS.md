@@ -25,7 +25,7 @@ The initial production release prioritises:
 
 The initial release also needs responsive navigation, contact information, SEO/social metadata, accessibility fundamentals, analytics where configured, and a reliable publishing/deployment workflow.
 
-Fixtures/results pages, standings, and widgets are the next approved football website features; use `docs/FOOTBALL-FEATURES.md` as their implementation handoff. Player profiles and advanced football-management features remain later work unless explicitly requested.
+Fixtures/results pages, standings, and widgets are the next approved football website features; use the “Handoff for the next implementation session” in `docs/FOOTBALL-FEATURES.md` as their implementation brief. Player profiles and advanced football-management features remain later work unless explicitly requested.
 
 The club's identity is the actual Nacional Futebol Clube of Manaus. Do not invent club history, honours, leadership, facilities, fixtures, players, sponsors, contact details, or other factual information. Use only supplied and approved content/assets. Clearly identify placeholders in development environments.
 

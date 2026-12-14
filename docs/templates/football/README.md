@@ -8,7 +8,7 @@ For each competition, copy `competition-results.json` to `<competition-slug>-res
 
 The public API generates one combined results list per competition and a details URL for each Nacional match. Opponent results do not need individual files.
 
-Replace every `__FILL_IN__` value. Team IDs are numeric strings starting with `100` for Nacional FC and must be reused across seasons. Competition participants must reference teams in that season's `teams.json`. Set `expectedMatchCount` when known. Use `upcoming` before results exist, `partial` while any expected results remain, and `complete` only when the full expected count is present and verified. `expectedMatchCount` can remain set while coverage is upcoming or partial.
+Replace every `__FILL_IN__` value. Team IDs are numeric strings starting with `100` for Nacional FC and must be reused across seasons. Competition participants must reference teams in that season's `teams.json`. Set `expectedMatchCount` when known. Use `upcoming` before any match has been played, `partial` while played results remain outstanding, and `complete` only when the full expected count has been played and source-checked. Scheduled fixtures may be present while coverage is upcoming. `expectedMatchCount` can remain set while coverage is upcoming or partial.
 
 Use the match-specific official source for Nacional records and a shared source for compact result rows. A verified record must have a reference. `regulationsReference` is optional; omit it when no valid regulation source URL is available. Use `date` as `YYYY-MM-DD` in `America/Manaus` and `kickoff` as an ISO timestamp with an explicit offset. Leave unknown facts null or omit them; never invent values. Season start and end dates may be null for historical seasons when unknown.
 
