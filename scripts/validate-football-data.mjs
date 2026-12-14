@@ -53,6 +53,17 @@ const teamCatalogSchema = z.array(teamSchema).superRefine((teams, context) => {
 
 const standingsSchema = z
 	.object({
+		groups: z
+			.array(
+				z
+					.object({
+						stageId: identifier,
+						groupId: z.string().trim().min(1),
+						teamIds: z.array(identifier).min(1),
+					})
+					.strict(),
+			)
+			.optional(),
 		points: z
 			.object({
 				win: z.number().int().nonnegative(),
@@ -66,6 +77,16 @@ const standingsSchema = z
 	})
 	.strict()
 	.superRefine((standings, context) => {
+		const groups = standings.groups ?? [];
+		const groupKeys = groups.map(({ stageId, groupId }) => `${stageId}:${groupId}`);
+		if (new Set(groupKeys).size !== groupKeys.length) {
+			context.addIssue({ code: 'custom', path: ['groups'], message: 'stageId/groupId combinations must be unique' });
+		}
+		for (const [index, group] of groups.entries()) {
+			if (new Set(group.teamIds).size !== group.teamIds.length) {
+				context.addIssue({ code: 'custom', path: ['groups', index, 'teamIds'], message: 'must not contain duplicates' });
+			}
+		}
 		if (new Set(standings.tieBreakers).size !== standings.tieBreakers.length) {
 			context.addIssue({ code: 'custom', path: ['tieBreakers'], message: 'must not contain duplicates' });
 		}
@@ -79,7 +100,7 @@ const competitionSchema = z
 		slug,
 		format: z.enum(['league', 'cup', 'hybrid', 'other']),
 		participantTeamIds: z.array(identifier).min(1),
-		resultsCoverage: z.enum(['partial', 'complete']),
+		resultsCoverage: z.enum(['upcoming', 'partial', 'complete']),
 		expectedMatchCount: z.number().int().positive().optional(),
 		regulationsReference: z.url().optional(),
 		standings: standingsSchema.optional(),
@@ -88,6 +109,13 @@ const competitionSchema = z
 	.superRefine((competition, context) => {
 		if (new Set(competition.participantTeamIds).size !== competition.participantTeamIds.length) {
 			context.addIssue({ code: 'custom', path: ['participantTeamIds'], message: 'must not contain duplicates' });
+		}
+		for (const [groupIndex, group] of (competition.standings?.groups ?? []).entries()) {
+			for (const teamId of group.teamIds) {
+				if (!competition.participantTeamIds.includes(teamId)) {
+					context.addIssue({ code: 'custom', path: ['standings', 'groups', groupIndex, 'teamIds'], message: `team "${teamId}" is not a participant in this competition` });
+				}
+			}
 		}
 	});
 
@@ -402,9 +430,26 @@ for (const { value: competition } of competitions) {
 	}
 	if (competition.expectedMatchCount !== undefined) {
 		const actual = combinedResults.filter(({ value }) => value.competitionId === competition.id).length;
-		if (actual !== competition.expectedMatchCount) {
+		if (actual > competition.expectedMatchCount) {
 			const file = competitions.find(({ value }) => value.id === competition.id).file;
-			report(file, `competition "${competition.id}" expects ${competition.expectedMatchCount} matches but has ${actual}`);
+			report(file, `competition "${competition.id}" expects at most ${competition.expectedMatchCount} matches but has ${actual}`);
+		} else if (competition.resultsCoverage === 'complete' && actual !== competition.expectedMatchCount) {
+			const file = competitions.find(({ value }) => value.id === competition.id).file;
+			report(file, `competition "${competition.id}" declares complete coverage with ${actual} of ${competition.expectedMatchCount} matches`);
+		}
+	}
+	if (competition.resultsCoverage === 'upcoming') {
+		const actual = combinedResults.filter(({ value }) => value.competitionId === competition.id).length;
+		if (actual > 0) {
+			const file = competitions.find(({ value }) => value.id === competition.id).file;
+			report(file, `competition "${competition.id}" has ${actual} results but is marked upcoming`);
+		}
+	}
+	if (competition.resultsCoverage === 'partial') {
+		const actual = combinedResults.filter(({ value }) => value.competitionId === competition.id).length;
+		if (actual === 0) {
+			const file = competitions.find(({ value }) => value.id === competition.id).file;
+			report(file, `competition "${competition.id}" has no results; use upcoming coverage`);
 		}
 	}
 }

@@ -39,10 +39,11 @@ export type Competition = {
 	slug: string;
 	format: 'league' | 'cup' | 'hybrid' | 'other';
 	participantTeamIds: string[];
-	resultsCoverage: 'partial' | 'complete';
+	resultsCoverage: 'upcoming' | 'partial' | 'complete';
 	expectedMatchCount?: number;
 	regulationsReference?: string;
 	standings?: {
+		groups?: Array<{ stageId: string; groupId: string; teamIds: string[] }>;
 		points: { win: number; draw: number; loss: number };
 		tieBreakers: Array<'wins' | 'goalDifference' | 'goalsFor' | 'goalsAgainst' | 'headToHead' | 'redCards' | 'yellowCards' | 'lottery'>;
 	};
@@ -290,6 +291,28 @@ export function getCompetitionStandings(seasonId: string, competition: Competiti
 	if (!rules) return [];
 	const matches = getCompetitionMatches(seasonId, competition.id);
 	const groups = new Map<string, Map<string, MutableStanding>>();
+	const configuredOrder = new Map<string, Map<string, number>>();
+	for (const configuredGroup of rules.groups ?? []) {
+		const key = `${configuredGroup.stageId}:${configuredGroup.groupId}`;
+		const rows = new Map<string, MutableStanding>();
+		configuredGroup.teamIds.forEach((teamId, index) => {
+			rows.set(teamId, {
+				teamId,
+				played: 0,
+				wins: 0,
+				draws: 0,
+				losses: 0,
+				goalsFor: 0,
+				goalsAgainst: 0,
+				goalDifference: 0,
+				points: 0,
+			});
+			const order = configuredOrder.get(key) ?? new Map<string, number>();
+			order.set(teamId, index);
+			configuredOrder.set(key, order);
+		});
+		groups.set(key, rows);
+	}
 	for (const match of matches) {
 		if (match.status !== 'played' || !match.score || match.stage.type !== 'group' || !match.stage.groups) continue;
 		for (const side of ['home', 'away'] as const) {
@@ -324,25 +347,22 @@ export function getCompetitionStandings(seasonId: string, competition: Competiti
 		const group = { stageId: key.slice(0, separator), groupId: key.slice(separator + 1), rows: [] as StandingRow[] };
 		const ordered = [...rows.values()].sort((first, second) => {
 			const byConfiguredCriteria = compareStandings(first, second, rules.tieBreakers, group, matches, rules.points);
-			return byConfiguredCriteria || first.teamId.localeCompare(second.teamId);
+			const order = configuredOrder.get(key);
+			const byConfiguredOrder = (order?.get(first.teamId) ?? Number.MAX_SAFE_INTEGER) - (order?.get(second.teamId) ?? Number.MAX_SAFE_INTEGER);
+			return byConfiguredCriteria || byConfiguredOrder || first.teamId.localeCompare(second.teamId);
 		});
-		let position = 0;
-		let previous: MutableStanding | undefined;
-		for (const row of ordered) {
-			const comparison = previous
-				? compareStandings(previous, row, rules.tieBreakers, group, matches, rules.points)
-				: 1;
-			if (comparison !== 0) position += 1;
-			const unresolvedTieBreakers = comparison === 0
+		for (const [index, row] of ordered.entries()) {
+			const tiedWithPrevious = index > 0 && compareStandings(ordered[index - 1], row, rules.tieBreakers, group, matches, rules.points) === 0;
+			const tiedWithNext = index < ordered.length - 1 && compareStandings(row, ordered[index + 1], rules.tieBreakers, group, matches, rules.points) === 0;
+			const unresolvedTieBreakers = tiedWithPrevious || tiedWithNext
 				? rules.tieBreakers.filter((criterion) => criterion === 'redCards' || criterion === 'yellowCards' || criterion === 'lottery')
 				: [];
 			group.rows.push({
 				...row,
-				position,
+				position: index + 1,
 				positionResolved: unresolvedTieBreakers.length === 0,
 				unresolvedTieBreakers,
 			});
-			previous = row;
 		}
 		return group;
 	}).sort((first, second) => first.stageId.localeCompare(second.stageId) || first.groupId.localeCompare(second.groupId));
