@@ -16,9 +16,9 @@ These templates intentionally contain placeholders and will fail validation unti
 
 ## Update and verification steps
 
-1. Keep a competition `upcoming` before results are entered. When a match is played, add/update a full individual record for Nacional or append one compact row for a match without Nacional; preserve stable IDs and use the local date in the Nacional filename.
+1. Keep a competition `upcoming` until the first match is played. Scheduled fixtures may be entered before then. Store a full individual record for each Nacional match and compact rows for other matches; preserve stable IDs and use the local date in the Nacional filename.
 2. Compare each changed result with its cited official source. Check match date, teams, home/away order, score, penalties, and stage. Independently compare calculated group totals and standings with the official competition table.
 3. Run `npm run validate:football` for schema and consistency checks, then `npm run build` to generate the site and API files.
 4. Inspect the relevant files under `dist/api/v1/football/`. Confirm result totals, coverage status, Nacional detail URLs, and standings. Review the Git diff before submitting the update.
 
-The validator allows fewer rows than `expectedMatchCount` for upcoming/partial coverage, but rejects more than expected and requires an exact count for complete coverage. It cannot fetch sources or prove factual accuracy. Matching `expectedMatchCount` confirms only the declared record count; it does not verify the results themselves.
+The validator allows fewer records than `expectedMatchCount` for upcoming/partial coverage, but rejects more than expected and requires an exact count for complete coverage. Upcoming coverage may include scheduled matches but no played results; `resultCount` counts only played matches while `matchCount` counts all known matches. It cannot fetch sources or prove factual accuracy. Matching `expectedMatchCount` confirms only the declared record count; it does not verify the results themselves.

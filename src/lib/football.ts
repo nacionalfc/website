@@ -75,10 +75,13 @@ export type IndividualMatch = {
 
 type CompactResult = {
 	date: string;
+	status?: 'scheduled' | 'played';
+	kickoff?: string | null;
+	venue?: Venue;
 	stage: Stage;
 	homeTeamId: string;
 	awayTeamId: string;
-	score: Score;
+	score: Score | null;
 	penaltyShootout: Score | null;
 };
 
@@ -170,10 +173,10 @@ export function getCompetitionMatches(seasonId: string, competitionId: string): 
 				seasonId: summary.seasonId,
 				competitionId: summary.competitionId,
 				stage: result.stage,
-				status: 'played',
+				status: result.status ?? 'played',
 				date: result.date,
-				kickoff: null,
-				venue: null,
+				kickoff: result.kickoff ?? null,
+				venue: result.venue ?? null,
 				homeTeamId: result.homeTeamId,
 				awayTeamId: result.awayTeamId,
 				score: result.score,
@@ -195,11 +198,12 @@ export function getCompetitionMatches(seasonId: string, competitionId: string): 
 }
 
 export function getResultCoverage(seasonId: string, competition: Competition) {
-	const results = getCompetitionMatches(seasonId, competition.id);
+	const matches = getCompetitionMatches(seasonId, competition.id);
 	return {
 		status: competition.resultsCoverage,
 		expectedMatchCount: competition.expectedMatchCount ?? null,
-		resultCount: results.length,
+		matchCount: matches.length,
+		resultCount: matches.filter((match) => match.status === 'played').length,
 	};
 }
 

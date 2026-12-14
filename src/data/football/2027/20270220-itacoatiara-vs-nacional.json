@@ -1,0 +1,34 @@
+{
+  "id": "amazonense-2027-028",
+  "seasonId": "2027",
+  "competitionId": "amazonense-2027",
+  "stage": {
+    "id": "first-phase",
+    "type": "group",
+    "groups": {
+      "home": "A",
+      "away": "A"
+    },
+    "round": 7,
+    "leg": null
+  },
+  "status": "scheduled",
+  "date": "2027-02-20",
+  "kickoff": null,
+  "venue": {
+    "name": "Estádio Floro de Mendonça",
+    "city": "Itacoatiara",
+    "state": "Amazonas",
+    "country": "BR"
+  },
+  "homeTeamId": "105",
+  "awayTeamId": "100",
+  "score": null,
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/download/arqeditor/TABELA%20OFICIAL%20BAREZ%C3%83O%202027_compressed.pdf",
+    "verified": true
+  },
+  "slug": "itacoatiara-vs-nacional-2027"
+}

@@ -213,7 +213,7 @@ Store the other clubs' games in `{season-id}/{competition-slug}-results.json`. T
 }
 ```
 
-All result rows in this file are played results and require dates, scores, valid participant team IDs, and a stage. The file-level source applies to every row; add per-row provenance only if a result uses a different source. `expectedMatchCount` in the competition record counts both these rows and Nacional's individual match files.
+Rows in this file can represent scheduled fixtures or played results. Every row requires a local date, stage, valid participant IDs, status, and score (null while scheduled); `kickoff` is an ISO timestamp with an explicit offset and `venue` may be null when unknown. The file-level source applies to every row; add per-row provenance only if a row uses a different source. `expectedMatchCount` counts all known match records, including scheduled fixtures, against the expected edition total.
 
 Match events and lineups are deferred. A match report is a page generated from or linked to editorial content, not an inline JSON payload. Store generated HTML and public JSON separately from canonical source records.
 
@@ -250,7 +250,7 @@ Run `npm run validate:football` to validate the canonical records. The validator
 - IDs are unique.
 - Match IDs and slugs are unique.
 - Match and results-file competition/season associations are valid.
-- `expectedMatchCount` is checked against the combined count of individual and compact results; duplicate games across the two sources are rejected.
+- `expectedMatchCount` is checked against the combined count of individual and compact match records; duplicate games across the two sources are rejected. Upcoming coverage may include scheduled records but no played results. Partial coverage requires at least one played result. Complete coverage requires the expected number of played results.
 - The match file's parent directory matches its `seasonId`.
 
 ### Domain validation
@@ -295,6 +295,6 @@ The public API is generated during the Astro build from canonical source files. 
 /api/v1/football/seasons/{seasonId}/matches/{matchId}.json
 ```
 
-A competition results document contains all known match summaries in one `results` array, merging compact opponent rows with Nacional records. Its `status`, `expectedMatchCount`, and `resultCount` fields communicate declared coverage. Nacional rows include `matchId` and `detailsUrl`; that URL returns the full Nacional record. Opponent rows do not receive individual detail files. A standings document includes the same coverage fields and `groups` of calculated rows, including configured zero-stat teams before kickoff. Consumers must not present upcoming or partial tables as final.
+A competition results document contains all known match summaries in one `results` array, merging compact opponent rows with Nacional records. Its `status`, `expectedMatchCount`, `matchCount`, and `resultCount` fields communicate coverage: `matchCount` includes scheduled and played records, while `resultCount` includes only played matches. Nacional rows include `matchId` and `detailsUrl`; that URL returns the full Nacional record. Opponent rows do not receive individual detail files. A standings document includes the same coverage fields and `groups` of calculated rows, including configured zero-stat teams before kickoff. Consumers must not present upcoming or partial tables as final.
 
 Cloudflare Pages `_headers` assigns shorter cache lifetimes to upcoming and active seasons and longer, revalidating cache lifetimes to completed seasons. Source JSON remains canonical; generated API files and headers must not be edited manually.

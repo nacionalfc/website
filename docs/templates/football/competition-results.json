@@ -9,6 +9,9 @@
   "results": [
     {
       "date": "__FILL_IN_YYYY_MM_DD__",
+      "status": "__FILL_IN_scheduled_or_played__",
+      "kickoff": null,
+      "venue": null,
       "stage": {
         "id": "__FILL_IN_STABLE_PHASE_ID__",
         "type": "__FILL_IN_group_or_knockout__",

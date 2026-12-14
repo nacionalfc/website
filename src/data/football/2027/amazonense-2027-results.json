@@ -3,8 +3,534 @@
   "competitionId": "amazonense-2027",
   "source": {
     "type": "official",
-    "reference": "https://fafamazonas.com.br/site/pagina/sumula-campeonato-amazonense-serie-a-2027/",
-    "verified": false
+    "reference": "https://fafamazonas.com.br/site/arquivos/download/arqeditor/TABELA%20OFICIAL%20BAREZ%C3%83O%202027_compressed.pdf",
+    "verified": true
   },
-  "results": []
+  "results": [
+    {
+      "date": "2027-01-09",
+      "status": "scheduled",
+      "kickoff": "2027-01-09T20:00:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "101",
+      "awayTeamId": "105",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-10",
+      "status": "scheduled",
+      "kickoff": "2027-01-10T16:00:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "106",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-10",
+      "status": "scheduled",
+      "kickoff": "2027-01-10T18:00:00-04:00",
+      "venue": {
+        "name": "Arena da Amazônia",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "107",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-14",
+      "status": "scheduled",
+      "kickoff": "2027-01-14T20:00:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "108",
+      "awayTeamId": "107",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-13",
+      "status": "scheduled",
+      "kickoff": "2027-01-13T19:30:00-04:00",
+      "venue": {
+        "name": "Estádio Francisco Garcia",
+        "city": "Parintins",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "106",
+      "awayTeamId": "103",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-13",
+      "status": "scheduled",
+      "kickoff": "2027-01-13T19:00:00-04:00",
+      "venue": {
+        "name": "Estádio Floro de Mendonça",
+        "city": "Itacoatiara",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "105",
+      "awayTeamId": "102",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-18",
+      "status": "scheduled",
+      "kickoff": "2027-01-18T19:00:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "101",
+      "awayTeamId": "108",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-16",
+      "status": "scheduled",
+      "kickoff": "2027-01-16T15:30:00-04:00",
+      "venue": {
+        "name": "Arena da Amazônia",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "105",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-17",
+      "status": "scheduled",
+      "kickoff": "2027-01-17T17:00:00-04:00",
+      "venue": {
+        "name": "Estádio Gilberto Mestrinho (Gilbertão)",
+        "city": "Manacapuru",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "107",
+      "awayTeamId": "106",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-22",
+      "status": "scheduled",
+      "kickoff": "2027-01-22T20:00:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "108",
+      "awayTeamId": "106",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-23",
+      "status": "scheduled",
+      "kickoff": "2027-01-23T19:00:00-04:00",
+      "venue": {
+        "name": "Estádio Floro de Mendonça",
+        "city": "Itacoatiara",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "105",
+      "awayTeamId": "107",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-23",
+      "status": "scheduled",
+      "kickoff": "2027-01-23T15:30:00-04:00",
+      "venue": {
+        "name": "Arena da Amazônia",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "101",
+      "awayTeamId": "102",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-31",
+      "status": "scheduled",
+      "kickoff": "2027-01-31T15:00:00-04:00",
+      "venue": {
+        "name": "Estádio Ismael Benigno (Colina)",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "108",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-31",
+      "status": "scheduled",
+      "kickoff": "2027-01-31T18:00:00-04:00",
+      "venue": {
+        "name": "Arena da Amazônia",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "101",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-01-30",
+      "status": "scheduled",
+      "kickoff": "2027-01-30T17:00:00-04:00",
+      "venue": {
+        "name": "Estádio Francisco Garcia",
+        "city": "Parintins",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "106",
+      "awayTeamId": "105",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-02-12",
+      "status": "scheduled",
+      "kickoff": "2027-02-12T19:30:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 6,
+        "leg": null
+      },
+      "homeTeamId": "108",
+      "awayTeamId": "105",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-02-13",
+      "status": "scheduled",
+      "kickoff": "2027-02-13T15:30:00-04:00",
+      "venue": {
+        "name": "Arena da Amazônia",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 6,
+        "leg": null
+      },
+      "homeTeamId": "101",
+      "awayTeamId": "107",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-02-15",
+      "status": "scheduled",
+      "kickoff": "2027-02-15T19:30:00-04:00",
+      "venue": {
+        "name": "Estádio Carlos Zamith",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 6,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "103",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-02-20",
+      "status": "scheduled",
+      "kickoff": null,
+      "venue": {
+        "name": "Arena da Amazônia",
+        "city": "Manaus",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 7,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "108",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-02-20",
+      "status": "scheduled",
+      "kickoff": null,
+      "venue": {
+        "name": "Estádio Gilberto Mestrinho (Gilbertão)",
+        "city": "Manacapuru",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 7,
+        "leg": null
+      },
+      "homeTeamId": "107",
+      "awayTeamId": "102",
+      "score": null,
+      "penaltyShootout": null
+    },
+    {
+      "date": "2027-02-20",
+      "status": "scheduled",
+      "kickoff": null,
+      "venue": {
+        "name": "Estádio Francisco Garcia",
+        "city": "Parintins",
+        "state": "Amazonas",
+        "country": "BR"
+      },
+      "stage": {
+        "id": "first-phase",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 7,
+        "leg": null
+      },
+      "homeTeamId": "106",
+      "awayTeamId": "101",
+      "score": null,
+      "penaltyShootout": null
+    }
+  ]
 }

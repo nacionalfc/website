@@ -221,10 +221,13 @@ const matchSchema = z
 const compactResultSchema = z
 	.object({
 		date: z.iso.date(),
+		status: z.enum(['scheduled', 'played']).default('played'),
+		kickoff: z.iso.datetime({ offset: true }).nullable().default(null),
+		venue: venueSchema.nullable().default(null),
 		stage: stageSchema,
 		homeTeamId: identifier,
 		awayTeamId: identifier,
-		score: scoreSchema,
+		score: scoreSchema.nullable(),
 		penaltyShootout: scoreSchema.nullable(),
 	})
 	.strict()
@@ -232,7 +235,13 @@ const compactResultSchema = z
 		if (result.homeTeamId === result.awayTeamId) {
 			context.addIssue({ code: 'custom', path: ['awayTeamId'], message: 'must differ from homeTeamId' });
 		}
-		if (result.penaltyShootout !== null && result.score.home !== result.score.away) {
+		if (result.status === 'played' && result.score === null) {
+			context.addIssue({ code: 'custom', path: ['score'], message: 'is required for a played match' });
+		}
+		if (result.status === 'scheduled' && (result.score !== null || result.penaltyShootout !== null)) {
+			context.addIssue({ code: 'custom', path: ['score'], message: 'score and penaltyShootout must be null for a scheduled match' });
+		}
+		if (result.penaltyShootout !== null && result.score !== null && result.score.home !== result.score.away) {
 			context.addIssue({ code: 'custom', path: ['penaltyShootout'], message: 'is only valid when the match score is tied' });
 		}
 		if (result.penaltyShootout !== null && result.penaltyShootout.home === result.penaltyShootout.away) {
@@ -428,25 +437,27 @@ for (const { value: competition } of competitions) {
 	if (competition.resultsCoverage === 'complete' && competition.expectedMatchCount === undefined) {
 		report(competitions.find(({ value }) => value.id === competition.id).file, `competition "${competition.id}" declares complete coverage without expectedMatchCount`);
 	}
+	const competitionRecords = combinedResults.filter(({ value }) => value.competitionId === competition.id);
 	if (competition.expectedMatchCount !== undefined) {
-		const actual = combinedResults.filter(({ value }) => value.competitionId === competition.id).length;
+		const actual = competitionRecords.length;
 		if (actual > competition.expectedMatchCount) {
 			const file = competitions.find(({ value }) => value.id === competition.id).file;
 			report(file, `competition "${competition.id}" expects at most ${competition.expectedMatchCount} matches but has ${actual}`);
-		} else if (competition.resultsCoverage === 'complete' && actual !== competition.expectedMatchCount) {
+		} else if (competition.resultsCoverage === 'complete' && competitionRecords.filter(({ value }) => value.status === 'played').length !== competition.expectedMatchCount) {
 			const file = competitions.find(({ value }) => value.id === competition.id).file;
-			report(file, `competition "${competition.id}" declares complete coverage with ${actual} of ${competition.expectedMatchCount} matches`);
+			const played = competitionRecords.filter(({ value }) => value.status === 'played').length;
+			report(file, `competition "${competition.id}" declares complete coverage with ${played} played results for ${competition.expectedMatchCount} expected matches`);
 		}
 	}
 	if (competition.resultsCoverage === 'upcoming') {
-		const actual = combinedResults.filter(({ value }) => value.competitionId === competition.id).length;
+		const actual = competitionRecords.filter(({ value }) => value.status === 'played').length;
 		if (actual > 0) {
 			const file = competitions.find(({ value }) => value.id === competition.id).file;
-			report(file, `competition "${competition.id}" has ${actual} results but is marked upcoming`);
+			report(file, `competition "${competition.id}" has ${actual} played results but is marked upcoming`);
 		}
 	}
 	if (competition.resultsCoverage === 'partial') {
-		const actual = combinedResults.filter(({ value }) => value.competitionId === competition.id).length;
+		const actual = competitionRecords.filter(({ value }) => value.status === 'played').length;
 		if (actual === 0) {
 			const file = competitions.find(({ value }) => value.id === competition.id).file;
 			report(file, `competition "${competition.id}" has no results; use upcoming coverage`);

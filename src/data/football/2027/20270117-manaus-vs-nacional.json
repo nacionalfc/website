@@ -1,0 +1,34 @@
+{
+  "id": "amazonense-2027-010",
+  "seasonId": "2027",
+  "competitionId": "amazonense-2027",
+  "stage": {
+    "id": "first-phase",
+    "type": "group",
+    "groups": {
+      "home": "A",
+      "away": "A"
+    },
+    "round": 3,
+    "leg": null
+  },
+  "status": "scheduled",
+  "date": "2027-01-17",
+  "kickoff": "2027-01-17T17:00:00-04:00",
+  "venue": {
+    "name": "Estádio Carlos Zamith",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  },
+  "homeTeamId": "102",
+  "awayTeamId": "100",
+  "score": null,
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://fafamazonas.com.br/site/arquivos/download/arqeditor/TABELA%20OFICIAL%20BAREZ%C3%83O%202027_compressed.pdf",
+    "verified": true
+  },
+  "slug": "manaus-vs-nacional-2027"
+}

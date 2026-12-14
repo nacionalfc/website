@@ -14,7 +14,7 @@ For pages and widgets rendered by Astro, import the build-time functions from `s
 - `getTeams(seasonId)` and `getCompetitions(seasonId)` for season metadata.
 - `getCompetitionMatches(seasonId, competitionId)` for one sorted list combining compact opponent results with Nacional's individual records.
 - `getCompetitionStandings(seasonId, competition)` for calculated group tables.
-- `getResultCoverage(seasonId, competition)` for `status`, `expectedMatchCount`, and `resultCount`.
+- `getResultCoverage(seasonId, competition)` for `status`, `expectedMatchCount`, `matchCount`, and played-only `resultCount`.
 - `getIndividualMatches(seasonId)` or `getMatchById(seasonId, matchId)` when full Nacional match details are needed.
 
 Use the static JSON API for external consumers or a feature that truly needs browser-side data. Do not fetch one JSON file per match row. The build-generated endpoints are:
@@ -28,7 +28,7 @@ Use the static JSON API for external consumers or a feature that truly needs bro
 /api/v1/football/seasons/{seasonId}/matches/{matchId}.json
 ```
 
-The results response has `seasonId`, `competitionId`, `status`, `expectedMatchCount`, `resultCount`, and `results`. Each result row contains the compact match summary. Nacional rows also contain `matchId` and `detailsUrl`; the detail endpoint returns the full source record. The standings response has the same coverage metadata and `groups`, each with `stageId`, `groupId`, and table rows. See the generated files under `dist/api/v1/football/` after a build for concrete examples.
+The results response has `seasonId`, `competitionId`, `status`, `expectedMatchCount`, `matchCount`, played-only `resultCount`, and `results`. Rows include scheduled fixtures and played matches. Each result row contains the compact match summary. Nacional rows also contain `matchId` and `detailsUrl`; the detail endpoint returns the full source record. The standings response has the same coverage metadata and `groups`, each with `stageId`, `groupId`, and table rows. See the generated files under `dist/api/v1/football/` after a build for concrete examples.
 
 ## Feature scope for the next implementation
 
@@ -42,19 +42,19 @@ Keep domain calculations in `src/lib/football.ts` or a dedicated domain module, 
 ## Data and calculation limits to account for
 
 - The validator checks structure, IDs, references, duplicate games, filenames, and declared counts. It cannot verify facts against the referenced source.
-- `expectedMatchCount` matching `resultCount` supports a completeness check but does not prove every result is correct.
+- `resultCount` counts only played matches; `matchCount` includes scheduled fixtures. A complete edition requires the expected number of played results, but this count does not prove every result is correct.
 - Standings start with configured group participants at zero, then calculate from played group-stage matches. The UI must respect `upcoming`, `partial`, and `complete` coverage and avoid presenting incomplete standings as final.
 - Confirm table output against the competition's official rules and published table, including participants with no played matches and any tie-break rule that needs data not stored in the current model, such as cards or a lottery.
 - Do not invent missing dates, kickoff times, venues, scores, standings, match reports, or club facts. Keep unknown data unknown.
 
-Current data note (checked 2026-12-14): `regulationsReference` is optional. The Amazonense 2027 record expects 37 matches for the full edition and is `upcoming`; its zero table is seeded from the first-phase Group A definition. Final-phase match records are not included yet. The Série C 2027 record remains `upcoming` with its existing expected count.
+Current data note (checked 2026-12-14): `regulationsReference` is optional. The Amazonense 2027 record expects 37 matches for the full edition and is `upcoming`; its zero table is seeded from the first-phase Group A definition. All 28 first-phase fixtures across seven rounds are entered, including individual records for Nacional's seven matches; kickoff times for round 7 are not yet published. Later-phase match records are not included. The Série C 2027 record remains `upcoming` with its existing expected count.
 
 ## Updating results during the season
 
-- Before any result is entered, keep the competition at `resultsCoverage: "upcoming"` and the compact results array empty. The configured Amazonense Group A still produces a table with all participants and zero statistics.
-- After a match is played, update only canonical source data. For a Nacional match, create or update its individual match record, keep its stable ID, set `status` to `played`, add the verified score/date/stage/source, and name the file with the local date and home/away slugs. For a match without Nacional, append one compact result row to the competition results file.
+- Before any result is entered, keep the competition at `resultsCoverage: "upcoming"`; scheduled fixtures are allowed in individual Nacional files and the compact competition file. The configured Amazonense Group A still produces a table with all participants and zero statistics.
+- After a match is played, update only canonical source data. For a Nacional match, create or update its individual match record, keep its stable ID, set `status` to `played`, add the verified score/date/stage/source, and name the file with the local date and home/away slugs. For a match without Nacional, change its scheduled compact row to `played` and add the verified score; if no fixture row existed, add a new compact row.
 - After the first result, change coverage to `partial`. Keep `expectedMatchCount` at 37 for the entire Amazonense edition; it includes later phases even though their match records are intentionally not included yet.
-- When final-phase fixtures and results are confirmed, add those records in a later update. Set coverage to `complete` only when the combined Nacional and compact result count reaches 37 and all entries have been source-checked.
+- When final-phase fixtures and results are confirmed, add those records in a later update. Set coverage to `complete` only when all 37 matches have been played and the combined records have been source-checked.
 - For every update, run `npm run validate:football` and `npm run build`, inspect the generated results and standings JSON, and compare the entries with FAF sources. Correct an existing record in place rather than adding a duplicate.
 
 ## Verification before acceptance
