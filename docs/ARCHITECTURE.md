@@ -11,7 +11,7 @@ The public website is a statically generated Astro application.
 | Rendering | Static Site Generation (SSG) |
 | Editorial CMS | Pages CMS |
 | Editorial formats | Markdown with structured frontmatter |
-| Future football data | Individual JSON files |
+| Football source data | Season-scoped JSON files under `src/data/football/` |
 | Validation | Zod / Astro content schemas and custom cross-reference validation |
 | Source control | GitHub |
 | Hosting | Cloudflare Pages |
@@ -32,12 +32,12 @@ The exact Astro, Pages CMS, Node.js, and deployment versions should be selected 
 
 A content change becomes public after a successful deployment; this is not a live database-backed publishing model.
 
-### Future football data
+### Football data and static API
 1. An authorised technical maintainer or automation updates JSON source records in Git.
-2. CI validates JSON schemas, identifiers, relationships, and domain rules.
-3. Astro/build scripts calculate derived data.
-4. Static pages and optional JSON resources are generated.
-5. Cloudflare Pages publishes the result.
+2. `npm run validate:football` checks schemas, identifiers, relationships, file names, duplicate results, and declared match counts.
+3. Astro imports canonical data through `src/lib/football.ts`; domain functions combine match summaries and calculate standings at build time.
+4. Astro generates pages and versioned static JSON endpoints under `/api/v1/football/`.
+5. The build writes Cloudflare Pages cache rules for football API resources; Cloudflare Pages publishes the static output.
 
 ## 3. Repository organisation
 
@@ -63,9 +63,9 @@ website/
 │   │   ├── news/
 │   │   └── institutional/
 │   ├── data/
-│   │   └── football/        # introduced in later phase
+│   │   └── football/        # canonical season-scoped source data
 │   ├── domain/
-│   │   └── football/        # introduced in later phase
+│   │   └── football/        # add only if domain logic needs its own module
 │   ├── layouts/
 │   ├── pages/
 │   └── styles/
@@ -80,7 +80,7 @@ Do not put all code in a single component. Avoid creating empty folders for spec
 ## 4. Separation of concerns
 
 - `src/content/`: editorial content managed through Astro content collections and Pages CMS.
-- `src/data/`: canonical structured data, including future football JSON records.
+- `src/data/`: canonical structured data, including the season-scoped football JSON records.
 - `src/domain/`: domain rules and calculations independent of UI.
 - `src/components/`: reusable presentation components.
 - `src/layouts/`: page-level composition and shared document structure.
@@ -122,13 +122,13 @@ Build an original design system using the official club identity. Use semantic H
 
 Keep JavaScript islands limited to genuinely interactive elements. Ordinary navigation, articles, and content should be statically rendered.
 
-## 8. Static JSON resources (future phase)
+## 8. Football data and static JSON resources
 
-The future football data model may produce static JSON resources under a versioned public path such as `/api/v1/`. These are generated build artifacts, not live API endpoints.
+Football records are canonical JSON files under `src/data/football/`, grouped into a season directory. Each season has team and competition arrays, compact non-Nacional results per competition, and one full record per Nacional match. See `docs/DATA-MODEL.md` and `docs/templates/football/README.md` for the file format and update process.
 
-Canonical source records must remain separate from generated outputs. The website should render ordinary pages at build time rather than fetch JSON in the browser unnecessarily.
+The website uses `src/lib/football.ts` functions during static generation. It should not fetch one record per row in the browser. The public, versioned static JSON endpoints serve external consumers and client-side features that need a data request. They are generated build artifacts, not a live API or a second source of truth.
 
-The precise output structure and whether generated resources live in `public/` or Astro-generated routes should be decided during the football-data phase.
+Available endpoints are listed in `docs/DATA-MODEL.md`. Results feeds combine compact opponent results with Nacional records; only Nacional records have individual detail endpoints. Standings are derived from played group-stage matches. Consumers must account for the response's coverage status before presenting a table as final.
 
 ## 9. Deployment and environments
 

@@ -80,39 +80,47 @@ The phases below are proposed delivery slices, not fixed dates. The Tech Lead co
 - Editorial team understands publishing workflow.
 - Launch approval is obtained.
 
-## Phase 4 — Football data foundation (post-MVP)
+## Phase 4 — Football data foundation (implemented)
 
 ### Work
-- Confirm team/competition/season scope.
-- Define JSON contracts and stable IDs.
-- Add Zod schemas and cross-reference validation.
-- Add match repository and domain services.
-- Establish Git review workflow for match data.
-- Add import/automation conventions.
-- Decide static JSON output contract and versioning.
+- Maintain season-scoped source records and stable IDs under `src/data/football/`.
+- Validate schemas, references, filenames, duplicate results, and declared match counts with `npm run validate:football`.
+- Combine Nacional match records and compact opponent results through `src/lib/football.ts`.
+- Generate standings and versioned static JSON endpoints during the Astro build.
+- Document data entry, factual source review, and website consumption in `docs/DATA-MODEL.md`, `docs/templates/football/README.md`, and `docs/FOOTBALL-FEATURES.md`.
 
 ### Acceptance
-- Invalid data fails CI.
+- Invalid data fails validation and the production build.
 - Referential integrity is checked.
 - Canonical data is distinct from generated output.
 - No actual match data is fabricated.
 - Historical corrections and provenance are supported.
 
-## Phase 5 — Sports features
+## Phase 5 — Football pages and widgets
+
+See `docs/FOOTBALL-FEATURES.md` for the current implementation handoff, data access interfaces, coverage behavior, and acceptance checks.
 
 ### Work
-- Fixtures and results.
-- Match detail pages and reports.
-- Competition standings calculated from completed matches.
-- Player profiles and derived statistics.
-- Match events and lineups if the data-entry process is agreed.
-- Optional static JSON resources for other consumers.
+- Build fixtures and results presentation from the combined competition results.
+- Build competition standings from derived group tables.
+- Add reusable fixtures/results/standings widgets as approved.
+- Consider individual match report pages in a separate scope; match detail JSON alone is not a report page.
 
 ### Acceptance
 - Results and standings match verified source records and competition rules.
-- Derived statistics are reproducible.
-- Match pages and data are responsive and accessible.
-- Editors/maintainers have a documented and sustainable data workflow.
+- Partial result coverage is clear and never presented as a final table.
+- Pages and widgets work at mobile and desktop widths and are keyboard accessible.
+- Derived statistics are reproducible and no unsupported facts are displayed.
+
+## Later sports features
+
+### Work
+- Player profiles and derived statistics.
+- Match events and lineups if the data-entry process is agreed.
+
+### Acceptance
+- Player statistics are derived from verified source data.
+- Features remain responsive, accessible, and within the approved data model.
 
 ## Ongoing quality gates
 

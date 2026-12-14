@@ -25,7 +25,7 @@ The initial production release prioritises:
 
 The initial release also needs responsive navigation, contact information, SEO/social metadata, accessibility fundamentals, analytics where configured, and a reliable publishing/deployment workflow.
 
-Player profiles and football-management features are planned for subsequent phases. Do not implement them prematurely unless explicitly requested.
+Fixtures/results pages, standings, and widgets are the next approved football website features; use `docs/FOOTBALL-FEATURES.md` as their implementation handoff. Player profiles and advanced football-management features remain later work unless explicitly requested.
 
 The club's identity is the actual Nacional Futebol Clube of Manaus. Do not invent club history, honours, leadership, facilities, fixtures, players, sponsors, contact details, or other factual information. Use only supplied and approved content/assets. Clearly identify placeholders in development environments.
 
@@ -37,7 +37,7 @@ The club's identity is the actual Nacional Futebol Clube of Manaus. Do not inven
 - GitHub as the source of truth and version-control platform.
 - Cloudflare Pages as the intended hosting/deployment platform.
 - Editorial content primarily in Markdown with structured frontmatter.
-- Structured football data in individual JSON files when that phase is implemented.
+- Structured football data in season-scoped JSON files under `src/data/football/`.
 - Zod (or Astro's supported content schema mechanism) for runtime/build-time data validation.
 - TypeScript for domain logic and derived statistics.
 - No database, PHP, WordPress, or always-on application backend in the initial architecture.
@@ -77,12 +77,18 @@ See `docs/DESIGN-SYSTEM.md`.
 
 - Never fabricate facts or populate production content with illustrative data.
 - Mark sample data clearly and keep it out of production builds.
-- For future football data, individual JSON records are canonical inputs; generated standings/statistics/API files are outputs and must never be manually edited.
+- For football data, source records under `src/data/football/` are canonical inputs; generated standings/statistics/API files are outputs and must never be manually edited.
 - Validate JSON syntax, schemas, IDs, references, dates, match status/score consistency, and competition rules.
 - Preserve provenance for historical results and externally sourced data where possible.
+- Store one `teams.json` and one `competitions.json` array per season directory. Store non-Nacional games in one compact `<competition-slug>-results.json`; store each Nacional match in its own `<YYYYMMDD>-<home-slug>-vs-<away-slug>.json` file.
+- Keep team IDs as numeric strings, assign Nacional FC `100`, and reuse each club's ID across seasons. Keep match IDs stable when correcting or rescheduling a match.
+- Before adding data, read `docs/DATA-MODEL.md` and `docs/templates/football/README.md`. Use official sources; do not guess missing historical dates or details. Keep `resultsCoverage` partial until the results have been checked.
+- Verify data in two ways: run `npm run validate:football` for structural and cross-reference checks, then compare dates, participants, scores, penalties, stages, and calculated standings against the cited official sources. A matching expected count does not prove factual accuracy.
+- Run `npm run build` to inspect generated static API resources after changes. Never edit generated files under `dist/` or generated API output by hand.
 - Use `America/Manaus` as the club's local time zone. Store timestamps with explicit offsets or a clearly documented UTC convention. Never rely on a visitor's browser timezone to define fixture time.
 
 See `docs/DATA-MODEL.md`.
+For the season update checklist, API routes, and website integration guidance, see `docs/templates/football/README.md` and `docs/FOOTBALL-FEATURES.md`.
 
 ## 7. Workflow and Git safety
 

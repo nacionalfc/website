@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev --background",
-    "build": "astro build",
+    "build": "npm run validate:football && astro build && node scripts/generate-football-api-headers.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "validate:football": "node scripts/validate-football-data.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
