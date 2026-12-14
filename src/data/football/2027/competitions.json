@@ -6,34 +6,49 @@
     "slug": "amazonense-2027",
     "format": "hybrid",
     "participantTeamIds": [
-        "100",
-        "101",
-        "102",
-        "103",
-        "108",
-        "105",
-        "106",
-        "107"
+      "100",
+      "101",
+      "102",
+      "103",
+      "108",
+      "105",
+      "106",
+      "107"
     ],
-    "resultsCoverage": "complete",
-    "expectedMatchCount": 39,
+    "resultsCoverage": "upcoming",
+    "expectedMatchCount": 37,
     "standings": {
+      "groups": [
+        {
+          "stageId": "first-phase",
+          "groupId": "A",
+          "teamIds": [
+            "101",
+            "108",
+            "105",
+            "103",
+            "102",
+            "100",
+            "106",
+            "107"
+          ]
+        }
+      ],
       "points": {
-        "win": 0,
-        "draw": 0,
+        "win": 3,
+        "draw": 1,
         "loss": 0
       },
       "tieBreakers": [
         "wins",
         "goalDifference",
+        "headToHead",
         "goalsFor",
         "goalsAgainst",
-        "headToHead",
-        "redCards",
-        "yellowCards",
         "lottery"
       ]
-    }
+    },
+    "regulationsReference": "https://fafamazonas.com.br/site/arquivos/download/arqeditor/BAREZAO_REC_2027.pdf"
   },
   {
     "id": "serie-c-2027",
@@ -42,9 +57,9 @@
     "slug": "brasileirao-serie-c-2027",
     "format": "hybrid",
     "participantTeamIds": [
-        "100"
+      "100"
     ],
-    "resultsCoverage": "complete",
+    "resultsCoverage": "upcoming",
     "expectedMatchCount": 64,
     "standings": {
       "points": {
