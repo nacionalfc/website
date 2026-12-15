@@ -13,8 +13,13 @@ export const GET: APIRoute = async ({ site }) => {
 	const urls = [
 		new URL('/', site).href,
 		new URL('/noticias/', site).href,
+		new URL('/calendario/', site).href,
+		new URL('/resultados/', site).href,
+		new URL('/classificacao/', site).href,
 		...articles.map((article) => new URL(getNewsPath(article), site).href),
-		...pages.map((page) => new URL(`/${page.id}/`, site).href),
+		...pages
+			.filter((page) => !['jogos-e-resultados', 'competicoes', 'calendario', 'resultados', 'classificacao'].includes(page.id))
+			.map((page) => new URL(`/${page.id}/`, site).href),
 	];
 
 	const entries = urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n');

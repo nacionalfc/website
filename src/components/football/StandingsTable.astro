@@ -1,0 +1,54 @@
+---
+import type { StandingGroup, Team } from '../../lib/football';
+
+interface Props {
+	group: StandingGroup;
+	teams: Team[];
+	provisional?: boolean;
+	coverageStatus?: 'upcoming' | 'partial' | 'complete';
+}
+
+const { group, teams, provisional = false, coverageStatus = 'upcoming' } = Astro.props;
+const teamNames = new Map(teams.map((team) => [team.id, team.popularName ?? team.name]));
+const coverageLabel = coverageStatus === 'upcoming' ? 'ainda não iniciada' : 'parcial';
+---
+
+<section class="standing-group" aria-labelledby={`group-${group.stageId}-${group.groupId}`}>
+	<h3 id={`group-${group.stageId}-${group.groupId}`}>Grupo {group.groupId}</h3>
+	<div class="standing-table-scroll" tabindex="0" aria-label={`Tabela do Grupo ${group.groupId}; use a rolagem horizontal para consultar todas as colunas`}>
+		<table class="standing-table">
+			<caption class="visually-hidden">Classificação do Grupo {group.groupId}</caption>
+			<thead>
+				<tr>
+					<th scope="col">Pos.</th>
+					<th scope="col">Clube</th>
+					<th scope="col">Pts</th>
+					<th scope="col" title="Jogos">J</th>
+					<th scope="col" title="Vitórias">V</th>
+					<th scope="col" title="Empates">E</th>
+					<th scope="col" title="Derrotas">D</th>
+					<th scope="col" title="Gols pró">GP</th>
+					<th scope="col" title="Gols contra">GC</th>
+					<th scope="col" title="Saldo de gols">SG</th>
+				</tr>
+			</thead>
+			<tbody>
+				{group.rows.map((row) => (
+					<tr>
+						<td>{provisional ? `${row.position}*` : row.position}</td>
+						<th scope="row">{teamNames.get(row.teamId) ?? 'Equipe'}</th>
+						<td>{row.points}</td>
+						<td>{row.played}</td>
+						<td>{row.wins}</td>
+						<td>{row.draws}</td>
+						<td>{row.losses}</td>
+						<td>{row.goalsFor}</td>
+						<td>{row.goalsAgainst}</td>
+						<td>{row.goalDifference}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+	{provisional && <p class="standing-note">* Posições provisórias; cobertura {coverageLabel}.</p>}
+</section>

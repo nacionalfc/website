@@ -2,21 +2,19 @@
 
 ## Purpose and current state
 
-The canonical football data model, validator, domain loader, and versioned static JSON endpoints are in place. The website presentation remains future work. The draft editorial pages `jogos-e-resultados`, `competicoes`, and `estatisticas` are placeholders; replace or extend them with data-driven presentation before publishing football content. Do not treat placeholder copy as verified facts.
+The canonical football data model, validator, build-time domain functions, and versioned static JSON endpoints are in place. The public football experience is implemented as the fixed routes `/calendario/`, `/resultados/`, and `/classificacao/`, with reusable homepage widgets. The former editorial placeholders `jogos-e-resultados` and `competicoes` are not the public football routes; `estatisticas` remains future work. Never treat placeholder copy as verified facts.
 
 Read this guide with `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/DATA-MODEL.md`, and `docs/DESIGN-SYSTEM.md` before implementing a feature.
 
-## Handoff for the next implementation session
+## Current page behavior
 
-Implement the first public football pages and widgets using the canonical data and functions described below. This scope is approved in `AGENTS.md`; do not wait for another architecture approval. Start by inspecting the Git state, current routes, page content, shared layout, and styles. Preserve any pending user changes. Keep Astro SSG and the existing CSS approach; do not add a UI framework or data dependency.
+- **Calendário** lists Nacional's scheduled matches across competitions, grouped by month and ordered soonest first. It uses canonical scheduled records only; do not invent fixtures or kickoff times.
+- **Resultados** lists Nacional's played matches across competitions, newest first and grouped by month. Rows show the score, competition and round, time and venue, and link to a match-specific official report when the source record provides one.
+- **Classificação** lists every registered competition by season. The current non-completed season is selected by default and visitors can select another available season. Full tables include position, club, points, played, wins, draws, losses, goals for, goals against, and goal difference. For competitions without seeded groups or standings data, show an unavailable state rather than a fabricated or empty table. Upcoming and partial coverage remains explicitly provisional.
+- **Homepage widgets** appear below the hero and above news in the order Próximo jogo, Classificação, Último resultado. The match widgets use the nearest scheduled match and latest played match respectively. The classification widget shows four positions, always including Nacional, with position, club, and points; it accepts a competition ID and defaults to the next scheduled match's competition. Match widgets reserve a 64px badge space until approved crest assets are available.
+- The widgets are standalone Astro components. Use the Próximo jogo widget in sidebars on most applicable pages as those layouts are introduced. Keep cards concise, individually surfaced on a white background, equal-height when grouped, and linked to their full page.
 
-1. Replace the placeholder for `jogos-e-resultados` with a responsive fixtures/results view using `getSeasons`, `getCompetitions`, and `getCompetitionMatches`. Include scheduled and played matches, make the selected season/competition understandable, group or label rounds, show unknown kickoff times as “Horário a definir”, and show scores only for played matches. Use Manaus local time. Avoid fetching an individual JSON file for each row.
-2. Replace the `competicoes` placeholder with calculated standings from `getCompetitionStandings`. Preserve seeded zero-stat teams. Label upcoming/partial tables as provisional and complete tables according to coverage; do not claim a table is final without complete coverage.
-3. Add reusable match and standings widgets from the same functions, with no duplicated data. Follow the design-system sidebar reservation and existing responsive patterns. Keep widgets concise and link to the relevant full page.
-4. Ensure the editorial `[slug].astro` route and any fixed route do not generate conflicting pages for the football slugs. Keep keyboard access, semantic table markup, focus states, and mobile layouts in scope.
-5. Run `npm run validate:football`, `npx astro check`, and `npm run build`. Inspect the rendered pages at desktop and mobile widths and inspect generated API responses under `dist/api/v1/football/`.
-
-Current data baseline (checked 2026-12-14): Amazonense 2027 has 28 confirmed first-phase fixtures in rounds 1–7, including all seven Nacional match files. It remains `upcoming`, with 0 played results and the seeded zero table; the 37-match expected edition total includes later phases, whose fixtures are intentionally not included. Round 7 has a confirmed date and venue but no kickoff times in the official schedule. Do not fill those times by inference. The Série C 2027 entry has no match data. The specific 2027 data source and in-season update workflow are documented below and in `docs/DATA-MODEL.md`.
+Current coverage is recorded in `src/data/football/`. The Amazonense 2026 edition has 39 completed results, including 13 individual Nacional match records. The Amazonense 2027 Group A is upcoming with eight seeded teams and zero statistics; scheduled matches do not count as results. The Série C 2027 currently has no result data or seeded standings groups, so do not present a Série C table as populated. Check canonical records and cited official sources before changing these statements or publishing new counts.
 
 ## Data access
 
@@ -28,6 +26,7 @@ For pages and widgets rendered by Astro, import the build-time functions from `s
 - `getCompetitionStandings(seasonId, competition)` for calculated group tables.
 - `getResultCoverage(seasonId, competition)` for `status`, `expectedMatchCount`, `matchCount`, and played-only `resultCount`.
 - `getIndividualMatches(seasonId)` or `getMatchById(seasonId, matchId)` when full Nacional match details are needed.
+- `getNextNationalMatch`, `getLatestNationalResult`, and `getNationalClassificationPreview` from `src/lib/football-widgets.ts` for reusable widget data. The classification preview accepts an optional competition ID.
 
 Use the static JSON API for external consumers or a feature that truly needs browser-side data. Do not fetch one JSON file per match row. The build-generated endpoints are:
 
@@ -42,14 +41,7 @@ Use the static JSON API for external consumers or a feature that truly needs bro
 
 The results response has `seasonId`, `competitionId`, `status`, `expectedMatchCount`, `matchCount`, played-only `resultCount`, and `results`. Rows include scheduled fixtures and played matches. Each result row contains the compact match summary. Nacional rows also contain `matchId` and `detailsUrl`; the detail endpoint returns the full source record. The standings response has the same coverage metadata and `groups`, each with `stageId`, `groupId`, and table rows. See the generated files under `dist/api/v1/football/` after a build for concrete examples.
 
-## Feature scope for the next implementation
-
-- Build the fixtures and results experience from the existing Jogos e Resultados placeholder, using one combined match list and the canonical season/competition metadata.
-- Present calculated standings from competition data and clearly distinguish upcoming/partial provisional coverage from complete results. Never imply an upcoming or partial table is final.
-- Build reusable, concise widgets from the same functions and records. Follow the existing design-system reservation for future widgets; confirm their final page placement and content with the Tech Lead during feature work.
-- A match row may link to Nacional's detail JSON. A public match report page is not part of this phase unless separately approved; opponent detail pages are not available in the source model.
-
-Keep domain calculations in `src/lib/football.ts` or a dedicated domain module, not inside Astro markup. Keep client-side JavaScript minimal; static build-time rendering is the default.
+Keep domain calculations in `src/lib/football.ts` or a dedicated domain module, not inside Astro markup. The football pages and widgets render from build-time data; use the static API for external consumers or a feature that genuinely needs browser-side data. Keep client-side JavaScript minimal.
 
 ## Data and calculation limits to account for
 

@@ -1,0 +1,119 @@
+---
+import type { CompetitionMatch, Team } from '../../lib/football';
+
+interface Props {
+	matches: CompetitionMatch[];
+	teams: Team[];
+	limit?: number;
+	compact?: boolean;
+	showCompetition?: boolean;
+	competitionNames?: Record<string, string>;
+	showTeamBadgePlaceholder?: boolean;
+	showMatchReport?: boolean;
+}
+
+const {
+	matches,
+	teams,
+	limit,
+	compact = false,
+	showCompetition = false,
+	competitionNames = {},
+	showTeamBadgePlaceholder = false,
+	showMatchReport = false,
+} = Astro.props;
+const teamNames = new Map(teams.map((team) => [team.id, team.popularName ?? team.name]));
+const visibleMatches = limit ? matches.slice(-limit).reverse() : matches;
+const dayFormatter = new Intl.DateTimeFormat('pt-BR', {
+	day: '2-digit', timeZone: 'UTC',
+});
+const monthFormatter = new Intl.DateTimeFormat('pt-BR', {
+	month: 'short', timeZone: 'UTC',
+});
+const fullDateFormatter = new Intl.DateTimeFormat('pt-BR', {
+	day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+const kickoffFormatter = new Intl.DateTimeFormat('pt-BR', {
+	hour: '2-digit', minute: '2-digit', timeZone: 'America/Manaus',
+});
+
+const formatDay = (date: string | null) => date ? dayFormatter.format(new Date(`${date}T00:00:00Z`)) : '—';
+const formatMonth = (date: string | null) => date ? monthFormatter.format(new Date(`${date}T00:00:00Z`)).replace('.', '') : 'Data';
+const formatFullDate = (date: string | null) => date ? fullDateFormatter.format(new Date(`${date}T00:00:00Z`)) : 'Data a definir';
+const formatKickoff = (kickoff: string | null) => kickoff
+	? kickoffFormatter.format(new Date(kickoff))
+	: 'Horário a definir';
+const stageLabels: Record<string, string> = {
+	'first-turn-final': 'Final do 1º turno',
+	'first-turn-playoff': 'Playoff do 1º turno',
+	'first-turn-semifinal': 'Semifinal do 1º turno',
+	'overall-final': 'Final do campeonato',
+	'second-turn-final': 'Final do 2º turno',
+	'second-turn-playoff': 'Playoff do 2º turno',
+	'second-turn-semifinal': 'Semifinal do 2º turno',
+};
+const formatStage = (stage: CompetitionMatch['stage']) => stage.round
+	? `Rodada ${stage.round}`
+	: stageLabels[stage.id] ?? 'Fase da competição';
+---
+
+{visibleMatches.length > 0 ? (
+	<ol class:list={['match-list', showCompetition && 'match-list--calendar', showMatchReport && 'match-list--results']}>
+		{visibleMatches.map((match) => (
+			<li class:list={['match-list__item', compact && 'match-list__item--compact', showCompetition && 'match-list__item--calendar', showMatchReport && 'match-list__item--results']}>
+				<div class="match-list__date">
+					<time datetime={match.date ?? undefined} aria-label={formatFullDate(match.date)}>
+						<span>{formatDay(match.date)}</span><span>{formatMonth(match.date)}</span>
+					</time>
+					{!compact && !showCompetition && <span class="match-list__round">{formatStage(match.stage)}</span>}
+				</div>
+				<div class="match-list__fixture">
+					<span class="match-list__team">
+						{compact && showTeamBadgePlaceholder && <span class="match-list__badge-placeholder" aria-hidden="true"></span>}
+						<span class="match-list__team-name">{teamNames.get(match.homeTeamId) ?? 'Equipe'}</span>
+						{!compact && showTeamBadgePlaceholder && <span class="match-list__badge-placeholder" aria-hidden="true"></span>}
+					</span>
+					{showCompetition && match.status !== 'played' ? (
+						<strong class="match-list__versus">×<span class="visually-hidden"> contra </span></strong>
+					) : match.status === 'played' && match.score ? (
+						<strong class="match-list__score" aria-label={`${match.score.home} a ${match.score.away}`}>
+							{match.score.home} <span aria-hidden="true">–</span> {match.score.away}
+						</strong>
+					) : (
+						<strong class="match-list__time">{formatKickoff(match.kickoff)}</strong>
+					)}
+					<span class="match-list__team">
+						{showTeamBadgePlaceholder && <span class="match-list__badge-placeholder" aria-hidden="true"></span>}
+						<span class="match-list__team-name">{teamNames.get(match.awayTeamId) ?? 'Equipe'}</span>
+					</span>
+				</div>
+				{compact && <span class="match-list__compact-venue">{match.venue?.name ?? 'Local a definir'}</span>}
+				{showCompetition && (
+					<div class="match-list__details">
+						<span>{competitionNames[match.competitionId] ?? 'Competição'} · {formatStage(match.stage)}</span>
+						<span>{formatKickoff(match.kickoff)} · {match.venue?.name ?? 'Local a definir'}</span>
+					</div>
+				)}
+				{showMatchReport && (
+					<div class="match-list__report">
+						{match.hasIndividualRecord && match.source.reference ? (
+							<a href={match.source.reference} target="_blank" rel="noreferrer" aria-label={`Abrir súmula de ${teamNames.get(match.homeTeamId) ?? 'Equipe'} contra ${teamNames.get(match.awayTeamId) ?? 'Equipe'}`}>
+								Súmula
+							</a>
+						) : (
+							<span aria-label="Súmula indisponível">—</span>
+						)}
+					</div>
+				)}
+				{!compact && !showCompetition && match.status === 'scheduled' && match.venue?.name && (
+					<span class="match-list__venue">{match.venue.name}</span>
+				)}
+				{match.penaltyShootout && (
+					<span class="match-list__penalties">Pênaltis: {match.penaltyShootout.home} a {match.penaltyShootout.away}</span>
+				)}
+			</li>
+		))}
+	</ol>
+) : (
+	<p class="football-empty">Não há partidas registradas para esta competição.</p>
+)}

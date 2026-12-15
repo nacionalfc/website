@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StandingsTable from '../components/football/StandingsTable.astro';
+import { getCompetitionStandings, getCompetitions, getResultCoverage, getSeasons, getTeams } from '../lib/football';
+import '../styles/football.css';
+
+const seasons = getSeasons();
+const currentSeason = seasons.find((season) => season.status === 'active')
+	?? [...seasons].reverse().find((season) => season.status === 'upcoming')
+	?? seasons.at(-1);
+const competitions = seasons.flatMap((season) =>
+	getCompetitions(season.seasonId).map((competition) => ({
+		season,
+		competition,
+		standings: getCompetitionStandings(season.seasonId, competition),
+		coverage: getResultCoverage(season.seasonId, competition),
+	})),
+);
+const coverageLabel = (status: 'upcoming' | 'partial' | 'complete') => ({
+	upcoming: 'cobertura futura',
+	partial: 'dados parciais',
+	complete: 'dados completos',
+})[status];
+---
+
+<Layout
+	title="Classificação | Nacional Futebol Clube"
+	description="Tabelas de classificação das competições disputadas pelo Nacional Futebol Clube, calculadas a partir dos resultados registrados."
+>
+	<main id="main-content" class="football-page" tabindex="-1">
+		<header class="football-page__heading">
+			<h1>Classificação</h1>
+		</header>
+		{currentSeason && (
+			<div class="season-selector">
+				<select id="classification-season" name="season" aria-label="Temporada">
+					{seasons.map((season) => (
+						<option value={season.seasonId} selected={season.seasonId === currentSeason.seasonId}>
+							{season.name}
+						</option>
+					))}
+				</select>
+			</div>
+		)}
+	{competitions.map(({ season, competition, standings, coverage }) => (
+		<section
+			class="football-section classification-season"
+			aria-labelledby={`competition-${competition.id}`}
+			data-season-id={season.seasonId}
+			hidden={season.seasonId !== currentSeason?.seasonId}
+		>
+			<div class="football-section__heading">
+				<h2 id={`competition-${competition.id}`}>{competition.name}</h2>
+				<p class="football-status" role="status">
+					{season.name} · {coverage.resultCount} resultados · {coverageLabel(coverage.status)}
+				</p>
+			</div>
+			{standings.length > 0 ? standings.map((group) => (
+				<StandingsTable
+					group={group}
+					teams={getTeams(season.seasonId)}
+					provisional={coverage.status !== 'complete'}
+					coverageStatus={coverage.status}
+				/>
+			)) : (
+				<p class="football-empty">A classificação desta competição ainda não está disponível.</p>
+			)}
+		</section>
+	))}
+	</main>
+</Layout>
+
+<script>
+	const seasonSelector = document.querySelector<HTMLSelectElement>('#classification-season');
+	const seasonSections = document.querySelectorAll<HTMLElement>('.classification-season');
+
+	seasonSelector?.addEventListener('change', () => {
+		for (const section of seasonSections) {
+			section.hidden = section.dataset.seasonId !== seasonSelector.value;
+		}
+	});
+</script>

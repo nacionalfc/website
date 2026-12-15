@@ -1,0 +1,46 @@
+---
+import { getNationalClassificationPreview } from '../../lib/football-widgets';
+
+interface Props {
+	competitionId?: string;
+}
+
+const { competitionId } = Astro.props;
+const preview = getNationalClassificationPreview(competitionId);
+const teamNames = new Map(preview?.teams.map((team) => [team.id, team.popularName ?? team.name]) ?? []);
+const coverageLabel = preview?.coverageStatus === 'upcoming'
+	? 'Provisória'
+	: preview?.coverageStatus === 'partial'
+		? 'Parcial'
+		: 'Completa';
+const competitionLabel = preview?.competition.name.replace(/^Campeonato /, '').replace(' Série A', '');
+---
+
+<section class="football-widget" aria-labelledby="classification-widget-title">
+	<h2 id="classification-widget-title">Classificação</h2>
+	{preview ? (
+		<>
+			<div class="football-widget__heading-meta">
+				<p class="football-widget__context">{competitionLabel} · Grupo {preview.group.groupId}</p>
+				<span class:list={['football-badge', preview.coverageStatus !== 'complete' && 'football-badge--provisional']}>{coverageLabel}</span>
+			</div>
+			<div class="standing-table-scroll">
+				<table class="standing-table classification-widget__table">
+					<caption class="visually-hidden">Quatro posições da classificação do Grupo {preview.group.groupId}, incluindo o Nacional</caption>
+					<thead><tr><th scope="col">Pos.</th><th scope="col">Clube</th><th scope="col">Pts</th></tr></thead>
+					<tbody>
+						{preview.rows.map((row) => (
+							<tr>
+								<td>{preview.coverageStatus === 'complete' ? row.position : `${row.position}*`}</td>
+								<th scope="row">{teamNames.get(row.teamId) ?? 'Equipe'}</th>
+								<td>{row.points}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			{preview.coverageStatus !== 'complete' && <p class="standing-note">* Posições provisórias.</p>}
+		</>
+	) : <p class="football-empty">Não há classificação cadastrada.</p>}
+	<a class="football-widget__link" href="/classificacao/">Ver classificação</a>
+</section>

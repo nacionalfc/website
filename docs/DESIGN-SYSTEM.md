@@ -27,9 +27,9 @@ Keep source brand assets in a clearly documented location such as `public/brand/
 - Darker and lighter blues may support hierarchy and contrast, but should not be presented as additional official identity values.
 - Use a Victory-informed, editorial-first layout: a clear club identity header, prominent navigation, a lead story, and recent news. Adapt its information hierarchy rather than copying its WordPress theme or assets.
 - The current shell uses a royal-blue identity header and darker navigation band on larger screens. On mobile, use a single-row crest, short club name, and menu button; the expanded menu lists one link per row.
-- Larger-screen primary navigation includes Home, News, Club, Elenco, Jogos, and Competições, with an Institutional dropdown for the remaining fixed pages.
+- Larger-screen primary navigation includes Início, Calendário, Resultados, Classificação, Notícias, and Elenco, with a Clube dropdown for institutional pages.
 - On the homepage, feature the latest visible news article when available. When the site has no published news, show the club identity and a restrained development notice only in development builds.
-- On the news index, use a paginated vertical feed in the main column and reserve a right sidebar for future club widgets. Do not add match, standings, player, or other sports widgets until those features and verified data are in scope.
+- On the news index, use a paginated vertical feed in the main column; when its sidebar is introduced, the reusable Próximo jogo widget is approved for placement there. Do not add player or other unapproved sports widgets.
 - Use white and neutral surfaces to support readability.
 - Use blue for navigation, calls to action, selected states, and identity elements.
 - Use darker/lighter blue variants only where consistent with the supplied identity and contrast requirements.
@@ -80,12 +80,13 @@ Requirements:
 Recommended hierarchy:
 1. Global header and navigation.
 2. Hero using approved club photography/brand assets and a clear institutional message.
-3. Featured/latest news.
-4. Club introduction or institutional highlight.
-5. Optional approved call to action.
-6. Footer and contact/social information.
+3. Separate white football widgets: Próximo jogo, Classificação, Último resultado.
+4. Featured/latest news.
+5. Club introduction or institutional highlight.
+6. Optional approved call to action.
+7. Footer and contact/social information.
 
-Do not display empty future-match or statistics widgets in the MVP. Leave room in the component architecture for their later introduction.
+Football widgets are build-time rendered from canonical data and should use clear empty states when the relevant records are unavailable. Keep match and standings widgets reusable for sidebars, but do not show fabricated data. Match widgets reserve a 64px area for approved club crests; until assets are supplied, this remains a neutral placeholder.
 
 ### News listing
 - Use a two-column desktop layout: a vertical article feed and a right sidebar reserved for future widgets.

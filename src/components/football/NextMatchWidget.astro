@@ -1,0 +1,18 @@
+---
+import { getNextNationalMatch } from '../../lib/football-widgets';
+import MatchList from './MatchList.astro';
+
+const featured = getNextNationalMatch();
+const competitionLabel = featured?.competition.name.replace(/^Campeonato /, '').replace(' Série A', '');
+---
+
+<section class="football-widget" aria-labelledby="next-match-widget-title">
+	<h2 id="next-match-widget-title">Próximo jogo</h2>
+	{featured ? (
+		<>
+			<p class="football-widget__context">{competitionLabel}</p>
+			<MatchList matches={[featured.match]} teams={featured.teams} compact showTeamBadgePlaceholder />
+		</>
+	) : <p class="football-empty">Não há próximo jogo cadastrado.</p>}
+	<a class="football-widget__link" href="/calendario/">Ver calendário</a>
+</section>

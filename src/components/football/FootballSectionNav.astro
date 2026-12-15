@@ -1,0 +1,18 @@
+---
+interface Props {
+	active: 'calendar' | 'results' | 'classification';
+}
+
+const { active } = Astro.props;
+const links = [
+	{ id: 'calendar', href: '/calendario/', label: 'Calendário' },
+	{ id: 'results', href: '/resultados/', label: 'Resultados' },
+	{ id: 'classification', href: '/classificacao/', label: 'Classificação' },
+] as const;
+---
+
+<nav class="football-section-nav" aria-label="Seções do futebol">
+	{links.map((link) => (
+		<a href={link.href} aria-current={active === link.id ? 'page' : undefined}>{link.label}</a>
+	))}
+</nav>

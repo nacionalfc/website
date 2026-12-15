@@ -2,7 +2,7 @@
   {
     "id": "100",
     "name": "Nacional Futebol Clube",
-    "popularName": "Nacional-AM",
+    "popularName": "Nacional",
     "slug": "nacional",
     "abbreviation": "NAM"
   },
@@ -30,7 +30,7 @@
   {
     "id": "108",
     "name": "Nacional Fast Clube",
-    "popularName": "Fast",
+    "popularName": "Fast Clube",
     "slug": "fast",
     "abbreviation": "FAS"
   },
@@ -51,7 +51,7 @@
   {
     "id": "107",
     "name": "Princesa do Solimões Esporte Clube",
-    "popularName": "Princesa do Solimões",
+    "popularName": "Princesa",
     "slug": "princesa-do-solimoes",
     "abbreviation": "PSO"
   }

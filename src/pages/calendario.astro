@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MatchList from '../components/football/MatchList.astro';
+import { getCompetitionMatches, getCompetitions, getSeasons, getTeams } from '../lib/football';
+import '../styles/football.css';
+
+const nacionalTeamId = '100';
+const activeSeasons = getSeasons().filter((season) => season.status !== 'completed');
+const competitions = activeSeasons.flatMap((season) => getCompetitions(season.seasonId));
+const competitionNames = Object.fromEntries(competitions.map((competition) => [competition.id, competition.name]));
+const teams = [...new Map(activeSeasons.flatMap((season) => getTeams(season.seasonId)).map((team) => [team.id, team])).values()];
+
+const fixtures = activeSeasons.flatMap((season) =>
+	getCompetitions(season.seasonId).flatMap((competition) =>
+		getCompetitionMatches(season.seasonId, competition.id)
+			.filter((match) => match.status === 'scheduled' &&
+				(match.homeTeamId === nacionalTeamId || match.awayTeamId === nacionalTeamId))
+			.map((match) => ({ ...match, competitionName: competition.name })),
+	),
+).sort((first, second) => {
+	if (first.date === null) return second.date === null ? 0 : 1;
+	if (second.date === null) return -1;
+	const byDate = first.date.localeCompare(second.date);
+	if (byDate !== 0) return byDate;
+	if (first.kickoff === null) return second.kickoff === null ? first.competitionName.localeCompare(second.competitionName) : 1;
+	if (second.kickoff === null) return -1;
+	return Date.parse(first.kickoff) - Date.parse(second.kickoff) || first.competitionName.localeCompare(second.competitionName);
+});
+
+const monthFormatter = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthGroups = new Map<string, { label: string; matches: typeof fixtures }>();
+for (const fixture of fixtures) {
+	const monthKey = fixture.date?.slice(0, 7) ?? 'undated';
+	const label = fixture.date
+		? monthFormatter.format(new Date(`${fixture.date}T00:00:00Z`)).replace(/^./, (letter) => letter.toLocaleUpperCase('pt-BR'))
+		: 'Data a definir';
+	const group = monthGroups.get(monthKey) ?? { label, matches: [] };
+	group.matches.push(fixture);
+	monthGroups.set(monthKey, group);
+}
+---
+
+<Layout
+	title="Calendário | Nacional Futebol Clube"
+	description="Próximas partidas do Nacional Futebol Clube nas competições com calendário cadastrado."
+>
+	<main id="main-content" class="football-page" tabindex="-1">
+		<header class="football-page__heading">
+			<h1 id="calendar-title">Próximos Jogos</h1>
+			<p class="football-status" role="status">{fixtures.length} partidas agendadas</p>
+		</header>
+		{monthGroups.size > 0 ? (
+			[...monthGroups.entries()].map(([monthKey, group]) => (
+				<section class="football-section calendar-month" aria-labelledby={`calendar-month-${monthKey}`}>
+					<h2 id={`calendar-month-${monthKey}`}>{group.label}</h2>
+					<MatchList
+						matches={group.matches}
+						teams={teams}
+						showCompetition
+						competitionNames={competitionNames}
+						showTeamBadgePlaceholder
+					/>
+				</section>
+			))
+		) : (
+			<p class="football-empty">Não há próximos jogos do Nacional cadastrados.</p>
+		)}
+	</main>
+</Layout>

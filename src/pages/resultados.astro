@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MatchList from '../components/football/MatchList.astro';
+import { getCompetitionMatches, getCompetitions, getSeasons, getTeams } from '../lib/football';
+import '../styles/football.css';
+
+const nacionalTeamId = '100';
+const seasons = getSeasons();
+const competitions = seasons.flatMap((season) => getCompetitions(season.seasonId));
+const competitionNames = Object.fromEntries(competitions.map((competition) => [competition.id, competition.name]));
+const teams = [...new Map(seasons.flatMap((season) => getTeams(season.seasonId)).map((team) => [team.id, team])).values()];
+
+const results = seasons.flatMap((season) =>
+	getCompetitions(season.seasonId).flatMap((competition) =>
+		getCompetitionMatches(season.seasonId, competition.id)
+			.filter((match) => match.status === 'played' && match.score !== null &&
+				(match.homeTeamId === nacionalTeamId || match.awayTeamId === nacionalTeamId)),
+	),
+).sort((first, second) => {
+	const byDate = (second.date ?? '').localeCompare(first.date ?? '');
+	if (byDate !== 0) return byDate;
+	return (second.kickoff ? Date.parse(second.kickoff) : 0) - (first.kickoff ? Date.parse(first.kickoff) : 0);
+});
+
+const monthFormatter = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthGroups = new Map<string, { label: string; matches: typeof results }>();
+for (const result of results) {
+	const monthKey = result.date?.slice(0, 7) ?? 'undated';
+	const label = result.date
+		? monthFormatter.format(new Date(`${result.date}T00:00:00Z`)).replace(/^./, (letter) => letter.toLocaleUpperCase('pt-BR'))
+		: 'Data não informada';
+	const group = monthGroups.get(monthKey) ?? { label, matches: [] };
+	group.matches.push(result);
+	monthGroups.set(monthKey, group);
+}
+---
+
+<Layout
+	title="Resultados | Nacional Futebol Clube"
+	description="Resultados das partidas do Nacional Futebol Clube em todas as competições, da mais recente à mais antiga."
+>
+	<main id="main-content" class="football-page" tabindex="-1">
+		<header class="football-page__heading">
+			<h1>Resultados</h1>
+			<p class="football-status" role="status">{results.length} partidas disputadas</p>
+		</header>
+		{monthGroups.size > 0 ? (
+			[...monthGroups.entries()].map(([monthKey, group]) => (
+				<section class="football-section calendar-month" aria-labelledby={`results-month-${monthKey}`}>
+					<h2 id={`results-month-${monthKey}`}>{group.label}</h2>
+					<MatchList
+						matches={group.matches}
+						teams={teams}
+						showCompetition
+						competitionNames={competitionNames}
+						showTeamBadgePlaceholder
+						showMatchReport
+					/>
+				</section>
+			))
+		) : (
+			<p class="football-empty">Ainda não há resultados do Nacional cadastrados.</p>
+		)}
+	</main>
+</Layout>

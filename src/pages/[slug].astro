@@ -11,6 +11,7 @@ interface Props {
 
 export const getStaticPaths = (async () => {
 	const reservedSlugs = new Set(['noticias']);
+	const featureSlugs = new Set(['calendario', 'resultados', 'classificacao', 'jogos-e-resultados', 'competicoes']);
 	const pages = await getVisiblePages();
 	const conflicts = pages.filter((page) => reservedSlugs.has(page.id));
 
@@ -20,7 +21,7 @@ export const getStaticPaths = (async () => {
 		);
 	}
 
-	return pages.map((page) => ({
+	return pages.filter((page) => !featureSlugs.has(page.id)).map((page) => ({
 		params: { slug: page.id },
 		props: { page },
 	}));
