@@ -14,7 +14,7 @@
 	margin: 0 0 1.5rem;
 	color: var(--color-brand-blue-dark);
 	font-family: var(--font-display);
-	font-size: clamp(2rem, 4vw, 3rem);
+	font-size: clamp(1.9rem, 4.2vw, 2.8rem);
 	line-height: 1.1;
 }
 
@@ -104,27 +104,6 @@
 
 .news-pagination a:last-child {
 	text-align: right;
-}
-
-.news-archive__sidebar {
-	align-self: start;
-	padding: 1.25rem;
-	border: 1px solid var(--color-border);
-	border-top: 0.25rem solid var(--color-brand-blue);
-	background: var(--color-surface);
-}
-
-.news-archive__sidebar h2 {
-	margin: 0;
-	color: var(--color-brand-blue-dark);
-	font-family: var(--font-display);
-	font-size: 1.125rem;
-}
-
-.news-archive__sidebar p {
-	margin: 0.75rem 0 0;
-	color: var(--color-muted);
-	line-height: 1.5;
 }
 
 .news-listing {
@@ -226,8 +205,13 @@
 
 @media (min-width: 60rem) {
 	.news-archive__layout {
-		grid-template-columns: minmax(0, 2fr) minmax(14rem, 0.85fr);
+		grid-template-columns: minmax(0, 2fr) minmax(17rem, 0.9fr);
 		align-items: start;
+	}
+
+	.news-archive__layout > .club-football-sidebar {
+		position: sticky;
+		top: 1rem;
 	}
 
 	.news-feed-item {

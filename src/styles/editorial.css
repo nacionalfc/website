@@ -14,9 +14,9 @@
 	margin: 0;
 	color: var(--color-brand-blue-dark);
 	font-family: var(--font-display);
-	font-size: clamp(2.25rem, 6vw, 4rem);
-	line-height: 1.05;
-	letter-spacing: -0.04em;
+	font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+	line-height: 1.1;
+	letter-spacing: -0.035em;
 }
 
 .page-heading p {
@@ -38,7 +38,30 @@
 
 .article-header {
 	max-width: 52rem;
-	margin: 0 auto 2rem;
+	margin: 0 0 1.75rem;
+}
+
+.editorial-content-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: 2rem;
+}
+
+.editorial-content-layout__main {
+	min-width: 0;
+}
+
+.club-football-sidebar {
+	display: grid;
+	min-width: 0;
+	align-content: start;
+	gap: 1rem;
+}
+
+.club-football-sidebar .football-widget {
+	min-height: 0;
+	margin: 0;
 }
 
 .article-header__summary {
@@ -96,4 +119,16 @@
 	color: var(--color-brand-blue-dark);
 	text-decoration-thickness: 0.08em;
 	text-underline-offset: 0.15em;
+}
+
+@media (min-width: 64rem) {
+	.editorial-content-layout {
+		grid-template-columns: minmax(0, 2fr) minmax(17rem, 0.9fr);
+		gap: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.editorial-content-layout > .club-football-sidebar {
+		position: sticky;
+		top: 1rem;
+	}
 }

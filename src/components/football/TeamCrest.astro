@@ -1,0 +1,32 @@
+---
+import type { Team } from '../../lib/football';
+
+interface Props {
+	team?: Team;
+	size?: keyof Team['crest'];
+	className: string;
+	placeholderClassName: string;
+}
+
+const {
+	team,
+	size = 'small',
+	className,
+	placeholderClassName,
+} = Astro.props;
+const crestPath = team?.crest[size];
+const dimensions = { small: 64, medium: 128, large: 256 } as const;
+---
+
+{crestPath ? (
+	<img
+		class={className}
+		src={crestPath}
+		width={dimensions[size]}
+		height={dimensions[size]}
+		alt=""
+		decoding="async"
+	/>
+) : (
+	<span class={placeholderClassName} aria-hidden="true"></span>
+)}

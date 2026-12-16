@@ -37,6 +37,11 @@ const teamSchema = z
 		popularName: z.string().trim().min(1).optional(),
 		slug,
 		abbreviation: z.string().trim().min(1).optional(),
+		crest: z.object({
+			small: z.string(),
+			medium: z.string(),
+			large: z.string(),
+		}).strict(),
 	})
 	.strict();
 

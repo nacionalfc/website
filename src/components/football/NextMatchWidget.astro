@@ -11,7 +11,7 @@ const competitionLabel = featured?.competition.name.replace(/^Campeonato /, '').
 	{featured ? (
 		<>
 			<p class="football-widget__context">{competitionLabel}</p>
-			<MatchList matches={[featured.match]} teams={featured.teams} compact showTeamBadgePlaceholder />
+			<MatchList matches={[featured.match]} teams={featured.teams} compact showTeamCrests />
 		</>
 	) : <p class="football-empty">Não há próximo jogo cadastrado.</p>}
 	<a class="football-widget__link" href="/calendario/">Ver calendário</a>

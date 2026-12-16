@@ -1,5 +1,6 @@
 ---
 import { getNationalClassificationPreview } from '../../lib/football-widgets';
+import TeamCrest from './TeamCrest.astro';
 
 interface Props {
 	competitionId?: string;
@@ -8,6 +9,7 @@ interface Props {
 const { competitionId } = Astro.props;
 const preview = getNationalClassificationPreview(competitionId);
 const teamNames = new Map(preview?.teams.map((team) => [team.id, team.popularName ?? team.name]) ?? []);
+const teamsById = new Map(preview?.teams.map((team) => [team.id, team]) ?? []);
 const coverageLabel = preview?.coverageStatus === 'upcoming'
 	? 'Provisória'
 	: preview?.coverageStatus === 'partial'
@@ -32,7 +34,16 @@ const competitionLabel = preview?.competition.name.replace(/^Campeonato /, '').r
 						{preview.rows.map((row) => (
 							<tr>
 								<td>{preview.coverageStatus === 'complete' ? row.position : `${row.position}*`}</td>
-								<th scope="row">{teamNames.get(row.teamId) ?? 'Equipe'}</th>
+								<th scope="row">
+									<span class="standing-table__team">
+										<TeamCrest
+											team={teamsById.get(row.teamId)}
+											className="standing-table__crest"
+											placeholderClassName="standing-table__crest-placeholder"
+										/>
+										<span>{teamNames.get(row.teamId) ?? 'Equipe'}</span>
+									</span>
+								</th>
 								<td>{row.points}</td>
 							</tr>
 						))}

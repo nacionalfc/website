@@ -286,6 +286,14 @@
 	background: var(--color-surface);
 }
 
+.match-list__badge {
+	display: block;
+	width: 2.5rem;
+	height: 2.5rem;
+	flex: 0 0 2.5rem;
+	object-fit: contain;
+}
+
 .match-list__score,
 .match-list__time {
 	min-width: 3.5rem;
@@ -403,6 +411,12 @@
 	flex-basis: 4rem;
 }
 
+.match-list__item--compact .match-list__badge {
+	width: 4rem;
+	height: 4rem;
+	flex-basis: 4rem;
+}
+
 .match-list__item--compact .match-list__compact-venue {
 	color: var(--color-muted);
 	font-size: 0.75rem;
@@ -485,6 +499,30 @@
 .standing-table tbody th[scope='row'] {
 	min-width: 10rem;
 	text-align: left;
+}
+
+.standing-table__team {
+	display: inline-flex;
+	min-width: 0;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.standing-table__crest,
+.standing-table__crest-placeholder {
+	width: 1.5rem;
+	height: 1.5rem;
+	flex: 0 0 1.5rem;
+}
+
+.standing-table__crest {
+	object-fit: contain;
+}
+
+.standing-table__crest-placeholder {
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background: var(--color-surface);
 }
 
 .standing-table:not(.classification-widget__table) tbody td,

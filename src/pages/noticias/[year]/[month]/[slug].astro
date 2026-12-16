@@ -2,8 +2,10 @@
 import { render, type CollectionEntry } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../../../layouts/Layout.astro';
+import ClubFootballSidebar from '../../../../components/football/ClubFootballSidebar.astro';
 import { formatEditorialDate, getVisibleNews } from '../../../../lib/editorial';
 import '../../../../styles/editorial.css';
+import '../../../../styles/football.css';
 
 interface Props {
 	article: CollectionEntry<'news'>;
@@ -34,34 +36,37 @@ const { Content } = await render(article);
 	imageAlt={article.data.featuredImageAlt}
 >
 	<main id="main-content" class="page-main" tabindex="-1">
-		<article>
-			<header class="article-header">
-				<h1>{article.data.title}</h1>
-				<p class="article-header__summary">{article.data.summary}</p>
-				<div class="article-meta">
-					<time datetime={article.data.publishedAt}>
-						Publicado em {formatEditorialDate(article.data.publishedAt)}
-					</time>
-					{article.data.updatedAt && (
-						<time datetime={article.data.updatedAt}>
-							Atualizado em {formatEditorialDate(article.data.updatedAt)}
+		<div class="editorial-content-layout">
+			<article class="editorial-content-layout__main">
+				<header class="article-header">
+					<h1>{article.data.title}</h1>
+					<p class="article-header__summary">{article.data.summary}</p>
+					<div class="article-meta">
+						<time datetime={article.data.publishedAt}>
+							Publicado em {formatEditorialDate(article.data.publishedAt)}
 						</time>
-					)}
+						{article.data.updatedAt && (
+							<time datetime={article.data.updatedAt}>
+								Atualizado em {formatEditorialDate(article.data.updatedAt)}
+							</time>
+						)}
+					</div>
+				</header>
+
+				{article.data.featuredImage && (
+					<img
+						class="article-image"
+						src={article.data.featuredImage}
+						alt={article.data.featuredImageAlt ?? ''}
+						fetchpriority="high"
+					/>
+				)}
+
+				<div class="article-body">
+					<Content />
 				</div>
-			</header>
-
-			{article.data.featuredImage && (
-				<img
-					class="article-image"
-					src={article.data.featuredImage}
-					alt={article.data.featuredImageAlt ?? ''}
-					fetchpriority="high"
-				/>
-			)}
-
-			<div class="article-body">
-				<Content />
-			</div>
-		</article>
+			</article>
+			<ClubFootballSidebar />
+		</div>
 	</main>
 </Layout>

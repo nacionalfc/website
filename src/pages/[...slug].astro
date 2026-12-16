@@ -2,8 +2,10 @@
 import { render, type CollectionEntry } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../layouts/Layout.astro';
+import ClubFootballSidebar from '../components/football/ClubFootballSidebar.astro';
 import { getVisiblePages } from '../lib/editorial';
 import '../styles/editorial.css';
+import '../styles/football.css';
 
 interface Props {
 	page: CollectionEntry<'pages'>;
@@ -38,22 +40,25 @@ const { Content } = await render(page);
 	imageAlt={page.data.heroImageAlt}
 >
 	<main id="main-content" class="page-main" tabindex="-1">
-		<article>
-			<header class="article-header">
-				<h1>{page.data.title}</h1>
-			</header>
+		<div class="editorial-content-layout">
+			<article class="editorial-content-layout__main">
+				<header class="article-header">
+					<h1>{page.data.title}</h1>
+				</header>
 
-			{page.data.heroImage && (
-				<img
-					class="article-image"
-					src={page.data.heroImage}
-					alt={page.data.heroImageAlt ?? ''}
-				/>
-			)}
+				{page.data.heroImage && (
+					<img
+						class="article-image"
+						src={page.data.heroImage}
+						alt={page.data.heroImageAlt ?? ''}
+					/>
+				)}
 
-			<div class="article-body">
-				<Content />
-			</div>
-		</article>
+				<div class="article-body">
+					<Content />
+				</div>
+			</article>
+			<ClubFootballSidebar />
+		</div>
 	</main>
 </Layout>

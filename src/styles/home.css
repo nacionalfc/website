@@ -1,10 +1,14 @@
 .home-hero {
 	display: flex;
-	min-height: 24rem;
+	min-height: clamp(22rem, 36vw, 29rem);
 	align-items: center;
 	overflow: hidden;
+	position: relative;
+	isolation: isolate;
 	border-radius: var(--radius-large);
-	background: linear-gradient(to bottom, var(--color-brand-blue-dark), var(--color-brand-blue));
+	background:
+		radial-gradient(ellipse at 88% 18%, rgb(255 255 255 / 13%), transparent 34%),
+		linear-gradient(115deg, var(--color-brand-blue-dark), var(--color-brand-blue) 70%, #24549b);
 	color: var(--color-on-brand);
 }
 
@@ -13,8 +17,8 @@
 	align-items: flex-start;
 	flex-direction: column;
 	justify-content: center;
-	width: min(100%, 48rem);
-	padding: clamp(2rem, 6vw, 4.5rem);
+	width: min(100%, 50rem);
+	padding: clamp(2rem, 6vw, 4rem);
 }
 
 .home-hero__eyebrow {
@@ -29,9 +33,9 @@
 .home-hero h1 {
 	margin: 0;
 	font-family: var(--font-display);
-	font-size: clamp(2.25rem, 5.3vw, 3.75rem);
-	line-height: 1.04;
-	letter-spacing: -0.04em;
+	font-size: clamp(2.15rem, 5vw, 3.35rem);
+	line-height: 1.06;
+	letter-spacing: -0.035em;
 }
 
 .home-hero__intro {
@@ -84,7 +88,7 @@
 }
 
 .home-section {
-	margin-top: clamp(3rem, 7vw, 0rem);
+	margin-top: clamp(2rem, 5vw, 3rem);
 }
 
 .home-section__heading {
@@ -146,4 +150,8 @@
 	.home-hero--with-image {
 		background-position: 58% center;
 	}
+}
+
+.home-sponsors {
+	margin-top: clamp(2rem, 5vw, 3rem);
 }

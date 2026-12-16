@@ -1,9 +1,9 @@
 ---
 import HomeHero from '../components/home/HomeHero.astro';
 import NewsSection from '../components/home/NewsSection.astro';
+import FootballSummary from '../components/football/FootballSummary.astro';
 import Layout from '../layouts/Layout.astro';
 import { getVisibleNews } from '../lib/editorial';
-import FootballSummary from '../components/football/FootballSummary.astro';
 import { homeHero } from '../data/home';
 import '../styles/home.css';
 import '../styles/editorial.css';
@@ -19,6 +19,6 @@ const recentArticles = news.slice(0, 3);
 		<HomeHero backgroundImage={homeHero.backgroundImage} />
 		<FootballSummary />
 		<NewsSection articles={recentArticles} />
-
+		<div class="home-sponsors"></div>
 	</main>
 </Layout>

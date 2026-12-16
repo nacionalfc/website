@@ -1,0 +1,18 @@
+---
+import type { Team } from '../../lib/football';
+import TeamCrest from './TeamCrest.astro';
+
+interface Props {
+	team?: Team;
+	size?: 'small' | 'medium';
+}
+
+const { team, size = 'small' } = Astro.props;
+---
+
+<TeamCrest
+	team={team}
+	size={size}
+	className="match-list__badge"
+	placeholderClassName="match-list__badge-placeholder"
+/>

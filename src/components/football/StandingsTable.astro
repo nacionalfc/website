@@ -1,5 +1,6 @@
 ---
 import type { StandingGroup, Team } from '../../lib/football';
+import TeamCrest from './TeamCrest.astro';
 
 interface Props {
 	group: StandingGroup;
@@ -10,6 +11,7 @@ interface Props {
 
 const { group, teams, provisional = false, coverageStatus = 'upcoming' } = Astro.props;
 const teamNames = new Map(teams.map((team) => [team.id, team.popularName ?? team.name]));
+const teamsById = new Map(teams.map((team) => [team.id, team]));
 const coverageLabel = coverageStatus === 'upcoming' ? 'ainda não iniciada' : 'parcial';
 ---
 
@@ -36,7 +38,16 @@ const coverageLabel = coverageStatus === 'upcoming' ? 'ainda não iniciada' : 'p
 				{group.rows.map((row) => (
 					<tr>
 						<td>{provisional ? `${row.position}*` : row.position}</td>
-						<th scope="row">{teamNames.get(row.teamId) ?? 'Equipe'}</th>
+						<th scope="row">
+							<span class="standing-table__team">
+								<TeamCrest
+									team={teamsById.get(row.teamId)}
+									className="standing-table__crest"
+									placeholderClassName="standing-table__crest-placeholder"
+								/>
+								<span>{teamNames.get(row.teamId) ?? 'Equipe'}</span>
+							</span>
+						</th>
 						<td>{row.points}</td>
 						<td>{row.played}</td>
 						<td>{row.wins}</td>

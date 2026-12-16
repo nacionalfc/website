@@ -1,5 +1,6 @@
 ---
 import type { CompetitionMatch, Team } from '../../lib/football';
+import MatchTeamBadge from './MatchTeamBadge.astro';
 
 interface Props {
 	matches: CompetitionMatch[];
@@ -8,7 +9,7 @@ interface Props {
 	compact?: boolean;
 	showCompetition?: boolean;
 	competitionNames?: Record<string, string>;
-	showTeamBadgePlaceholder?: boolean;
+	showTeamCrests?: boolean;
 	showMatchReport?: boolean;
 }
 
@@ -19,10 +20,11 @@ const {
 	compact = false,
 	showCompetition = false,
 	competitionNames = {},
-	showTeamBadgePlaceholder = false,
+	showTeamCrests = false,
 	showMatchReport = false,
 } = Astro.props;
 const teamNames = new Map(teams.map((team) => [team.id, team.popularName ?? team.name]));
+const teamsById = new Map(teams.map((team) => [team.id, team]));
 const visibleMatches = limit ? matches.slice(-limit).reverse() : matches;
 const dayFormatter = new Intl.DateTimeFormat('pt-BR', {
 	day: '2-digit', timeZone: 'UTC',
@@ -69,9 +71,9 @@ const formatStage = (stage: CompetitionMatch['stage']) => stage.round
 				</div>
 				<div class="match-list__fixture">
 					<span class="match-list__team">
-						{compact && showTeamBadgePlaceholder && <span class="match-list__badge-placeholder" aria-hidden="true"></span>}
+						{compact && showTeamCrests && <MatchTeamBadge team={teamsById.get(match.homeTeamId)} size="medium" />}
 						<span class="match-list__team-name">{teamNames.get(match.homeTeamId) ?? 'Equipe'}</span>
-						{!compact && showTeamBadgePlaceholder && <span class="match-list__badge-placeholder" aria-hidden="true"></span>}
+						{!compact && showTeamCrests && <MatchTeamBadge team={teamsById.get(match.homeTeamId)} />}
 					</span>
 					{showCompetition && match.status !== 'played' ? (
 						<strong class="match-list__versus">×<span class="visually-hidden"> contra </span></strong>
@@ -83,7 +85,7 @@ const formatStage = (stage: CompetitionMatch['stage']) => stage.round
 						<strong class="match-list__time">{formatKickoff(match.kickoff)}</strong>
 					)}
 					<span class="match-list__team">
-						{showTeamBadgePlaceholder && <span class="match-list__badge-placeholder" aria-hidden="true"></span>}
+						{showTeamCrests && <MatchTeamBadge team={teamsById.get(match.awayTeamId)} size={compact ? 'medium' : 'small'} />}
 						<span class="match-list__team-name">{teamNames.get(match.awayTeamId) ?? 'Equipe'}</span>
 					</span>
 				</div>

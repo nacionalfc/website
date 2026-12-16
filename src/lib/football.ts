@@ -30,6 +30,11 @@ export type Team = {
 	popularName?: string;
 	slug: string;
 	abbreviation?: string;
+	crest: {
+		small: string;
+		medium: string;
+		large: string;
+	};
 };
 
 export type Competition = {

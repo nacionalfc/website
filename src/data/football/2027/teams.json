@@ -4,55 +4,95 @@
     "name": "Nacional Futebol Clube",
     "popularName": "Nacional",
     "slug": "nacional",
-    "abbreviation": "NAM"
+    "abbreviation": "NAM",
+    "crest": {
+      "small": "/images/teams/am/nacional-am-small.webp",
+      "medium": "/images/teams/am/nacional-am-medium.webp",
+      "large": "/images/teams/am/nacional-am-large.webp"
+    }
   },
   {
     "id": "101",
     "name": "Amazonas Futebol Clube",
     "popularName": "Amazonas",
     "slug": "amazonas",
-    "abbreviation": "AMA"
+    "abbreviation": "AMA",
+    "crest": {
+      "small": "/images/teams/am/amazonas-am-small.webp",
+      "medium": "/images/teams/am/amazonas-am-medium.webp",
+      "large": "/images/teams/am/amazonas-am-large.webp"
+    }
   },
   {
     "id": "102",
     "name": "Manaus Futebol Clube",
     "popularName": "Manaus",
     "slug": "manaus",
-    "abbreviation": "MAN"
+    "abbreviation": "MAN",
+    "crest": {
+      "small": "/images/teams/am/manaus-am-small.webp",
+      "medium": "/images/teams/am/manaus-am-medium.webp",
+      "large": "/images/teams/am/manaus-am-large.webp"
+    }
   },
   {
     "id": "103",
     "name": "Manauara Esporte Clube",
     "popularName": "Manauara",
     "slug": "manauara",
-    "abbreviation": "MRA"
+    "abbreviation": "MRA",
+    "crest": {
+      "small": "/images/teams/am/manauara-am-small.webp",
+      "medium": "/images/teams/am/manauara-am-medium.webp",
+      "large": "/images/teams/am/manauara-am-large.webp"
+    }
   },
   {
     "id": "108",
     "name": "Nacional Fast Clube",
     "popularName": "Fast Clube",
     "slug": "fast",
-    "abbreviation": "FAS"
+    "abbreviation": "FAS",
+    "crest": {
+      "small": "/images/teams/am/fast-am-small.webp",
+      "medium": "/images/teams/am/fast-am-medium.webp",
+      "large": "/images/teams/am/fast-am-large.webp"
+    }
   },
   {
     "id": "105",
     "name": "Itacoatiara Futebol Clube",
     "popularName": "Itacoatiara",
     "slug": "itacoatiara",
-    "abbreviation": "IFC"
+    "abbreviation": "IFC",
+    "crest": {
+      "small": "/images/teams/am/itacoatiara-am-small.webp",
+      "medium": "/images/teams/am/itacoatiara-am-medium.webp",
+      "large": "/images/teams/am/itacoatiara-am-large.webp"
+    }
   },
   {
     "id": "106",
     "name": "RPE Parintins Futebol Clube",
     "popularName": "Parintins",
     "slug": "rpe-parintins",
-    "abbreviation": "PAR"
+    "abbreviation": "PAR",
+    "crest": {
+      "small": "/images/teams/am/parintins-am-small.webp",
+      "medium": "/images/teams/am/parintins-am-medium.webp",
+      "large": "/images/teams/am/parintins-am-large.webp"
+    }
   },
   {
     "id": "107",
     "name": "Princesa do Solimões Esporte Clube",
     "popularName": "Princesa",
     "slug": "princesa-do-solimoes",
-    "abbreviation": "PSO"
+    "abbreviation": "PSO",
+    "crest": {
+      "small": "/images/teams/am/princesa-am-small.webp",
+      "medium": "/images/teams/am/princesa-am-medium.webp",
+      "large": "/images/teams/am/princesa-am-large.webp"
+    }
   }
 ]

@@ -3,9 +3,10 @@ import type { Page } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import NewsFeedItem from './NewsFeedItem.astro';
+import ClubFootballSidebar from '../football/ClubFootballSidebar.astro';
 import '../../styles/editorial.css';
+import '../../styles/football.css';
 import '../../styles/news.css';
-import NextMatchWidget from '../football/NextMatchWidget.astro';
 
 interface Props {
 	page: Page<CollectionEntry<'news'>>;
@@ -19,7 +20,7 @@ const title = page.currentPage === 1 ? 'Notícias' : `Notícias — página ${pa
 	<main id="main-content" class="page-main news-archive" tabindex="-1">
 		<div class="news-archive__layout">
 			<section class="news-archive__feed" aria-labelledby="news-archive-title">
-				<h2 id="news-archive-title">Notícias</h2>
+				<h1 id="news-archive-title">Notícias</h1>
 
 				{page.data.length > 0 ? (
 					<>
@@ -40,10 +41,7 @@ const title = page.currentPage === 1 ? 'Notícias' : `Notícias — página ${pa
 				)}
 			</section>
 
-			<aside class="news-archive__sidebar" aria-labelledby="news-sidebar-title">
-				<h2 id="news-sidebar-title">Próximos Jogos</h2>
-				<p>Ainda não há partidas agendadas.</p>
-			</aside>
+			<ClubFootballSidebar />
 		</div>
 	</main>
 </Layout>
