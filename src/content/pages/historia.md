@@ -2,7 +2,7 @@
 # Página provisória de desenvolvimento; revisar antes de publicar.
 title: "História"
 description: "A história do Nacional Futebol Clube."
-order: 1
+order: 0
 draft: true
 ---
 

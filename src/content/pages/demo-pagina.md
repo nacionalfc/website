@@ -1,6 +1,6 @@
 ---
 # Exemplo de desenvolvimento. Manter como rascunho; não publicar.
-title: "EXEMPLO — Página Lorem Ipsum (não publicar)"
+title: "Page Template"
 description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 order: 999
 draft: true

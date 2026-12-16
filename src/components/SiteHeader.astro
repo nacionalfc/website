@@ -1,15 +1,56 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { getVisiblePages } from '../lib/editorial';
+import { primaryNavigation } from '../data/navigation';
 
-const isHome = Astro.url.pathname === '/';
-const isNews = Astro.url.pathname.startsWith('/noticias');
-const pageLinks = await getVisiblePages();
-const clubPage = pageLinks.find((page) => page.id === 'clube');
-const footballSlugs = new Set(['elenco']);
-const footballPages = pageLinks.filter((page) => footballSlugs.has(page.id));
-const institutionalPages = pageLinks.filter((page) => page.id !== 'clube' && !footballSlugs.has(page.id));
+type ResolvedNavigationItem =
+	| { type: 'link'; key: string; label: string; href: string; activePath: string }
+	| { type: 'dropdown'; key: string; label: string; pages: CollectionEntry<'pages'>[] };
 
-const isCurrentPage = (slug: string) => Astro.url.pathname === `/${slug}/`;
+const pages = await getVisiblePages();
+const resolvedNavigation: ResolvedNavigationItem[] = [];
+
+for (const item of primaryNavigation) {
+	if (item.type === 'link') {
+		resolvedNavigation.push(item);
+		continue;
+	}
+
+	if (item.type === 'page') {
+		const page = pages.find(({ id }) => id === item.pageId);
+
+		if (page) {
+			resolvedNavigation.push({
+				type: 'link',
+				key: item.key,
+				label: item.label,
+				href: `/${page.id}/`,
+				activePath: `/${page.id}/`,
+			});
+		}
+
+		continue;
+	}
+
+	const groupPages = pages.filter(({ id }) => id.startsWith(item.pagePrefix));
+
+	if (groupPages.length > 0) {
+		resolvedNavigation.push({
+			type: 'dropdown',
+			key: item.key,
+			label: item.label,
+			pages: groupPages,
+		});
+	}
+}
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrentPath = (path: string) => {
+	const normalizedPath = path.replace(/\/+$/, '') || '/';
+	return normalizedPath === '/' ? currentPath === '/' : currentPath === normalizedPath || currentPath.startsWith(`${normalizedPath}/`);
+};
+const isDropdownCurrent = (item: Extract<ResolvedNavigationItem, { type: 'dropdown' }>) =>
+	item.pages.some(({ id }) => isCurrentPath(`/${id}/`));
 ---
 
 <header class="site-header">
@@ -33,64 +74,48 @@ const isCurrentPage = (slug: string) => Astro.url.pathname === `/${slug}/`;
 				</span>
 			</summary>
 			<nav class="site-mobile-menu__panel" aria-label="Navegação principal">
-				<a href="/" aria-current={isHome ? 'page' : undefined}>Início</a>
-				<a href="/calendario/" aria-current={isCurrentPage('calendario') ? 'page' : undefined}>Calendário</a>
-				<a href="/resultados/" aria-current={isCurrentPage('resultados') ? 'page' : undefined}>Resultados</a>
-				<a href="/classificacao/" aria-current={isCurrentPage('classificacao') ? 'page' : undefined}>Classificação</a>
-				<a href="/noticias/" aria-current={isNews ? 'page' : undefined}>Notícias</a>
-				{footballPages.map((page) => (
-					<a href={`/${page.id}/`} aria-current={isCurrentPage(page.id) ? 'page' : undefined}>
-						{page.data.title}
+				{resolvedNavigation.map((item) => item.type === 'link' ? (
+					<a href={item.href} aria-current={isCurrentPath(item.activePath) ? 'page' : undefined}>
+						{item.label}
 					</a>
+				) : (
+					<details class="site-mobile-menu__dropdown" id={`mobile-${item.key}`} data-dismiss-on-outside>
+						<summary class:list={['site-mobile-menu__summary', { 'is-current': isDropdownCurrent(item) }]}>
+							{item.label}
+						</summary>
+						<div class="site-mobile-menu__subpages">
+							{item.pages.map((page) => (
+								<a href={`/${page.id}/`} aria-current={isCurrentPath(`/${page.id}/`) ? 'page' : undefined}>
+									{page.data.title}
+								</a>
+							))}
+						</div>
+					</details>
 				))}
-				<!-- {clubPage && (
-					<a href={`/${clubPage.id}/`} aria-current={isCurrentPage(clubPage.id) ? 'page' : undefined}>
-						{clubPage.data.title}
-					</a>
-				)} -->
-				{institutionalPages.length > 0 && (
-					<>
-						<p class="site-mobile-menu__group">Clube</p>
-						{institutionalPages.map((page) => (
-							<a href={`/${page.id}/`} aria-current={isCurrentPage(page.id) ? 'page' : undefined}>
-								{page.data.title}
-							</a>
-						))}
-					</>
-				)}
 			</nav>
 		</details>
 	</div>
 
 	<nav class="site-nav" aria-label="Navegação principal">
 		<div class="site-nav__inner">
-			<a class="site-nav__link" href="/" aria-current={isHome ? 'page' : undefined}>Início</a>
-			<a class="site-nav__link" href="/calendario/" aria-current={isCurrentPage('calendario') ? 'page' : undefined}>Calendário</a>
-			<a class="site-nav__link" href="/resultados/" aria-current={isCurrentPage('resultados') ? 'page' : undefined}>Resultados</a>
-			<a class="site-nav__link" href="/classificacao/" aria-current={isCurrentPage('classificacao') ? 'page' : undefined}>Classificação</a>
-			<a class="site-nav__link" href="/noticias/" aria-current={isNews ? 'page' : undefined}>Notícias</a>
-			{footballPages.map((page) => (
-				<a class="site-nav__link" href={`/${page.id}/`} aria-current={isCurrentPage(page.id) ? 'page' : undefined}>
-					{page.data.title}
+			{resolvedNavigation.map((item) => item.type === 'link' ? (
+				<a class="site-nav__link" href={item.href} aria-current={isCurrentPath(item.activePath) ? 'page' : undefined}>
+					{item.label}
 				</a>
-			))}
-			<!-- {clubPage && (
-				<a class="site-nav__link" href={`/${clubPage.id}/`} aria-current={isCurrentPage(clubPage.id) ? 'page' : undefined}>
-					{clubPage.data.title}
-				</a>
-			)} -->
-			{institutionalPages.length > 0 && (
-				<details class="site-nav__pages" id="institutional-menu" data-dismiss-on-outside>
-					<summary class="site-nav__link">Clube</summary>
+			) : (
+				<details class="site-nav__pages" id={`desktop-${item.key}`} data-dismiss-on-outside>
+					<summary class:list={['site-nav__link', { 'is-current': isDropdownCurrent(item) }]}>
+						{item.label}
+					</summary>
 					<div class="site-nav__page-links">
-						{institutionalPages.map((page) => (
-							<a href={`/${page.id}/`} aria-current={isCurrentPage(page.id) ? 'page' : undefined}>
+						{item.pages.map((page) => (
+							<a href={`/${page.id}/`} aria-current={isCurrentPath(`/${page.id}/`) ? 'page' : undefined}>
 								{page.data.title}
 							</a>
 						))}
 					</div>
 				</details>
-			)}
+			))}
 		</div>
 	</nav>
 </header>
@@ -98,24 +123,21 @@ const isCurrentPage = (slug: string) => Astro.url.pathname === `/${slug}/`;
 <script>
 	const dismissibleMenus = document.querySelectorAll<HTMLDetailsElement>('[data-dismiss-on-outside]');
 
-	if (dismissibleMenus.length > 0) {
-		document.addEventListener('click', (event) => {
-			if (!(event.target instanceof Node)) return;
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Node)) return;
 
-			dismissibleMenus.forEach((menu) => {
-				if (!menu.contains(event.target as Node)) menu.open = false;
-			});
+		dismissibleMenus.forEach((menu) => {
+			if (!menu.contains(event.target as Node)) menu.open = false;
 		});
+	});
 
-		document.addEventListener('keydown', (event) => {
-			if (event.key !== 'Escape') return;
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
 
-			dismissibleMenus.forEach((menu) => {
-				if (!menu.open) return;
+		const openMenu = [...dismissibleMenus].reverse().find((menu) => menu.open);
+		if (!openMenu) return;
 
-				menu.open = false;
-				menu.querySelector('summary')?.focus();
-			});
-		});
-	}
+		openMenu.open = false;
+		openMenu.querySelector('summary')?.focus();
+	});
 </script>
