@@ -1,0 +1,60 @@
+# Project Operations
+
+This guide covers routine work in the Nacional FC website repository. The Tech Lead owns scope, architecture, acceptance, and release approval. Do not commit, push, merge, or publish unless explicitly asked.
+
+## Requirements and setup
+
+- Node.js `>=22.23.4` and npm.
+- From a fresh checkout, install the locked dependencies with `npm ci`.
+
+## Local development
+
+```sh
+npm run dev
+```
+
+Astro starts in background mode and normally serves `http://localhost:4321`.
+
+```sh
+npm run dev:status
+npm run dev:logs
+npm run dev:stop
+```
+
+Use the status command if startup did not return a URL. Check logs before restarting a server that reports an error.
+
+## Checks and production build
+
+```sh
+npm run check
+npm run validate:football
+npm run build
+npm run preview
+```
+
+`npm run check` runs Astro's diagnostics and type checks. `npm run validate:football` validates canonical football data only. `npm run build` runs football validation, generates the static site in `dist/`, and generates football API cache headers. Preview the generated build locally with `npm run preview` after building.
+
+For football record changes, follow [the football data update guide](templates/football/README.md), verify the cited factual sources, and inspect generated output under `dist/`. Never edit generated output by hand.
+
+## Editorial content
+
+News and institutional pages are Markdown content managed through Pages CMS and stored in GitHub. New entries default to draft. Local development and the configured `dev` branch preview may include drafts; production filters them out. Follow the content schemas in [DATA-MODEL.md](DATA-MODEL.md). Only use approved facts and media. Pages CMS commits through GitHub; confirm the target branch in Pages CMS before saving editorial changes.
+
+## Preview and production publishing
+
+The approved architecture describes Cloudflare Pages connected to GitHub: a repository change triggers a build and deployment, with preview deployments for non-production changes where configured. Before relying on that workflow, confirm the connected repository, watched branches, build command, output directory (`dist`), environment variables, and production branch in the Cloudflare dashboard.
+
+There is currently no project deploy script. Do not add or run `wrangler pages deploy` or `wrangler deploy` as a substitute for checking the intended setup. The current `wrangler.jsonc` has a Workers Static Assets `assets.directory` configuration, while the approved architecture names Cloudflare Pages. Cloudflare documents `pages_build_output_dir` for Wrangler-managed Pages configuration. Resolve this configuration mismatch with the Tech Lead before introducing a direct deployment command or changing hosting configuration.
+
+Once the GitHub-to-Cloudflare flow is confirmed:
+
+1. Run the relevant checks and inspect the diff.
+2. Obtain Tech Lead acceptance for the release.
+3. Use the approved GitHub branch and review its Cloudflare deployment result.
+4. Confirm the deployed URL, main pages, and build status in Cloudflare.
+
+Do not put Cloudflare credentials, API tokens, or other secrets in the repository. Do not publish illustrative drafts or unapproved history, match, player, or club information.
+
+## Codex workflows
+
+Project agents are in `.codex/agents/`; reusable skills are in `.agents/skills/`. Invoke a skill in Codex by name, such as `$nacional-history-research` or `$nacional-project-operations`. Agents provide specialist instructions; the Tech Lead still assigns work, makes product decisions, and accepts results. See [CODEX-TEAM.md](CODEX-TEAM.md).

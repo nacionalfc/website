@@ -7,6 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev --background",
+    "dev:status": "astro dev status",
+    "dev:logs": "astro dev logs",
+    "dev:stop": "astro dev stop",
+    "check": "astro check",
     "build": "npm run validate:football && astro build && node scripts/generate-football-api-headers.mjs",
     "preview": "astro preview",
     "astro": "astro",
