@@ -4,19 +4,19 @@ import NewsSection from '../components/home/NewsSection.astro';
 import Layout from '../layouts/Layout.astro';
 import { getVisibleNews } from '../lib/editorial';
 import FootballSummary from '../components/football/FootballSummary.astro';
+import { homeHero } from '../data/home';
 import '../styles/home.css';
 import '../styles/editorial.css';
 import '../styles/news.css';
 import '../styles/football.css';
 
 const news = await getVisibleNews();
-const [featuredArticle] = news;
-const recentArticles = news.slice(1, 4);
+const recentArticles = news.slice(0, 3);
 ---
 
 <Layout description="Notícias e páginas do Nacional Futebol Clube, de Manaus, Amazonas.">
 	<main id="main-content" class="page-main" tabindex="-1">
-		<HomeHero featuredArticle={featuredArticle} />
+		<HomeHero backgroundImage={homeHero.backgroundImage} />
 		<FootballSummary />
 		<NewsSection articles={recentArticles} />
 
