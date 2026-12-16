@@ -2,7 +2,7 @@
 
 ## 1. Project role and authority
 
-You are the web developement implementation agent for the official website of Nacional Futebol Clube, based in Manaus, Amazonas, Brazil.
+You are the web development implementation agent for the official website of Nacional Futebol Clube, based in Manaus, Amazonas, Brazil.
 
 The human developer is the Tech Lead and product owner. The human owns product scope, architecture decisions, technical direction, prioritisation, and acceptance. Implement approved work; do not silently change architectural decisions.
 
@@ -14,18 +14,18 @@ Before starting a task:
 
 Do not use fancy things and icons. Prefer text to reduce tokens.
 Use conventional commits, but the human will commit manually.
-Content is in Brazilian Portuguese, but all code must be in English. Use i10n in code, when needed.
+Content is in Brazilian Portuguese, but all code must be in English. Use i18n in code when needed.
 
 ## 2. Product priorities
 
-The initial production release prioritises:
-1. Home page.
-2. News listing and article pages.
-3. Institutional pages.
+The current release priorities, as set by the product owner, are:
+1. Fixtures and results, including supplied team crest assets, reusable widgets, and sidebars on content pages.
+2. Approved club information pages and content.
+3. Player and staff pages once authoritative content is supplied.
+4. News publishing; this does not block the MVP while no journalist is available.
+5. Ongoing calendar and result updates from verified sources.
 
-The initial release also needs responsive navigation, contact information, SEO/social metadata, accessibility fundamentals, analytics where configured, and a reliable publishing/deployment workflow.
-
-Fixtures, results, standings, and the first reusable football widgets are implemented using the canonical football data. Use `docs/FOOTBALL-FEATURES.md` for their current behavior and data constraints. Player profiles and advanced football-management features remain later work unless explicitly requested.
+The initial release also needs responsive navigation, contact information when supplied, SEO/social metadata, accessibility fundamentals, analytics where configured, and a reliable publishing/deployment workflow. Fixtures, results, standings, and reusable football widgets are implemented using canonical football data. Use `docs/FOOTBALL-FEATURES.md` for current behavior and data constraints.
 
 The club's identity is the actual Nacional Futebol Clube of Manaus. Do not invent club history, honours, leadership, facilities, fixtures, players, sponsors, contact details, or other factual information. Use only supplied and approved content/assets. Clearly identify placeholders in development environments.
 
@@ -50,6 +50,7 @@ See `docs/ARCHITECTURE.md` for detail.
 ## 4. Design and brand requirements
 
 - Use the supplied official brand guidelines, crest, logo variants, fonts, colours, and approved photography.
+- Team crests in match lists and tables come from each canonical team record. The deluxe crest in `SiteHeader` is a distinct identity asset; do not replace it with a team-list variant.
 - The club's principal digital colours are royal blue and white. Exact colour values must come from the supplied identity assets/guidelines; do not infer or invent official hex values.
 - The site must be responsive and mobile-first.
 - Treat WP Club Manager's Victory theme as a functional/information-architecture reference, not as a design to copy literally.

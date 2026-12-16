@@ -4,6 +4,11 @@
     "name": "__FILL_IN_OFFICIAL_TEAM_NAME__",
     "popularName": "__FILL_IN_OPTIONAL_POPULAR_NAME__",
     "slug": "__FILL_IN_STABLE_URL_SLUG__",
-    "abbreviation": "__FILL_IN_OPTIONAL_COMPACT_LABEL__"
+    "abbreviation": "__FILL_IN_OPTIONAL_COMPACT_LABEL__",
+    "crest": {
+      "small": "",
+      "medium": "",
+      "large": ""
+    }
   }
 ]

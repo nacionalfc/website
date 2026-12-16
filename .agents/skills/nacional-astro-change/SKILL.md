@@ -12,6 +12,8 @@ Use this workflow for implementation tasks in this repository.
 - Follow the existing Astro and CSS approach. Do not add a UI framework, Tailwind, or dependencies without Tech Lead approval.
 - Use English in code and Brazilian Portuguese for public site copy. Use only approved club facts and media.
 - For football records, follow `docs/templates/football/README.md`; source JSON is canonical and generated output must not be edited manually.
+- Football badges must read the per-season team's crest paths and preserve neutral fallbacks for empty variants. The deluxe crest in the global header is a distinct asset and must not be replaced by a match-list crest.
+- For visual changes, use `$nacional-design-review`; report a blocked screenshot review if the available environment cannot produce the requested viewport captures.
 - Run only relevant checks available in the repository and report exact commands and observed results. Do not commit, push, merge, or publish.
 
 Finish with a concise summary, changed files, checks run, limitations, and decisions that need the Tech Lead.

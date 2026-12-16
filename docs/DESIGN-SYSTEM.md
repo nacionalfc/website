@@ -4,7 +4,7 @@
 
 Create an original, professional, responsive website for the official Nacional Futebol Clube of Manaus. WP Club Manager's Victory theme may inform sports-club information architecture, but the design must not be a literal reproduction.
 
-The initial release is focused on Home, News, and Institutional pages. The design system must support future player, match, competition, and statistics components without a redesign.
+The initial release focuses on Home, fixtures/results, and approved institutional information, with player and staff pages following when their content is available. The design system also supports optional news and future competition/statistics features.
 
 ## 2. Brand source of truth
 
@@ -29,9 +29,10 @@ Keep source brand assets in a clearly documented location such as `public/brand/
 - The current shell uses a royal-blue identity header and darker navigation band on larger screens. On mobile, use a single-row crest, short club name, and menu button; the expanded menu supports nested disclosures for page groups.
 - Intended primary navigation order is Início, Notícias, Calendário, Resultados, Classificação, Elenco, Clube, and História. Keep labels and order in `src/data/navigation.ts`; Clube uses page IDs under `clube/`. The História item is currently commented out. Its content includes both the root page `historia` and nested page IDs such as `historia/presidentes`, so decide whether the root page belongs inside its dropdown before enabling it.
 - Content-driven navigation links appear only when their pages are visible in the current build. Draft pages are excluded from production, so do not expose links to their unavailable routes.
-- The homepage uses a club identity hero independent of news availability, with a navy-to-royal-blue gradient and an optional approved photo backdrop. See `docs/HOME-HERO.md` for image replacement guidance.
-- The homepage news section shows the latest visible articles when available and is hidden when the collection has none.
-- On the news index, use a paginated vertical feed in the main column; when its sidebar is introduced, the reusable Próximo jogo widget is approved for placement there. Do not add player or other unapproved sports widgets.
+- The homepage uses a club identity hero independent of news availability, with a navy-to-royal-blue gradient and an optional approved photo backdrop. It includes direct links to the calendar and results. See `docs/HOME-HERO.md` for image replacement guidance.
+- The homepage has its own vertical sequence: hero, a three-column football section ordered Próximo jogo, Último resultado, Classificação, news when available, an empty sponsors placeholder, and the global footer.
+- News articles, institutional pages, and roster pages use a main-content column and a shared sidebar containing Próximo jogo, Classificação, and Último resultado. On mobile, the sidebar follows the main content. Football calendar, results, and classification pages remain full-width.
+- The news index uses a paginated vertical feed with the shared football sidebar. Do not add player or other unapproved sports widgets.
 - Use white and neutral surfaces to support readability.
 - Use blue for navigation, calls to action, selected states, and identity elements.
 - Use darker/lighter blue variants only where consistent with the supplied identity and contrast requirements.
@@ -81,17 +82,16 @@ Requirements:
 ### Home
 Recommended hierarchy:
 1. Global header and navigation.
-2. Hero using approved club photography/brand assets and a clear institutional message.
-3. Separate white football widgets: Próximo jogo, Classificação, Último resultado.
-4. Latest news when available.
-5. Club introduction or institutional highlight.
-6. Optional approved call to action.
-7. Footer and contact/social information.
+2. Hero with a clear club message and links to the calendar and results.
+3. Three-column football section: Próximo jogo, Último resultado, Classificação.
+4. Recent news when available.
+5. Sponsors section placeholder.
+6. Footer and approved contact/social information.
 
-Football widgets are build-time rendered from canonical data and should use clear empty states when the relevant records are unavailable. Keep match and standings widgets reusable for sidebars, but do not show fabricated data. Match widgets reserve a 64px area for approved club crests; until assets are supplied, this remains a neutral placeholder.
+Football widgets are build-time rendered from canonical data and should use clear empty states when the relevant records are unavailable. Keep match and standings widgets reusable for sidebars, but do not show fabricated data. Match lists and standings use the supplied team crest paths when available and a neutral placeholder when a path is empty. The deluxe crest in the global header is a distinct brand asset and must remain unchanged when adding team crests to football components.
 
 ### News listing
-- Use a two-column desktop layout: a vertical article feed and a right sidebar reserved for future widgets.
+- Use a two-column desktop layout: a vertical article feed and the shared football sidebar.
 - Do not use a hero or featured lead treatment on this page.
 - Each feed item may include a supplied image, publication date, headline, summary, and link to the full article.
 - Provide crawlable pagination and collapse the sidebar below the feed on smaller screens.
@@ -103,10 +103,11 @@ Football widgets are build-time rendered from canonical data and should use clea
 - Readable article body.
 - Optional related articles.
 - Social metadata and canonical URL.
-- Avoid distracting sidebars on mobile.
+- Stack the shared widgets after article content on mobile.
 
 ### Institutional pages
-- Consistent page hero/title treatment.
+- Consistent page title treatment with a compact, responsive H1 scale.
+- Place the shared football sidebar beside institutional and roster content on desktop, and after the content on mobile.
 - Clear heading hierarchy.
 - Historical timeline only when verified dates and assets are supplied.
 - Flexible text/image sections.

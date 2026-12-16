@@ -146,11 +146,16 @@ Allowed formats are `league`, `cup`, `hybrid`, and `other`. `participantTeamIds`
   "name": "<approved team name>",
   "popularName": "<optional popular display name>",
   "slug": "<stable-url-slug>",
-  "abbreviation": "<optional compact label>"
+  "abbreviation": "<optional compact label>",
+  "crest": {
+    "small": "",
+    "medium": "",
+    "large": ""
+  }
 }
 ```
 
-Team records are entries in a season's `teams.json` array. Assign Nacional FC ID `100`, then use numeric string IDs for other clubs. Reuse an ID across every season for the same team; do not reassign it to a different club. `popularName` and `abbreviation` are optional; use the full `name` when no separate popular name is approved.
+Team records are entries in a season's `teams.json` array. Assign Nacional FC ID `100`, then use numeric string IDs for other clubs. Reuse an ID across every season for the same team; do not reassign it to a different club. `popularName` and `abbreviation` are optional; use the full `name` when no separate popular name is approved. `crest` is required and holds optional-by-empty-string public paths for 64px, 128px, and 256px WebP variants under `public/images/teams/<uf>/`, where `<uf>` is the lowercase Brazilian federative unit code. Reuse the same paths for a club across seasons. UI components fall back to a neutral placeholder when a path is empty.
 
 ### Nacional match record
 

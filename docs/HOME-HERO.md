@@ -4,8 +4,9 @@ The homepage hero introduces Nacional Futebol Clube and links visitors to the ca
 
 ## Current presentation
 
-- With no image configured, the hero uses a vertical gradient from navy to the approved royal blue.
-- The hero copy and links remain visible independently of published news.
+- With no image configured, the hero uses a layered navy-to-royal-blue gradient.
+- The hero identifies the club, explains the site's purpose, and links directly to the calendar and results.
+- The hero and its links remain visible independently of published news.
 - The background image is decorative; important information must remain in the HTML text and links.
 
 ## Optional background image
