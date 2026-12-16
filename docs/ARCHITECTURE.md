@@ -112,6 +112,8 @@ The `.pages.yml` configuration must:
 - Avoid asking editors to enter derived values.
 - Be validated against current Pages CMS documentation and actual UI behaviour before acceptance.
 
+The `pages` collection allows subfolders so institutional Markdown files can be organised under route prefixes such as `clube/` and `historia/`. Page IDs preserve those relative paths, and Astro's catch-all editorial route emits matching nested URLs. News remains a flat collection.
+
 The publishing decision is to commit editorial changes directly to the production branch. Pages CMS reads configuration per branch, so editors must select the production branch when working in the CMS; `.pages.yml` does not redirect writes to another branch. Confirm the production branch name and GitHub App access when connecting the repository. Do not assume GitHub permissions map perfectly to CMS roles.
 
 New news and page entries default to draft status. Local development and Cloudflare Workers Builds for the `dev` branch show drafts; production builds filter them out. The preview layout displays a banner to identify its illustrative content. The frontmatter schema and CMS fields are documented in `docs/DATA-MODEL.md` and configured in `src/content.config.ts` and `.pages.yml`.

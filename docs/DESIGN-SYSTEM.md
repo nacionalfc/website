@@ -25,10 +25,12 @@ Keep source brand assets in a clearly documented location such as `public/brand/
 
 - Official blue is `#173E7D`, sampled from the supplied favicon. White (`#FFFFFF`) is the secondary interface colour.
 - Darker and lighter blues may support hierarchy and contrast, but should not be presented as additional official identity values.
-- Use a Victory-informed, editorial-first layout: a clear club identity header, prominent navigation, a lead story, and recent news. Adapt its information hierarchy rather than copying its WordPress theme or assets.
-- The current shell uses a royal-blue identity header and darker navigation band on larger screens. On mobile, use a single-row crest, short club name, and menu button; the expanded menu lists one link per row.
-- Larger-screen primary navigation includes Início, Calendário, Resultados, Classificação, Notícias, and Elenco, with a Clube dropdown for institutional pages.
-- On the homepage, feature the latest visible news article when available. When the site has no published news, show the club identity and a restrained development notice only in development builds.
+- Use a Victory-informed, editorial-first layout: a clear club identity header, prominent navigation, a club identity hero, and recent news when available. Adapt its information hierarchy rather than copying its WordPress theme or assets.
+- The current shell uses a royal-blue identity header and darker navigation band on larger screens. On mobile, use a single-row crest, short club name, and menu button; the expanded menu supports nested disclosures for page groups.
+- Intended primary navigation order is Início, Notícias, Calendário, Resultados, Classificação, Elenco, Clube, and História. Keep labels and order in `src/data/navigation.ts`; Clube uses page IDs under `clube/`. The História item is currently commented out. Its content includes both the root page `historia` and nested page IDs such as `historia/presidentes`, so decide whether the root page belongs inside its dropdown before enabling it.
+- Content-driven navigation links appear only when their pages are visible in the current build. Draft pages are excluded from production, so do not expose links to their unavailable routes.
+- The homepage uses a club identity hero independent of news availability, with a navy-to-royal-blue gradient and an optional approved photo backdrop. See `docs/HOME-HERO.md` for image replacement guidance.
+- The homepage news section shows the latest visible articles when available and is hidden when the collection has none.
 - On the news index, use a paginated vertical feed in the main column; when its sidebar is introduced, the reusable Próximo jogo widget is approved for placement there. Do not add player or other unapproved sports widgets.
 - Use white and neutral surfaces to support readability.
 - Use blue for navigation, calls to action, selected states, and identity elements.
@@ -81,7 +83,7 @@ Recommended hierarchy:
 1. Global header and navigation.
 2. Hero using approved club photography/brand assets and a clear institutional message.
 3. Separate white football widgets: Próximo jogo, Classificação, Último resultado.
-4. Featured/latest news.
+4. Latest news when available.
 5. Club introduction or institutional highlight.
 6. Optional approved call to action.
 7. Footer and contact/social information.
