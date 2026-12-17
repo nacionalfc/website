@@ -26,11 +26,17 @@ Use the status command if startup did not return a URL. Check logs before restar
 ## Checks and production build
 
 ```sh
+npm test
 npm run check
 npm run validate:football
 npm run build
+npm run test:built
 npm run preview
 ```
+
+Use `npm test` before building. Node’s built-in test runner exercises the football modules using Vite to load TypeScript and Astro-style glob imports without opening a listening port. The suite uses historical records and isolated in-memory results. To check timezone independence on Linux, run `TZ=UTC npm test` and `TZ=America/Manaus npm test`.
+
+Run `npm run test:built` after a fresh production build. It reads generated classification pages, canonical metadata, sitemap entries and standings JSON. Neither suite verifies external sources.
 
 `npm run check` runs Astro's diagnostics and type checks. `npm run validate:football` validates canonical football data only. `npm run build` runs football validation, generates the static site in `dist/`, and generates football API cache headers. Preview the generated build locally with `npm run preview` after building.
 

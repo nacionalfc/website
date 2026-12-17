@@ -10,6 +10,8 @@
     "dev:status": "astro dev status",
     "dev:logs": "astro dev logs",
     "dev:stop": "astro dev stop",
+    "test": "node tests/football.test.mjs",
+    "test:built": "node tests/built.test.mjs",
     "check": "astro check",
     "build": "npm run validate:football && astro build && node scripts/generate-football-api-headers.mjs",
     "preview": "astro preview",
@@ -20,5 +22,8 @@
     "@astrojs/check": "^0.9.12",
     "astro": "^7.4.11",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
   }
 }

@@ -298,9 +298,12 @@ function compareStandings(
 }
 
 export function getCompetitionStandings(seasonId: string, competition: Competition): StandingGroup[] {
+	return calculateStandings(competition, getCompetitionMatches(seasonId, competition.id));
+}
+
+export function calculateStandings(competition: Competition, matches: CompetitionMatch[]): StandingGroup[] {
 	const rules = competition.standings;
 	if (!rules) return [];
-	const matches = getCompetitionMatches(seasonId, competition.id);
 	const groups = new Map<string, Map<string, MutableStanding>>();
 	const configuredOrder = new Map<string, Map<string, number>>();
 	for (const configuredGroup of rules.groups ?? []) {

@@ -1,5 +1,7 @@
 # Delivery Roadmap
 
+See the [next-session handoff](NEXT-SESSION.md) for the football test workflow and proposed Resultados work.
+
 ## Guiding principle
 
 Launch a useful football and club-information website quickly, then evolve it through verified content and match updates. News publication is optional until editorial staffing is available.
