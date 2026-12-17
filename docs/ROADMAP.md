@@ -1,8 +1,8 @@
 # Delivery Roadmap
 
-See the [next-session handoff](NEXT-SESSION.md) for the production readiness audit, Resultados proposal and release checklist.
+See the [next-session handoff](NEXT-SESSION.md) for the audit findings, prioritised launch actions and final release checklist.
 
-See the [editorial Posts implementation plan](EDITORIAL-PLAN.md) for the pre-launch foundation and subsequent archive and distribution phases.
+See the [editorial Posts implementation plan](EDITORIAL-PLAN.md) for the implemented publishing, archive and distribution features.
 
 ## Guiding principle
 
@@ -10,11 +10,11 @@ Launch a useful football and club-information website quickly, then evolve it th
 
 ## Current product sequence
 
-1. Audit production readiness before further feature development. Report findings for Tech Lead review before making fixes.
-2. Address approved findings and prepare the Resultados improvements for acceptance.
-3. Prepare the minimum approved institutional and club content for launch.
-4. Review the final candidate, including the preview, production build, accessibility, SEO and rollback procedure.
-5. Release only with explicit Tech Lead approval. Merging into `master` automatically deploys to `nacionalfc.com.br`.
+1. Prepare approved institutional content and verify social destinations.
+2. Resolve draft media permissions and preview protection. Review sharing assets, seasonal copy, contact information and analytics.
+3. Confirm deployment and rollback readiness. Review the final candidate and hosted preview against the release checklist.
+4. Release only with explicit Tech Lead approval. Merging into `master` automatically deploys to `nacionalfc.com.br`.
+5. Revisit the Resultados proposal after launch, subject to Tech Lead prioritisation.
 
 Maintain verified fixtures and results throughout. Player and staff pages await authoritative content. News publication can follow when editorial staffing is available.
 
