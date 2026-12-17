@@ -1,16 +1,30 @@
 ---
 name: nacional-news-draft
-description: Draft or edit Brazilian Portuguese Nacional FC news and institutional copy from supplied, approved source material.
+description: Plan, draft, review or edit Nacional FC news, season retrospectives and institutional copy in Brazilian Portuguese using approved sources.
 ---
 
 # Nacional News Draft
 
-Use for current editorial writing, editing, headlines, summaries, or institutional copy. Read `AGENTS.md` and the relevant content conventions in `docs/DATA-MODEL.md`.
+Read `AGENTS.md` and the news conventions in `docs/DATA-MODEL.md`. Follow the requested editorial stage. A review is read-only unless the user also authorises edits.
 
-- Base claims on the supplied or specifically approved sources. If external research is requested and browsing is available, cite the source for each factual addition.
-- Preserve names, dates, quotes, and meaning. Flag contradictions, unsupported claims, missing attribution, or unclear approval instead of resolving them by guesswork.
-- Write naturally in Brazilian Portuguese. Keep the requested output separate from editorial notes and source references.
-- Do not invent club history, honours, leadership, facilities, fixtures, players, sponsors, contact details, or quotations.
-- Do not add copy to production content or imply approval/publication unless explicitly asked to make that change.
+## Reporting and verification
 
-Return the draft plus a short list of factual questions and approvals still needed.
+- Work from supplied or approved material. When researching externally, prefer Nacional FC for club announcements, the Federação Amazonense de Futebol (FAF) for state competitions and the Confederação Brasileira de Futebol (CBF) for national competitions and regulations.
+- Use ge Amazonas and A Crítica for reporting and context. Consult other reliable outlets when they offer stronger evidence. Link each externally sourced addition to its evidence in separate editorial notes.
+- Calculate season statistics from the relevant Nacional match records in `src/data/football/<season>/`. Follow `docs/FOOTBALL-FEATURES.md`. Cross-check with zerozero.pt when useful. Count match results before penalty shootouts and report shootout outcomes separately. Use Manaus dates when comparing match listings across time zones.
+- Preserve names, dates, quotations and meaning. Flag conflicting records, missing attribution and unsupported claims. Never invent facts or resolve discrepancies by guesswork.
+
+## Voice and emphasis
+
+Write natural Brazilian Portuguese in the club's institutional voice. Lead with what matters to Nacional and its supporters. Celebrate achievements through specific moments and verified figures. Cover setbacks accurately and avoid sensationalism.
+
+For club retrospectives, keep the focus on collective achievements. Include individual contributions when relevant to the brief. Make dates, competition names, stages and statistical periods explicit enough for journalists to reuse the information accurately.
+
+## Editorial workflow
+
+1. Verify the facts and propose an angle and outline when planning a feature.
+2. Draft the headline, summary and article. Keep source notes and outstanding factual questions separate from public copy.
+3. When a local preview is requested, save the Markdown under `src/content/news/` with `draft: true`. Check the rendered article and share its local URL. See `docs/OPERATIONS.md` for preview commands.
+4. For a journalistic review, identify factual issues separately from stylistic suggestions. Show proposed wording and await approval before applying changes unless already authorised. Preserve the user's edits.
+5. When selecting photographs, suggest specific moments and dates. Keep placeholders out of rendered copy. Use only approved images and check credits, usage rights and alternative text.
+6. Report any remaining questions for final approval. Approval of wording alone does not authorise publication.

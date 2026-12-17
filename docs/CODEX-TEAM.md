@@ -31,6 +31,10 @@ Descriptions route skills to relevant tasks. Explicitly invoke a skill when a pa
 
 Ask Codex to use a named agent for a specialist assignment; for example, “Have `history-research-editor` catalogue these sources and return the evidence-linked notes.” In Codex CLI, use `/subagents` to inspect active agent threads. Delegation can use more model usage, so reserve parallel agents for independent tasks that benefit from it.
 
+## News and season retrospectives
+
+Use the [Nacional News Draft workflow](../.agents/skills/nacional-news-draft/SKILL.md) for source selection, match statistics, editorial tone and local previews. Write public copy in Brazilian Portuguese and keep verification notes separate. For a review request, propose changes before editing unless the user has already authorised revisions. Publication requires separate authorisation.
+
 ## Common task prompts
 
 - **Implement:** “Use `$nacional-astro-change` to implement [approved behavior]. Keep it within [page/component], then report the diff and checks.”
