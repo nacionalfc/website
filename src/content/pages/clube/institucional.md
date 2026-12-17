@@ -1,17 +1,24 @@
 ---
-# Página provisória de desenvolvimento; revisar antes de publicar.
 title: "Institucional"
-description: "Informações institucionais do Nacional Futebol Clube."
+description: "Conheça o Nacional Futebol Clube, o Leão da Vila Municipal, fundado em 1913 em Manaus e maior campeão do futebol amazonense."
 order: 1
 draft: true
 ---
 
-## Informações Gerais 
+Fundado em 13 de janeiro de 1913, em Manaus, o Nacional Futebol Clube é uma das mais tradicionais instituições esportivas da Região Norte do Brasil.
 
-Esta página reunirá as informações institucionais do Nacional Futebol Clube.
+Conhecido carinhosamente como Naça e Leão da Vila Municipal, o Nacional carrega o azul e o branco como suas cores e o leão como símbolo de sua identidade. Ao longo de mais de um século, o clube construiu uma relação de pertencimento com gerações de torcedores nacionalinos.
 
-Conteúdo em preparação. As informações serão incluídas após revisão e aprovação pelo clube.
+Maior campeão do futebol amazonense, o Nacional conquistou, em 2026, seu 44º título estadual. Sua trajetória também é marcada pela participação em competições nacionais, representando o Amazonas no cenário esportivo brasileiro.
 
-## Estatutos e Regulamentos
+## Informações gerais
 
-## Assembleias Gerais
+| Campo | Informação |
+| --- | --- |
+| **Nome** | Nacional Futebol Clube |
+| **Fundação** | 13 de janeiro de 1913 |
+| **Sede** | Manaus, Amazonas, Brasil |
+| **Cores** | Azul e branco |
+| **Mascote** | Leão |
+| **Alcunhas** | Naça e Leão da Vila Municipal |
+| **Torcedor** | Nacionalino |

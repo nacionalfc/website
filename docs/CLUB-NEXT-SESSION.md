@@ -1,29 +1,24 @@
 # Clube session handoff
 
-**Resume at Phase 0.** The [roadmap](CLUB-ROADMAP.md) is agreed. Initial research leads are below. The context document has yet to be created. [Institucional](../src/content/pages/clube/institucional.md) and [Presidência](../src/content/pages/clube/presidencia.md) are provisional drafts. No public copy is approved by this handoff.
+**Resume at Phase 2 preparation.** Phase 1 wording approved and applied as drafts. The official presidential portrait has been requested. A frontmatter comment marks its place. Add the approved image and alt text when supplied, after confirming credits and usage rights. Browser review remains open.
 
 ## Suggested opening prompt
 
-> Read AGENTS.md, docs/CLUB-ROADMAP.md and docs/CLUB-NEXT-SESSION.md. Use the news-editor role and $nacional-news-draft. Inspect Git status and existing work on dev. Resume the first unfinished Phase 0 task, creating or updating docs/CLUB-CONTEXT.md in Brazilian Portuguese. Return evidence, conflicts and focused questions for the Tech Lead. Update the Clube handoff. Leave public pages unchanged.
+> Read AGENTS.md, docs/CLUB-ROADMAP.md, docs/CLUB-CONTEXT.md and this handoff. Inspect Git status on dev. Use news-editor to inventory approved Phase 2 material and identify outstanding requirements for Diretoria, Conselhos and Símbolos. Keep pages unpublished.
 
 ## Phase 0 checklist
 
-- [ ] Inspect existing drafts, club-supplied records and identity assets. Check for an existing context document before creating one.
-- [ ] Catalogue the sources below with stable IDs, URLs, section names and access dates. Distinguish original evidence from repeated accounts. Use [historical research guidance](HISTORY-RESEARCH.md) for disputed origins and symbols.
-- [ ] Build the reference described in the roadmap. For each claim record the source and location, verification date, relevant period, intended page and status. Use Confirmado pelo clube, Verificado, Pendente or Divergente. Mark historical scope separately. Record editorial choices independently from evidence.
-- [ ] Reconcile the leads below where possible. Ask the Tech Lead about remaining gaps that affect the first two pages. Record dated corrections, who confirmed them and the earlier conflicting evidence.
-- [ ] Submit the reference for review. Record accepted facts and omissions before moving to Phase 1.
+- [x] Inspect existing drafts, club-supplied records and identity assets. Check for an existing context document before creating one.
+- [x] Catalogue the sources below with stable IDs, URLs, section names and access dates. Distinguish original evidence from repeated accounts. Use [historical research guidance](HISTORY-RESEARCH.md) for disputed origins and symbols.
+- [x] Build the reference described in the roadmap. For each claim record the source and location, verification date, relevant period, intended page and status. Use Confirmado pelo clube, Verificado, Pendente or Divergente. Mark historical scope separately. Record editorial choices independently from evidence.
+- [x] Reconcile the leads below where possible. Ask the Tech Lead about remaining gaps that affect the first two pages. Record dated corrections, who confirmed them and the earlier conflicting evidence.
+- [x] Obtain Tech Lead review. Record accepted facts and omissions before moving to Phase 1.
 
-### Starting evidence and open questions
-
-- [FAF club profile](https://fafamazonas.com.br/site/clubes/nacional/) and [Wikipedia](https://pt.wikipedia.org/wiki/Nacional_Futebol_Clube_%28Amazonas%29) agree on Manaus, 13 January 1913 and blue and white. Check preferred use of Naça, Leão da Vila Municipal, nacionalino and azulino. Use Wikipedia to locate sources. Both list two mascots. The Tech Lead selected only the lion for Clube.
-- The FAF championship list gives 44 state titles through 2026 while its narrative says 42. Check official competition records before using a total. Preserve the disagreement in notes. Refer competing foundation accounts to História.
-- [Election coverage by ge Amazonas](https://ge.globo.com/am/futebol/times/nacional-am/noticia/2024/11/16/saullo-vianna-e-aclamado-como-novo-presidente-do-nacional-am-para-o-trienio-20252027.ghtml) reports the 16 November 2024 acclamation and names the slate. Check the 2025–2027 term, Saullo Velame Vianna’s approved profile and the current appointments, spelling and portfolios of Assem Mustafa Neto and Mario Jorge Santiago da Cruz Filho against club records.
-- Sponsor lists and venue capacities differ between sources. Avoid importing either into the profile. Obtain approved contact channels and facilities information separately. The [social links](../src/data/social-links.ts) are provisional.
+See the [source catalogue and decisions](CLUB-CONTEXT.md) for all evidence and corrections.
 
 ## Page review
 
-- [ ] Phase 1 — Propose Institucional and Presidência separately. Remove placeholders and empty statutory headings from the proposal. Use Brazilian Portuguese forms such as “triênio”, “equipe” and “planejamento”. Resolve the unfinished history link by omission while the destination is unpublished.
+- [x] Phase 1 — Approved Institucional and Presidência copy applied as drafts.
 - [ ] Phase 2 — Gather executive and council records and approved identity material for Diretoria, Conselhos and Símbolos.
 - [ ] Phase 3 — Gather facilities and document permissions for Estrutura and Transparência. Advance Contato whenever public details are confirmed.
 - [ ] Phase 4 — Prepare Imprensa and the Press Kit inventory, including permissions and update ownership.
@@ -49,3 +44,7 @@ Update the resume line and opening prompt for the next assignment. Check off com
 ### Session log
 
 - 17 December 2026 — Recorded scope and research leads. Next assignment for `news-editor` is the Phase 0 reference. Public drafts unchanged.
+
+- 17 December 2026 — Phase 0 reference submitted for review. Local links and match records checked. Next assignment for news-editor is to record the leadership confirmation and profile decisions before Phase 1.
+- 17 December 2026 — Phase 0 closed. Tech Lead confirmed both vice-presidents and approved the biography and title-count decisions. Phase 1 proposals presented in chat. Next assignment for news-editor is wording review. Revisit the reference as História and Memória evidence arrives.
+- 17 December 2026 — Applied both approved drafts. Astro check, unit tests, preview and production builds including football validation, built tests and diff checks passed. Verified generated preview content, hidden portrait note and production route exclusion. Mobile, desktop and keyboard review remains open. Next editorial task is Phase 2 evidence collection.
