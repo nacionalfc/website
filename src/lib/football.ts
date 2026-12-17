@@ -330,6 +330,8 @@ export function getCompetitionStandings(seasonId: string, competition: Competiti
 			const teamId = side === 'home' ? match.homeTeamId : match.awayTeamId;
 			const groupId = match.stage.groups[side];
 			const key = `${match.stage.id}:${groupId}`;
+			// Preseason display order must never break ties once the group starts.
+			configuredOrder.delete(key);
 			const rows = groups.get(key) ?? new Map<string, MutableStanding>();
 			const row = rows.get(teamId) ?? { teamId, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 };
 			const goalsFor = match.score[side];
