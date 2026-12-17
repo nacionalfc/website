@@ -105,6 +105,14 @@ content:
           path: public/images/editorial/posts
           extensions: [jpg, jpeg, png, webp, avif]
           rename: safe
+      - name: thumbnailImage
+        label: Miniatura do arquivo (4:3)
+        type: image
+        options:
+          media: editorial-images
+          path: public/images/editorial/posts
+          extensions: [jpg, jpeg, png, webp, avif]
+          rename: safe
       - name: featuredImageAlt
         label: Texto alternativo da imagem
         description: Obrigatório quando houver imagem; deixe vazio se ela for decorativa.

@@ -14,7 +14,7 @@ const articlePath = article.path;
 		<a class="news-feed-item__image-link" href={articlePath} tabindex="-1" aria-hidden="true">
 			<img
 				class="news-feed-item__image"
-				src={article.data.featuredImage}
+				src={article.data.thumbnailImage || article.data.featuredImage}
 				alt=""
 				loading="lazy"
 			/>

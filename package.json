@@ -16,6 +16,7 @@
     "build": "npm run validate:football && astro build && node scripts/generate-football-api-headers.mjs",
     "preview": "astro preview",
     "astro": "astro",
+    "images:editorial": "bash scripts/prepare-editorial-images.sh",
     "validate:football": "node scripts/validate-football-data.mjs"
   },
   "dependencies": {

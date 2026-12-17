@@ -44,6 +44,7 @@ const posts = defineCollection({
 			),
 			summary: z.string().trim().min(1).max(280),
 			draft: z.boolean().default(true),
+			thumbnailImage: z.string().nullish(),
 			featuredImage: z.string().optional(),
 			featuredImageAlt: z.string().optional(),
 		})
