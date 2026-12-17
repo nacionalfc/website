@@ -61,8 +61,8 @@ A indicação de uma página define o destino editorial. História é um destino
 
 ## Decisões e correções de 17/12/2026
 
-- **Tech Lead** — Perfil institucional compacto. Usar apenas o leão em Clube. Reservar a águia para História sem afirmar que deixou de ser mascote. Adotar Símbolos. Heráldica permanece como possível pauta histórica.
-- **Tech Lead** — Presidência reúne perfil breve, mandato e vice-presidências. Diretoria e Conselhos terão páginas próprias. Prever Press Kit em Imprensa. Sócios e outras modalidades ficam fora desta etapa.
+- **Tech Lead** — Perfil institucional compacto. Apresentar apenas o leão como mascote em Clube. A história da águia como mascote fica em História. A águia integra o Brasão (T2). Adotar Símbolos. Heráldica permanece como possível pauta histórica.
+- **Tech Lead** — Presidência reúne perfil breve, mandato e vice-presidências. Diretoria e Conselhos foram adiados por tempo indeterminado (T2). Prever Press Kit em Imprensa. Sócios e outras modalidades ficam fora desta etapa.
 - **Revisão editorial** — A narrativa de F1 registra 42 estaduais. Adotar 44 até 2026 pela cobertura datada da final em F2 e pela lista de F1. A divergência permanece registrada para futuras consultas.
 - **Revisão editorial** — Corrigir a classificação do confronto com o CSA nas notas de pesquisa conforme J2. Omitir a campanha detalhada de Presidência. Os rascunhos públicos seguem intactos.
 
@@ -91,3 +91,38 @@ Consulta em 17/12/2026. As seções relevantes constam nas tabelas.
 - D2 — [Canais sociais provisórios](../src/data/social-links.ts).
 - P1 — Rascunhos de [Institucional](../src/content/pages/clube/institucional.md) e [Presidência](../src/content/pages/clube/presidencia.md). Material em revisão, sem valor de confirmação independente.
 - T1 — Confirmação direta do Tech Lead na revisão da Fase 0, em 17/12/2026, itens 1 a 3 registrados acima.
+- G2 — [ge Amazonas, edital de convocação da eleição](https://ge.globo.com/am/futebol/times/nacional-am/noticia/2024/11/10/nacional-am-lanca-edital-para-eleicao-de-nova-diretoria-incricoes-de-chapas-vao-ate-o-dia-14.ghtml), 10/11/2024. Transcrição do edital de 08/11/2024, convocação e composição da chapa.
+
+- T2 — Orientação direta do Tech Lead em 17/12/2026 sobre os três escudos, o hino oficial e o adiamento de Diretoria e Conselhos.
+
+## Complemento da Fase 2 — 17/12/2026
+
+- **Verificado para 2024, Diretoria e Conselhos** — G2 registra que o presidente do Conselho Deliberativo convocou os conselheiros para a eleição da Diretoria Executiva. A chapa exigia presidente e dois vice-presidentes. A composição da chapa não determina a lista completa dos departamentos atuais.
+- **Divergência de período** — A abertura da reportagem G2 menciona biênio 2025–2026. O trecho transcrito do edital não fixa o período. Manter o triênio 2025–2027 informado na cobertura posterior da eleição (G1 e B1).
+- **Adiado** — Quando a pauta for retomada, consultar estatuto, composição atual dos conselhos e relação de diretores por área. Não atribuir funções permanentes com base em uma convocação isolada. Ver [propostas e imagens da Fase 2](CLUB-PHASE-2.md).
+
+### Símbolos — confirmação do Tech Lead em 17/12/2026 (T2)
+
+| Símbolo | Uso confirmado | Referência |
+| --- | --- | --- |
+| Brasão ou Escudo de Gala | Águia com o escudo do clube ao centro. Usado no cabeçalho. | T2 e D1 |
+| Escudo | Identifica o Nacional nas listas de partidas e nos componentes de futebol. | T2 e [cadastro de 2026, equipe 100](../src/data/football/2026/teams.json) |
+| Estrela Azul | Símbolo histórico usado no segundo uniforme, branco. | T2 |
+| Hino oficial | Existência confirmada. Autoria, versão e autorização de reprodução ainda pendentes. | T2 e F1, Hino |
+
+Não deduzir datas de adoção, origens ou significados. Registrar futuras evidências de História e Memória conforme o procedimento de atualização.
+
+## Revisão da Fase 2 — textos fornecidos em 17/12/2026
+
+- T3 — O Tech Lead forneceu os textos iniciais de [Símbolos](../src/content/pages/clube/simbolos.md) e [Hino](../src/content/pages/clube/hino.md). Esta revisão atualiza as pendências de T2. As páginas editadas são derivadas desse material.
+- **Símbolos** — O texto atribui o desenho original do Escudo Oficial a Coriolano Durand e data a versão atual de 2013. Identifica o Escudo Tradicional como opção para reprodução em até 100 px. O primeiro uniforme é azul-royal com o Escudo Oficial e o segundo é branco com a Estrela Azul. Fonte T3, sem pesquisa histórica adicional.
+- **Hino** — T3 fornece a letra, a data de 1968, o nome artístico Flávio de Souza, o nome completo Flávio de Carvalho Souza, a naturalidade em Cruzeiro do Sul (AC) e o [link da gravação](https://soundcloud.com/ruancarvalho/nacional-fc-hino-oficial). O Tech Lead confirmou a reprodução no SoundCloud em 17/12/2026. Confirmar permissões antes de publicar. A apreciação sobre a beleza do hino foi omitida por falta de critério documentado.
+
+## T4 — símbolos e pistas para Memória, 17/12/2026
+
+Origem das informações — relato do Tech Lead nesta sessão, sem documentação histórica anexa.
+
+- **Estrela Azul** — Segundo o relato, foi a identidade original do clube e apareceu nos uniformes a partir de 1913. O rascunho associa a estrela à fundação e aos primeiros uniformes. Verificar a cronologia em fotografias datadas, atas e jornais antes de indicar o ano exato de estreia ou afirmar uso contínuo.
+- **Águia Nacionalina** — O Tech Lead atribui o verde e o amarelo da versão moderna à bandeira brasileira. Não estender essa referência às primeiras versões sem evidência.
+- **Hipótese para Memória** — Investigar se os primeiros desenhos tiveram inspiração na Águia Branca da Polônia (Orzeł Biały). O relato menciona um possível vínculo de um fundador com a Polônia, por afinidade ou residência. Identidade e vínculo desconhecidos. Procurar esboços, correspondência e depoimentos com procedência. Não associar a hipótese a um fundador específico nem publicá-la sem comprovação.
+- **Redes sociais** — O Tech Lead indicou o uso de ambos os escudos. A escolha por contexto é uma recomendação editorial. Ver [orientação para o Press Kit](CLUB-PHASE-2.md).

@@ -115,6 +115,12 @@
 	border-radius: 0.5rem;
 }
 
+.article-body img.club-emblem {
+	display: block;
+	margin: 1.5rem auto;
+	border-radius: 0;
+}
+
 .article-body a {
 	color: var(--color-brand-blue-dark);
 	text-decoration-thickness: 0.08em;

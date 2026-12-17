@@ -5,7 +5,9 @@ description: Plan, draft, review or edit Nacional FC news, season retrospectives
 
 # Nacional News Draft
 
-Read `AGENTS.md` and the news conventions in `docs/DATA-MODEL.md`. Follow the requested editorial stage. A review is read-only unless the user also authorises edits.
+Read `AGENTS.md` and the Posts and Pages conventions in `docs/DATA-MODEL.md`. Follow the requested editorial stage. A review is read-only unless the user also authorises edits.
+
+For Clube assignments, read `docs/CLUB-NEXT-SESSION.md` and `docs/CLUB-CONTEXT.md`. Distinguish approved identity guidance from historical leads awaiting evidence.
 
 ## Reporting and verification
 
@@ -24,7 +26,7 @@ For club retrospectives, keep the focus on collective achievements. Include indi
 
 1. Verify the facts and propose an angle and outline when planning a feature.
 2. Draft the headline, summary and article. Keep source notes and outstanding factual questions separate from public copy.
-3. When a local preview is requested, save the Markdown under `src/content/news/` with `draft: true`. Check the rendered article and share its local URL. See `docs/OPERATIONS.md` for preview commands.
+3. When a local preview is requested, use `src/content/posts/YYYY/<slug>.md` for posts (Manaus publication year) and `src/content/pages/<section>/<slug>.md` for nested institutional pages. Keep new drafts unpublished with `draft: true`. Check the rendered content and share its local URL. See `docs/OPERATIONS.md` for preview commands.
 4. For a journalistic review, identify factual issues separately from stylistic suggestions. Show proposed wording and await approval before applying changes unless already authorised. Preserve the user's edits.
 5. When selecting photographs, suggest specific moments and dates. Keep placeholders out of rendered copy. Use only approved images and check credits, usage rights and alternative text.
 6. Report any remaining questions for final approval. Approval of wording alone does not authorise publication.

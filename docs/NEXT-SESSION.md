@@ -22,8 +22,8 @@ Candidate `9b32d5d` on `dev` matched the local `origin/dev` reference. All three
 
 ### 1. Prepare launch content — high priority
 
-- [ ] **News editor and Tech Lead** — Review [Institucional](../src/content/pages/clube/institucional.md). Obtain approved club copy and documents. Replace placeholder text and complete or omit empty statutes and assembly sections.
-- [ ] **News editor and Tech Lead** — Verify the leadership, dates and sporting claims in [Presidência](../src/content/pages/clube/presidencia.md). Review Brazilian Portuguese usage. Complete the unfinished historical link only if its destination is public, otherwise omit it. Record source and approval gaps. Keep unapproved material in draft.
+- [x] **News editor and Tech Lead** — Applied approved Institucional and Presidência wording as drafts. Removed empty sections and the unfinished history link.
+- [ ] **News editor and Tech Lead** — Follow the [Clube handoff](CLUB-NEXT-SESSION.md) for Símbolos and Hino release checks, pending images and Phase 3 research.
 - [ ] **Tech Lead** — Approve each page for publication or explicitly accept its deferral. Decide separately on the retrospective and Luan Carlos Posts. If both remain drafts, choose whether to retain the empty Notícias view or temporarily hide its menu entry. News is optional for launch.
 - [ ] **Club and Tech Lead** — Verify Instagram, Facebook and X independently. Check the [footer destinations](../src/data/social-links.ts) and Twitter metadata in the [layout](../src/layouts/Layout.astro). Correct or omit unconfirmed accounts. Add contact details only when supplied and approved.
 
