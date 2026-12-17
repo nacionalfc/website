@@ -14,7 +14,7 @@
   {
     "id": "101",
     "name": "Amazonas Futebol Clube",
-    "popularName": "Amazonas",
+    "popularName": "Amazonas FC",
     "slug": "amazonas",
     "abbreviation": "AMA",
     "crest": {
@@ -26,7 +26,7 @@
   {
     "id": "102",
     "name": "Manaus Futebol Clube",
-    "popularName": "Manaus",
+    "popularName": "Manaus FC",
     "slug": "manaus",
     "abbreviation": "MAN",
     "crest": {
@@ -38,7 +38,7 @@
   {
     "id": "103",
     "name": "Manauara Esporte Clube",
-    "popularName": "Manauara",
+    "popularName": "Manauara EC",
     "slug": "manauara",
     "abbreviation": "MRA",
     "crest": {
@@ -93,6 +93,160 @@
       "small": "/images/teams/am/princesa-am-small.webp",
       "medium": "/images/teams/am/princesa-am-medium.webp",
       "large": "/images/teams/am/princesa-am-large.webp"
+    }
+  },
+  {
+    "id": "109",
+    "name": "Grêmio Novorizontino",
+    "popularName": "Grêmio Novorizontino",
+    "slug": "gremio-novorizontino",
+    "crest": {
+      "small": "/images/teams/sp/novohorizontino-sp-small.webp",
+      "medium": "/images/teams/sp/novohorizontino-sp-medium.webp",
+      "large": "/images/teams/sp/novohorizontino-sp-large.webp"
+    }
+  },
+  {
+    "id": "110",
+    "name": "Trem",
+    "popularName": "Trem",
+    "slug": "trem",
+    "crest": {
+      "small": "/images/teams/ap/trem-ap-small.webp",
+      "medium": "/images/teams/ap/trem-ap-medium.webp",
+      "large": "/images/teams/ap/trem-ap-large.webp"
+    }
+  },
+  {
+    "id": "111",
+    "name": "Independência-AC",
+    "popularName": "Independência-AC",
+    "slug": "independencia-ac",
+    "crest": {
+      "small": "/images/teams/ac/independencia-ac-small.webp",
+      "medium": "/images/teams/ac/independencia-ac-medium.webp",
+      "large": "/images/teams/ac/independencia-ac-large.webp"
+    }
+  },
+  {
+    "id": "112",
+    "name": "Monte Roraima",
+    "popularName": "Monte Roraima",
+    "slug": "monte-roraima",
+    "crest": {
+      "small": "/images/teams/rr/monte-roraima-rr-small.webp",
+      "medium": "/images/teams/rr/monte-roraima-rr-medium.webp",
+      "large": "/images/teams/rr/monte-roraima-rr-large.webp"
+    }
+  },
+  {
+    "id": "113",
+    "name": "Paysandu",
+    "popularName": "Paysandu",
+    "slug": "paysandu",
+    "crest": {
+      "small": "/images/teams/pa/paysandu-pa-small.webp",
+      "medium": "/images/teams/pa/paysandu-pa-medium.webp",
+      "large": "/images/teams/pa/paysandu-pa-large.webp"
+    }
+  },
+  {
+    "id": "114",
+    "name": "GAS",
+    "popularName": "GAS",
+    "slug": "gas",
+    "crest": {
+      "small": "/images/teams/rr/gas-rr-small.webp",
+      "medium": "/images/teams/rr/gas-rr-medium.webp",
+      "large": "/images/teams/rr/gas-rr-large.webp"
+    }
+  },
+  {
+    "id": "115",
+    "name": "Guaporé",
+    "popularName": "Guaporé",
+    "slug": "guapore",
+    "crest": {
+      "small": "/images/teams/ro/guapore-ro-small.webp",
+      "medium": "/images/teams/ro/guapore-ro-medium.webp",
+      "large": "/images/teams/ro/guapore-ro-large.webp"
+    }
+  },
+  {
+    "id": "116",
+    "name": "São Raimundo-RR",
+    "popularName": "São Raimundo-RR",
+    "slug": "sao-raimundo-rr",
+    "crest": {
+      "small": "/images/teams/rr/sao-raimundo-rr-small.webp",
+      "medium": "/images/teams/rr/sao-raimundo-rr-medium.webp",
+      "large": "/images/teams/rr/sao-raimundo-rr-large.webp"
+    }
+  },
+  {
+    "id": "117",
+    "name": "Gazin Porto Velho EC",
+    "popularName": "Gazin Porto Velho EC",
+    "slug": "gazin-porto-velho-ec",
+    "crest": {
+      "small": "/images/teams/ro/gazin-porto-velho-ro-small.webp",
+      "medium": "/images/teams/ro/gazin-porto-velho-ro-medium.webp",
+      "large": "/images/teams/ro/gazin-porto-velho-ro-large.webp"
+    }
+  },
+  {
+    "id": "118",
+    "name": "Araguaína",
+    "popularName": "Araguaína",
+    "slug": "araguaina",
+    "crest": {
+      "small": "/images/teams/to/araguaina-to-small.webp",
+      "medium": "/images/teams/to/araguaina-to-medium.webp",
+      "large": "/images/teams/to/araguaina-to-large.webp"
+    }
+  },
+  {
+    "id": "119",
+    "name": "Capital CF",
+    "popularName": "Capital CF",
+    "slug": "capital-cf",
+    "crest": {
+      "small": "/images/teams/df/capital-df-small.webp",
+      "medium": "/images/teams/df/capital-df-medium.webp",
+      "large": "/images/teams/df/capital-df-large.webp"
+    }
+  },
+  {
+    "id": "120",
+    "name": "Iguatu",
+    "popularName": "Iguatu",
+    "slug": "iguatu",
+    "crest": {
+      "small": "/images/teams/ce/iguatu-ce-small.webp",
+      "medium": "/images/teams/ce/iguatu-ce-medium.webp",
+      "large": "/images/teams/ce/iguatu-ce-large.webp"
+    }
+  },
+  {
+    "id": "121",
+    "name": "ABC",
+    "popularName": "ABC",
+    "slug": "abc",
+    "crest": {
+      "small": "/images/teams/rn/abc-rn-small.webp",
+      "medium": "/images/teams/rn/abc-rn-medium.webp",
+      "large": "/images/teams/rn/abc-rn-large.webp"
+    }
+  },
+  {
+    "id": "122",
+    "name": "CSA",
+    "popularName": "CSA",
+    "slug": "csa",
+    "crest": {
+      "small": "/images/teams/al/csa-al-small.webp",
+      "medium": "/images/teams/al/csa-al-medium.webp",
+      "large": "/images/teams/al/csa-al-large.webp"
     }
   }
 ]

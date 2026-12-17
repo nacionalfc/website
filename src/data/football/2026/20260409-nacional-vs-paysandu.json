@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-833599",
+  "seasonId": "2026",
+  "competitionId": "copa-norte-2026",
+  "stage": {
+    "id": "first-phase-group",
+    "type": "group",
+    "groups": {
+      "home": "A",
+      "away": "A"
+    },
+    "round": 3,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "113",
+  "score": {
+    "home": 7,
+    "away": 0
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/copa-verde/profissional/2026/nacional-x-paysandu/833599",
+    "verified": true
+  },
+  "slug": "nacional-vs-paysandu-copa-norte-2026-833599",
+  "date": "2026-04-09",
+  "kickoff": "2026-04-09T20:30:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

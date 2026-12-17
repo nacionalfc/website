@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-833850",
+  "seasonId": "2026",
+  "competitionId": "brasileirao-serie-d-2026",
+  "stage": {
+    "id": "first-phase-group",
+    "type": "group",
+    "groups": {
+      "home": "A1",
+      "away": "A1"
+    },
+    "round": 3,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "114",
+  "score": {
+    "home": 3,
+    "away": 2
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/nacional-x-sampaio/833850",
+    "verified": true
+  },
+  "slug": "nacional-vs-gas-brasileirao-serie-d-2026-833850",
+  "date": "2026-04-19",
+  "kickoff": "2026-04-19T17:00:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

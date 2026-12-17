@@ -215,9 +215,6 @@ const matchSchema = z
 		if (match.status !== 'played' && penaltyShootout !== null) {
 			context.addIssue({ code: 'custom', path: ['penaltyShootout'], message: 'must be null unless status is played' });
 		}
-		if (penaltyShootout !== null && match.score?.home !== match.score?.away) {
-			context.addIssue({ code: 'custom', path: ['penaltyShootout'], message: 'is only valid when the match score is tied' });
-		}
 		if (penaltyShootout !== null && penaltyShootout.home === penaltyShootout.away) {
 			context.addIssue({ code: 'custom', path: ['penaltyShootout'], message: 'must identify a winner' });
 		}
@@ -245,9 +242,6 @@ const compactResultSchema = z
 		}
 		if (result.status === 'scheduled' && (result.score !== null || result.penaltyShootout !== null)) {
 			context.addIssue({ code: 'custom', path: ['score'], message: 'score and penaltyShootout must be null for a scheduled match' });
-		}
-		if (result.penaltyShootout !== null && result.score !== null && result.score.home !== result.score.away) {
-			context.addIssue({ code: 'custom', path: ['penaltyShootout'], message: 'is only valid when the match score is tied' });
 		}
 		if (result.penaltyShootout !== null && result.penaltyShootout.home === result.penaltyShootout.away) {
 			context.addIssue({ code: 'custom', path: ['penaltyShootout'], message: 'must identify a winner' });
@@ -430,6 +424,20 @@ checkUnique(competitions, 'id', 'competition ID');
 const combinedResults = [...matches, ...compactResults];
 const seenResults = new Map();
 for (const { file, value } of combinedResults) {
+	if (value.penaltyShootout && value.score) {
+		if (value.stage.leg === 2) {
+			const firstLeg = combinedResults.find(({ value: other }) =>
+				other.seasonId === value.seasonId && other.competitionId === value.competitionId &&
+				other.stage.id === value.stage.id && other.stage.leg === 1 &&
+				other.homeTeamId === value.awayTeamId && other.awayTeamId === value.homeTeamId
+			)?.value.score;
+			if (!firstLeg || firstLeg.away + value.score.home !== firstLeg.home + value.score.away) {
+				report(file, 'a second-leg penalty shootout requires a tied aggregate score');
+			}
+		} else if (value.stage.leg !== null || value.score.home !== value.score.away) {
+			report(file, 'a single-match penalty shootout requires a tied score and no leg number');
+		}
+	}
 	const fingerprint = [value.seasonId, value.competitionId, value.date ?? '', value.stage.id, value.stage.round ?? '', value.stage.leg ?? '', value.homeTeamId, value.awayTeamId].join('|');
 	if (seenResults.has(fingerprint)) {
 		report(file, `duplicate match result (also recorded in ${relative(process.cwd(), seenResults.get(fingerprint))})`);

@@ -1,0 +1,34 @@
+{
+  "id": "cbf-2026-834889",
+  "seasonId": "2026",
+  "competitionId": "brasileirao-serie-d-2026",
+  "stage": {
+    "id": "second-phase",
+    "type": "knockout",
+    "groups": null,
+    "round": null,
+    "leg": 1
+  },
+  "status": "played",
+  "homeTeamId": "118",
+  "awayTeamId": "100",
+  "score": {
+    "home": 0,
+    "away": 1
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/araguaina-futebol-e-regatas-x-nacional/834889",
+    "verified": true
+  },
+  "slug": "araguaina-vs-nacional-brasileirao-serie-d-2026-834889",
+  "date": "2026-06-21",
+  "kickoff": "2026-06-21T18:00:00-04:00",
+  "venue": {
+    "name": "Mirandão",
+    "city": "Araguaína",
+    "state": "Tocantins",
+    "country": "BR"
+  }
+}

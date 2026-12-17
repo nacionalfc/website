@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-835069",
+  "seasonId": "2026",
+  "competitionId": "brasileirao-serie-d-2026",
+  "stage": {
+    "id": "round-of-16",
+    "type": "knockout",
+    "groups": null,
+    "round": null,
+    "leg": 2
+  },
+  "status": "played",
+  "homeTeamId": "120",
+  "awayTeamId": "100",
+  "score": {
+    "home": 1,
+    "away": 1
+  },
+  "penaltyShootout": {
+    "home": 4,
+    "away": 5
+  },
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/iguatu-x-nacional/835069",
+    "verified": true
+  },
+  "slug": "iguatu-vs-nacional-brasileirao-serie-d-2026-835069",
+  "date": "2026-07-25",
+  "kickoff": "2026-07-25T16:00:00-04:00",
+  "venue": {
+    "name": "Morenão",
+    "city": "Iguatu",
+    "state": "Ceará",
+    "country": "BR"
+  }
+}

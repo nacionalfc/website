@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-834980",
+  "seasonId": "2026",
+  "competitionId": "brasileirao-serie-d-2026",
+  "stage": {
+    "id": "third-phase",
+    "type": "knockout",
+    "groups": null,
+    "round": null,
+    "leg": 2
+  },
+  "status": "played",
+  "homeTeamId": "119",
+  "awayTeamId": "100",
+  "score": {
+    "home": 1,
+    "away": 0
+  },
+  "penaltyShootout": {
+    "home": 5,
+    "away": 6
+  },
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/capital-x-nacional/834980",
+    "verified": true
+  },
+  "slug": "capital-cf-vs-nacional-brasileirao-serie-d-2026-834980",
+  "date": "2026-07-12",
+  "kickoff": "2026-07-12T17:00:00-04:00",
+  "venue": {
+    "name": "JK",
+    "city": "Brasília",
+    "state": "Distrito Federal",
+    "country": "BR"
+  }
+}

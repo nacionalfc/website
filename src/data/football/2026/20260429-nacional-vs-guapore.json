@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-833611",
+  "seasonId": "2026",
+  "competitionId": "copa-norte-2026",
+  "stage": {
+    "id": "first-phase-group",
+    "type": "group",
+    "groups": {
+      "home": "A",
+      "away": "A"
+    },
+    "round": 5,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "115",
+  "score": {
+    "home": 2,
+    "away": 0
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/copa-verde/masculino/2026/nacional-x-guapore-fc/833611",
+    "verified": true
+  },
+  "slug": "nacional-vs-guapore-copa-norte-2026-833611",
+  "date": "2026-04-29",
+  "kickoff": "2026-04-29T19:00:00-04:00",
+  "venue": {
+    "name": "Carlos Zamith",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

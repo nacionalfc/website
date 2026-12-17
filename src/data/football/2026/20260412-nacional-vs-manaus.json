@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-833771",
+  "seasonId": "2026",
+  "competitionId": "brasileirao-serie-d-2026",
+  "stage": {
+    "id": "first-phase-group",
+    "type": "group",
+    "groups": {
+      "home": "A1",
+      "away": "A1"
+    },
+    "round": 2,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "102",
+  "score": {
+    "home": 2,
+    "away": 0
+  },
+  "penaltyShootout": null,
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/nacional-x-manaus/833771",
+    "verified": true
+  },
+  "slug": "nacional-vs-manaus-brasileirao-serie-d-2026-833771",
+  "date": "2026-04-12",
+  "kickoff": "2026-04-12T17:00:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

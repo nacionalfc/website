@@ -1,0 +1,37 @@
+{
+  "id": "cbf-2026-834355",
+  "seasonId": "2026",
+  "competitionId": "copa-norte-2026",
+  "stage": {
+    "id": "semifinal",
+    "type": "knockout",
+    "groups": null,
+    "round": null,
+    "leg": null
+  },
+  "status": "played",
+  "homeTeamId": "100",
+  "awayTeamId": "117",
+  "score": {
+    "home": 1,
+    "away": 1
+  },
+  "penaltyShootout": {
+    "home": 2,
+    "away": 0
+  },
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/jogos/copa-verde/masculino/2026/nacional-x-gazin-porto-velho/834355",
+    "verified": true
+  },
+  "slug": "nacional-vs-gazin-porto-velho-ec-copa-norte-2026-834355",
+  "date": "2026-05-06",
+  "kickoff": "2026-05-06T21:00:00-04:00",
+  "venue": {
+    "name": "Arena da Amazônia",
+    "city": "Manaus",
+    "state": "Amazonas",
+    "country": "BR"
+  }
+}

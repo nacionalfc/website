@@ -35,5 +35,55 @@
         "lottery"
       ]
     }
+  },
+  {
+    "id": "brasileirao-serie-d-2026",
+    "seasonId": "2026",
+    "name": "Brasileirão Série D 2026",
+    "slug": "brasileirao-serie-d-2026",
+    "format": "hybrid",
+    "participantTeamIds": [
+      "100",
+      "102",
+      "103",
+      "112",
+      "114",
+      "116",
+      "118",
+      "119",
+      "120",
+      "121",
+      "122"
+    ],
+    "resultsCoverage": "partial"
+  },
+  {
+    "id": "copa-norte-2026",
+    "seasonId": "2026",
+    "name": "Copa Norte 2026",
+    "slug": "copa-norte-2026",
+    "format": "hybrid",
+    "participantTeamIds": [
+      "100",
+      "110",
+      "111",
+      "113",
+      "114",
+      "115",
+      "117"
+    ],
+    "resultsCoverage": "partial"
+  },
+  {
+    "id": "copa-do-brasil-2026",
+    "seasonId": "2026",
+    "name": "Copa do Brasil 2026",
+    "slug": "copa-do-brasil-2026",
+    "format": "cup",
+    "participantTeamIds": [
+      "100",
+      "109"
+    ],
+    "resultsCoverage": "partial"
   }
 ]
