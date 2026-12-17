@@ -47,7 +47,7 @@ Keep domain calculations in `src/lib/football.ts` or a dedicated domain module, 
 
 - The validator checks structure, IDs, references, duplicate games, filenames, and declared counts. It cannot verify facts against the referenced source.
 - `resultCount` counts only played matches; `matchCount` includes scheduled fixtures. A complete edition requires the expected number of played results, but this count does not prove every result is correct.
-- Standings start with configured group participants at zero, then calculate from played group-stage matches. The UI must respect `upcoming`, `partial`, and `complete` coverage and avoid presenting incomplete standings as final.
+- Standings start with configured group participants at zero, then calculate from played group-stage matches. The classification page uses `group.complete` for provisional positions. The widget badge and its position markers currently follow overall competition coverage.
 - Confirm table output against the competition's official rules and published table, including participants with no played matches and any tie-break rule that needs data not stored in the current model, such as cards or a lottery.
 - Do not invent missing dates, kickoff times, venues, scores, standings, match reports, or club facts. Keep unknown data unknown.
 
@@ -69,5 +69,7 @@ For any data update or page that uses football data:
 2. Compare dates, teams, scores, penalties, and stages against the official references stored with the source records. Independently compare calculated group totals and positions with the official competition table.
 3. Inspect the built results/standings JSON under `dist/api/v1/football/`; confirm counts, coverage status, and Nacional detail URLs.
 4. Review the rendered pages at mobile and desktop widths. Check semantic table headers, keyboard access for controls, visible focus, readable status/coverage labels, and no fabricated content.
+5. Open `/classificacao/`, a season shortcut and every affected competition URL. Confirm the season selector opens the default competition and the widget links directly to its preview. Check one visible competition, the selected link, keyboard navigation and horizontal scrolling. For a single competition, expect no tab strip.
+6. Compare canonical and Open Graph URLs with the dedicated competition path on every view. Check that the sitemap lists each dedicated path once and omits the shortcuts. Confirm the API still uses the season-scoped competition slug.
 
 These commands and source comparisons answer different questions: automated validation catches malformed or inconsistent data; official-source review establishes factual accuracy.

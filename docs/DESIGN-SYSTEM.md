@@ -90,6 +90,13 @@ Recommended hierarchy:
 
 Football widgets are build-time rendered from canonical data and should use clear empty states when the relevant records are unavailable. Keep match and standings widgets reusable for sidebars, but do not show fabricated data. Match lists and standings use the supplied team crest paths when available and a neutral placeholder when a path is empty. The deluxe crest in the global header is a distinct brand asset and must remain unchanged when adding team crests to football components.
 
+### Classification
+
+- Place the season selector beside the heading when space allows. Use scrollable competition links styled as tabs, with an underline and `aria-current="page"` for the selection. Keep the active link and keyboard focus visible. Omit the tabs for a single competition.
+- Show one competition at a time. Label each Amazonense turn, highlight Nacional’s row and keep wide tables scrollable within their own container.
+- Use `KnockoutList` with `MatchList` for dated home–away rows. Show both names and crests. Label legs “Ida” and “Volta” or a single match “Jogo único”. Keep shootouts in match order and show the aggregate below two legs with Nacional first.
+- On narrow screens, stack crests above wrapping team names. Check long names such as Grêmio Novorizontino against the central score.
+
 ### News listing
 - Use a two-column desktop layout: a vertical article feed and the shared football sidebar.
 - Do not use a hero or featured lead treatment on this page.

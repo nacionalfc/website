@@ -168,6 +168,12 @@ Available endpoints are listed in `docs/DATA-MODEL.md`. Results feeds combine co
 
 The configured `site` URL in `astro.config.mjs` is the canonical host. The shared layout emits canonical and Open Graph/Twitter metadata. Article and fixed-page images are used as social preview images only when supplied in approved editorial content. `sitemap.xml` and `robots.txt` are generated as static endpoints from public routes and the configured site URL. Provisional social profile links are centralized in `src/data/social-links.ts` and should be verified before launch.
 
+### Classification routes
+
+Astro generates one HTML page per competition at `/classificacao/{season}/{competition}/` through `src/pages/classificacao/[...path].astro`. The root and season shortcuts render the default competition directly. All three views use the dedicated competition URL for canonical and Open Graph metadata. Only dedicated competition pages appear in the classification portion of the sitemap.
+
+`src/lib/classification.ts` supplies the route segments and labels used by the page, sitemap and widget. It removes the trailing season suffix and applies public aliases. For example, `brasileirao-serie-d-2026` remains the API slug while the public page uses `/classificacao/2026/serie-d/`. Duplicate segments within a season fail the build.
+
 ## 11. Architecture decision process
 
 Any material change to framework, rendering mode, CMS, hosting, persistence, or data contracts requires Tech Lead approval. Record significant approved changes in this document or a dedicated Architecture Decision Record under `docs/decisions/`.

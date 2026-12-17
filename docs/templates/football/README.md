@@ -23,4 +23,8 @@ These templates intentionally contain placeholders and will fail validation unti
 3. Run `npm run validate:football` for schema and consistency checks, then `npm run build` to generate the site and API files.
 4. Inspect the relevant files under `dist/api/v1/football/`. Confirm result totals, coverage status, Nacional detail URLs, and standings. Review the Git diff before submitting the update.
 
+5. For a group tracked separately from the whole competition, configure the official members and `gamesPerTeam` for that stage. Include other clubs’ results in the compact file. Verify `groups[].complete` independently of competition coverage. For example, Série D 2026 Grupo A1 has six clubs playing ten games each, for 30 group matches.
+6. Use a shared stage ID and leg numbers 1 and 2 for a two-legged tie. Check the home and away order on each leg, sum goals by club and keep shootout goals separate. Check the displayed aggregate and the source for any promotion outcome.
+7. Follow the route and metadata checks in `docs/FOOTBALL-FEATURES.md` after adding or changing competitions.
+
 The validator allows fewer records than `expectedMatchCount` for upcoming/partial coverage, but rejects more than expected and requires an exact count for complete coverage. Upcoming coverage may include scheduled matches but no played results; `resultCount` counts only played matches while `matchCount` counts all known matches. It cannot fetch sources or prove factual accuracy. Matching `expectedMatchCount` confirms only the declared record count; it does not verify the results themselves.

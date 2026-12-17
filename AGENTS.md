@@ -86,6 +86,8 @@ See `docs/DESIGN-SYSTEM.md`.
 - Before adding data, read `docs/DATA-MODEL.md` and `docs/templates/football/README.md`. Use official sources; do not guess missing historical dates or details. Scheduled fixtures may be stored before kickoff while coverage remains `upcoming`; `resultCount` counts played matches and `matchCount` includes scheduled fixtures. Use `partial` after the first result and `complete` only when every expected match has been played and source-checked.
 - Verify data in two ways: run `npm run validate:football` for structural and cross-reference checks, then compare dates, participants, scores, penalties, stages, and calculated standings against the cited official sources. A matching expected count does not prove factual accuracy.
 - Run `npm run build` to inspect generated static API resources after changes. Never edit generated files under `dist/` or generated API output by hand.
+- Keep season status, competition results coverage and group completeness separate. Verify knockout legs, aggregate scores and penalties against official records.
+- Preserve public classification paths and football API slugs independently. After competition changes, check generated routes, widget links and canonical URLs using `docs/FOOTBALL-FEATURES.md`.
 - Use `America/Manaus` as the club's local time zone. Store timestamps with explicit offsets or a clearly documented UTC convention. Never rely on a visitor's browser timezone to define fixture time.
 
 See `docs/DATA-MODEL.md`.
