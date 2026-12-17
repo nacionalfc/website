@@ -48,16 +48,18 @@ News and institutional pages are Markdown content managed through Pages CMS and 
 
 ## Preview and production publishing
 
-The approved architecture describes Cloudflare Pages connected to GitHub: a repository change triggers a build and deployment, with preview deployments for non-production changes where configured. Before relying on that workflow, confirm the connected repository, watched branches, build command, output directory (`dist`), environment variables, and production branch in the Cloudflare dashboard.
+The Tech Lead confirmed that merging into `master` automatically deploys to production at `nacionalfc.com.br`. Treat every such merge as a public release. Use `dev` for development and previews. Check the preview commit against the proposed release commit, especially when local `dev` is ahead of the remote. Preview builds can include drafts, so inspect the production build separately.
+
+During release review, confirm the connected repository, watched branches, build command, output directory (`dist`), environment variables and rollback procedure in Cloudflare. Record any settings that cannot be verified without dashboard access.
 
 There is currently no project deploy script. Do not add or run `wrangler pages deploy` or `wrangler deploy` as a substitute for checking the intended setup. The current `wrangler.jsonc` has a Workers Static Assets `assets.directory` configuration, while the approved architecture names Cloudflare Pages. Cloudflare documents `pages_build_output_dir` for Wrangler-managed Pages configuration. Resolve this configuration mismatch with the Tech Lead before introducing a direct deployment command or changing hosting configuration.
 
-Once the GitHub-to-Cloudflare flow is confirmed:
+### Release procedure
 
-1. Run the relevant checks and inspect the diff.
-2. Obtain Tech Lead acceptance for the release.
-3. Use the approved GitHub branch and review its Cloudflare deployment result.
-4. Confirm the deployed URL, main pages, and build status in Cloudflare.
+1. Complete the [release checklist](NEXT-SESSION.md#production-release-checklist). Record the candidate commit and the last known good deployment. A release candidate tag is optional and requires an agreed versioning scheme and explicit authorisation.
+2. Keep `master` unchanged until the Tech Lead explicitly approves the release. Approval of a feature or preview alone does not authorise a merge.
+3. After the authorised merge, verify the deployed commit and build status in Cloudflare. Check the homepage, calendar, results, standings and representative API responses on `https://nacionalfc.com.br/`. Confirm drafts are absent.
+4. Report failures to the Tech Lead with the affected URLs and deployment details. Obtain explicit authorisation before initiating a rollback.
 
 Do not put Cloudflare credentials, API tokens, or other secrets in the repository. Do not publish illustrative drafts or unapproved history, match, player, or club information.
 

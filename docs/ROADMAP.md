@@ -1,6 +1,6 @@
 # Delivery Roadmap
 
-See the [next-session handoff](NEXT-SESSION.md) for the football test workflow and proposed Resultados work.
+See the [next-session handoff](NEXT-SESSION.md) for the production readiness audit, Resultados proposal and release checklist.
 
 ## Guiding principle
 
@@ -8,11 +8,13 @@ Launch a useful football and club-information website quickly, then evolve it th
 
 ## Current product sequence
 
-1. Keep fixtures, results, classification, crest presentation, responsive widgets, shared content sidebars, and the homepage polished and reliable.
-2. Publish approved institutional and club information.
-3. Add player and staff pages when authoritative roster content is supplied.
-4. Publish news when an editor is available; maintain the calendar and results as ongoing operational work.
-5. Complete production configuration, responsive/accessibility review, and release verification.
+1. Audit production readiness before further feature development. Report findings for Tech Lead review before making fixes.
+2. Address approved findings and prepare the Resultados improvements for acceptance.
+3. Prepare the minimum approved institutional and club content for launch.
+4. Review the final candidate, including the preview, production build, accessibility, SEO and rollback procedure.
+5. Release only with explicit Tech Lead approval. Merging into `master` automatically deploys to `nacionalfc.com.br`.
+
+Maintain verified fixtures and results throughout. Player and staff pages await authoritative content. News publication can follow when editorial staffing is available.
 
 The current site has canonical football data, calendar/results/classification routes, reusable widgets, and team crest rendering. The homepage and shared editorial layouts are implemented. The remaining release work is content approval, visual/accessibility review, operational configuration, and any issues found during acceptance.
 

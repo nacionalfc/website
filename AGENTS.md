@@ -95,7 +95,8 @@ For the season update checklist, API routes, and website integration guidance, s
 
 ## 7. Workflow and Git safety
 
-- Do not commit, push, merge, publish, or rewrite Git history unless explicitly requested.
+- Continue development and preview work on `dev`. Merging into `master` automatically deploys to production at `nacionalfc.com.br`. Keep `master` unchanged until the Tech Lead explicitly approves the public release.
+- Do not commit, push, tag, merge, deploy, publish, or rewrite Git history unless explicitly requested.
 - Do not discard, reset, or overwrite user changes.
 - Keep changes limited to the task.
 - For substantial work, first provide a short implementation plan and list assumptions.
