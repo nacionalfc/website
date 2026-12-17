@@ -113,6 +113,8 @@ Allowed season statuses are `upcoming`, `active`, and `completed`. Dates are cal
 
 ### Competition edition record
 
+Optional `standings.groups[].gamesPerTeam` sets the expected number of games per club in a group. The API marks the group complete when all configured teams reach that number and no additional teams appear. Without this field, completeness follows competition coverage. Optional `promotion` stores the decisive stage ID, destination text and official reference. The campaign shows the destination only after Nacional wins that tie.
+
 ```json
 [
   {

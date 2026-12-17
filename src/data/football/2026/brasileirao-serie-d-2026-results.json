@@ -1,0 +1,411 @@
+{
+  "seasonId": "2026",
+  "competitionId": "brasileirao-serie-d-2026",
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-d/2026/2040",
+    "verified": true
+  },
+  "results": [
+    {
+      "date": "2026-04-04",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "114",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-05",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "116",
+      "awayTeamId": "103",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-11",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "112",
+      "score": {
+        "home": 2,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-12",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "114",
+      "awayTeamId": "116",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-19",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "103",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-19",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "116",
+      "awayTeamId": "112",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-25",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "116",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-26",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "112",
+      "awayTeamId": "114",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-03",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "112",
+      "awayTeamId": "102",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-04",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "114",
+      "awayTeamId": "103",
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-09",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 6,
+        "leg": null
+      },
+      "homeTeamId": "102",
+      "awayTeamId": "112",
+      "score": {
+        "home": 0,
+        "away": 2
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-10",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 6,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "114",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-16",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 7,
+        "leg": null
+      },
+      "homeTeamId": "114",
+      "awayTeamId": "112",
+      "score": {
+        "home": 2,
+        "away": 3
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-17",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 7,
+        "leg": null
+      },
+      "homeTeamId": "116",
+      "awayTeamId": "102",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-24",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 8,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "102",
+      "score": {
+        "home": 1,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-24",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 8,
+        "leg": null
+      },
+      "homeTeamId": "112",
+      "awayTeamId": "116",
+      "score": {
+        "home": 2,
+        "away": 2
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-30",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 9,
+        "leg": null
+      },
+      "homeTeamId": "116",
+      "awayTeamId": "114",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-05-31",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 9,
+        "leg": null
+      },
+      "homeTeamId": "112",
+      "awayTeamId": "103",
+      "score": {
+        "home": 0,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-06-14",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 10,
+        "leg": null
+      },
+      "homeTeamId": "103",
+      "awayTeamId": "116",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-06-14",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A1",
+          "away": "A1"
+        },
+        "round": 10,
+        "leg": null
+      },
+      "homeTeamId": "114",
+      "awayTeamId": "102",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "penaltyShootout": null
+    }
+  ]
+}

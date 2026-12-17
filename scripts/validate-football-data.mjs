@@ -64,6 +64,7 @@ const standingsSchema = z
 					.object({
 						stageId: identifier,
 						groupId: z.string().trim().min(1),
+						gamesPerTeam: z.number().int().positive().optional(),
 						teamIds: z.array(identifier).min(1),
 					})
 					.strict(),
@@ -107,6 +108,7 @@ const competitionSchema = z
 		participantTeamIds: z.array(identifier).min(1),
 		resultsCoverage: z.enum(['upcoming', 'partial', 'complete']),
 		expectedMatchCount: z.number().int().positive().optional(),
+		promotion: z.object({ stageId: identifier, destination: z.string().trim().min(1), reference: z.url() }).strict().optional(),
 		regulationsReference: z.url().optional(),
 		standings: standingsSchema.optional(),
 	})

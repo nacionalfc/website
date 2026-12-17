@@ -679,3 +679,37 @@
 		width: 100%;
 	}
 }
+
+.campaign-section {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+
+.campaign-section h3 { margin: 0; }
+.standing-table .national-row { background: var(--color-brand-tint); font-weight: 700; }
+
+.knockout-tie {
+	border: 1px solid var(--color-border);
+	border-radius: 0.4rem;
+	overflow: hidden;
+}
+
+.knockout-tie h4,
+.knockout-aggregate {
+	margin: 0;
+	padding: 0.65rem 1rem;
+	background: var(--color-brand-tint);
+	color: var(--color-brand-blue-dark);
+}
+
+.knockout-tie .match-list { margin: 0; padding-inline: 1rem; }
+.knockout-aggregate { text-align: center; font-size: 0.875rem; }
+
+@media (min-width: 48rem) {
+	.knockout-tie .match-list__item {
+		grid-template-columns: 9rem minmax(0, 1fr) 9rem;
+	}
+	.knockout-tie .match-list__fixture { grid-column: 2; }
+}

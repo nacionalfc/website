@@ -11,6 +11,7 @@ interface Props {
 	competitionNames?: Record<string, string>;
 	showTeamCrests?: boolean;
 	showMatchReport?: boolean;
+	showLeg?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
 	competitionNames = {},
 	showTeamCrests = false,
 	showMatchReport = false,
+	showLeg = false,
 } = Astro.props;
 const teamNames = new Map(teams.map((team) => [team.id, team.popularName ?? team.name]));
 const teamsById = new Map(teams.map((team) => [team.id, team]));
@@ -73,7 +75,7 @@ const formatStage = (stage: CompetitionMatch['stage']) => stage.round
 					<time datetime={match.date ?? undefined} aria-label={formatFullDate(match.date)}>
 						<span>{formatDay(match.date)}</span><span>{formatMonth(match.date)}</span>
 					</time>
-					{!compact && !showCompetition && <span class="match-list__round">{formatStage(match.stage)}</span>}
+					{!compact && !showCompetition && <span class="match-list__round">{showLeg ? (match.stage.leg === 1 ? 'Ida' : match.stage.leg === 2 ? 'Volta' : 'Jogo único') : formatStage(match.stage)}</span>}
 				</div>
 				<div class="match-list__fixture">
 					<span class="match-list__team">

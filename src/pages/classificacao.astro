@@ -1,4 +1,6 @@
 ---
+import KnockoutList from '../components/football/KnockoutList.astro';
+import { getCampaign, turn } from '../lib/campaign';
 import Layout from '../layouts/Layout.astro';
 import StandingsTable from '../components/football/StandingsTable.astro';
 import { getCompetitionStandings, getCompetitions, getResultCoverage, getSeasons, getTeams } from '../lib/football';
@@ -12,6 +14,7 @@ const competitions = seasons.flatMap((season) =>
 	getCompetitions(season.seasonId).map((competition) => ({
 		season,
 		competition,
+		campaign: getCampaign(competition),
 		standings: getCompetitionStandings(season.seasonId, competition),
 		coverage: getResultCoverage(season.seasonId, competition),
 	})),
@@ -42,7 +45,7 @@ const coverageLabel = (status: 'upcoming' | 'partial' | 'complete') => ({
 				</select>
 			</div>
 		)}
-	{competitions.map(({ season, competition, standings, coverage }) => (
+	{competitions.map(({ season, competition, standings, coverage, campaign }) => (
 		<section
 			class="football-section classification-season"
 			aria-labelledby={`competition-${competition.id}`}
@@ -52,17 +55,25 @@ const coverageLabel = (status: 'upcoming' | 'partial' | 'complete') => ({
 			<div class="football-section__heading">
 				<h2 id={`competition-${competition.id}`}>{competition.name}</h2>
 				<p class="football-status" role="status">
-					{season.name} · {coverage.resultCount} resultados · {coverageLabel(coverage.status)}
+					{campaign.summary || `${season.name} · ${coverage.resultCount} resultados · ${coverageLabel(coverage.status)}`}
 				</p>
 			</div>
-			{standings.length > 0 ? standings.map((group) => (
-				<StandingsTable
-					group={group}
-					teams={getTeams(season.seasonId)}
-					provisional={coverage.status !== 'complete'}
-					coverageStatus={coverage.status}
-				/>
-			)) : (
+			{['1º turno', '2º turno', ''].map(title => {
+				const groups = standings.filter(group => turn(group.stageId) === title);
+				const rounds = campaign.rounds.filter(row => row.turn === title);
+				const teams = getTeams(season.seasonId);
+				return (groups.length > 0 || rounds.length > 0) && (
+					<div class="campaign-section">
+						{title && <h3>{title}</h3>}
+						{groups.map(group => (
+							<StandingsTable group={group} teams={teams} competitionId={competition.id}
+								provisional={!group.complete} coverageStatus={coverage.status} />
+						))}
+						{rounds.length > 0 && <KnockoutList rounds={rounds} teams={teams} />}
+					</div>
+				);
+			})}
+			{!standings.length && !campaign.rounds.length && (
 				<p class="football-empty">A classificação desta competição ainda não está disponível.</p>
 			)}
 		</section>

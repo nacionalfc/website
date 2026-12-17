@@ -55,7 +55,43 @@
       "121",
       "122"
     ],
-    "resultsCoverage": "partial"
+    "resultsCoverage": "partial",
+    "standings": {
+      "groups": [
+        {
+          "stageId": "first-phase-group",
+          "groupId": "A1",
+          "teamIds": [
+            "100",
+            "114",
+            "102",
+            "103",
+            "112",
+            "116"
+          ],
+          "gamesPerTeam": 10
+        }
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "goalDifference",
+        "goalsFor",
+        "headToHead",
+        "redCards",
+        "yellowCards",
+        "lottery"
+      ]
+    },
+    "promotion": {
+      "stageId": "promotion-playoff",
+      "destination": "Acesso à Série C de 2027",
+      "reference": "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-d/asa-e-uberlandia-abrem-final-da-serie-d-neste-domingo"
+    }
   },
   {
     "id": "copa-norte-2026",
@@ -72,7 +108,38 @@
       "115",
       "117"
     ],
-    "resultsCoverage": "partial"
+    "resultsCoverage": "partial",
+    "standings": {
+      "groups": [
+        {
+          "stageId": "first-phase-group",
+          "groupId": "A",
+          "teamIds": [
+            "100",
+            "114",
+            "110",
+            "111",
+            "113",
+            "115"
+          ],
+          "gamesPerTeam": 5
+        }
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tieBreakers": [
+        "wins",
+        "goalDifference",
+        "goalsFor",
+        "headToHead",
+        "redCards",
+        "yellowCards",
+        "lottery"
+      ]
+    }
   },
   {
     "id": "copa-do-brasil-2026",

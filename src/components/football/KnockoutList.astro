@@ -1,0 +1,23 @@
+---
+import MatchList from './MatchList.astro';
+import type { getCampaign } from '../../lib/campaign';
+import type { Team } from '../../lib/football';
+
+interface Props {
+	rounds: ReturnType<typeof getCampaign>['rounds'];
+	teams: Team[];
+}
+const { rounds, teams } = Astro.props;
+const names = new Map(teams.map(team => [team.id, team.popularName ?? team.name]));
+---
+{rounds.map(({ label, legs, opponent, aggregate }) => (
+	<section class="knockout-tie">
+		<h4>{label}</h4>
+		<MatchList matches={legs} teams={teams} showTeamCrests showLeg />
+		{legs.length === 2 && (
+			<p class="knockout-aggregate">
+				Agregado · {names.get('100')} <strong>{aggregate.join('–')}</strong> {names.get(opponent)}
+			</p>
+		)}
+	</section>
+))}

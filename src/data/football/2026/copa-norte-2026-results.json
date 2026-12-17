@@ -1,0 +1,211 @@
+{
+  "seasonId": "2026",
+  "competitionId": "copa-norte-2026",
+  "source": {
+    "type": "official",
+    "reference": "https://www.cbf.com.br/futebol-brasileiro/tabelas/copa-verde/masculino/2026/2019",
+    "verified": true
+  },
+  "results": [
+    {
+      "date": "2026-03-24",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "113",
+      "awayTeamId": "114",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-03-25",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 1,
+        "leg": null
+      },
+      "homeTeamId": "111",
+      "awayTeamId": "115",
+      "score": {
+        "home": 0,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-03-30",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "110",
+      "awayTeamId": "114",
+      "score": {
+        "home": 5,
+        "away": 4
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-03-31",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 2,
+        "leg": null
+      },
+      "homeTeamId": "115",
+      "awayTeamId": "113",
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-08",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "110",
+      "awayTeamId": "111",
+      "score": {
+        "home": 4,
+        "away": 0
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-09",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 3,
+        "leg": null
+      },
+      "homeTeamId": "114",
+      "awayTeamId": "115",
+      "score": {
+        "home": 3,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-15",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "115",
+      "awayTeamId": "110",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-15",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 4,
+        "leg": null
+      },
+      "homeTeamId": "113",
+      "awayTeamId": "111",
+      "score": {
+        "home": 2,
+        "away": 1
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-29",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "110",
+      "awayTeamId": "113",
+      "score": {
+        "home": 0,
+        "away": 3
+      },
+      "penaltyShootout": null
+    },
+    {
+      "date": "2026-04-29",
+      "stage": {
+        "id": "first-phase-group",
+        "type": "group",
+        "groups": {
+          "home": "A",
+          "away": "A"
+        },
+        "round": 5,
+        "leg": null
+      },
+      "homeTeamId": "111",
+      "awayTeamId": "114",
+      "score": {
+        "home": 3,
+        "away": 2
+      },
+      "penaltyShootout": null
+    }
+  ]
+}

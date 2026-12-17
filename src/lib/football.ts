@@ -46,9 +46,10 @@ export type Competition = {
 	participantTeamIds: string[];
 	resultsCoverage: 'upcoming' | 'partial' | 'complete';
 	expectedMatchCount?: number;
+	promotion?: { stageId: string; destination: string; reference: string };
 	regulationsReference?: string;
 	standings?: {
-		groups?: Array<{ stageId: string; groupId: string; teamIds: string[] }>;
+		groups?: Array<{ stageId: string; groupId: string; gamesPerTeam?: number; teamIds: string[] }>;
 		points: { win: number; draw: number; loss: number };
 		tieBreakers: Array<'wins' | 'goalDifference' | 'goalsFor' | 'goalsAgainst' | 'headToHead' | 'redCards' | 'yellowCards' | 'lottery'>;
 	};
@@ -228,6 +229,7 @@ export type StandingRow = {
 };
 
 export type StandingGroup = {
+	complete: boolean;
 	stageId: string;
 	groupId: string;
 	rows: StandingRow[];
@@ -353,7 +355,11 @@ export function getCompetitionStandings(seasonId: string, competition: Competiti
 
 	return [...groups.entries()].map(([key, rows]) => {
 		const separator = key.indexOf(':');
-		const group = { stageId: key.slice(0, separator), groupId: key.slice(separator + 1), rows: [] as StandingRow[] };
+		const config = rules.groups?.find(g => `${g.stageId}:${g.groupId}` === key);
+		const complete = config?.gamesPerTeam
+			? rows.size === config.teamIds.length && [...rows.values()].every(row => row.played === config.gamesPerTeam)
+			: competition.resultsCoverage === 'complete';
+		const group = { complete, stageId: key.slice(0, separator), groupId: key.slice(separator + 1), rows: [] as StandingRow[] };
 		const ordered = [...rows.values()].sort((first, second) => {
 			const byConfiguredCriteria = compareStandings(first, second, rules.tieBreakers, group, matches, rules.points);
 			const order = configuredOrder.get(key);

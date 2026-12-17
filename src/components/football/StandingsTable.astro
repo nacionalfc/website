@@ -3,20 +3,21 @@ import type { StandingGroup, Team } from '../../lib/football';
 import TeamCrest from './TeamCrest.astro';
 
 interface Props {
+	competitionId: string;
 	group: StandingGroup;
 	teams: Team[];
 	provisional?: boolean;
 	coverageStatus?: 'upcoming' | 'partial' | 'complete';
 }
 
-const { group, teams, provisional = false, coverageStatus = 'upcoming' } = Astro.props;
+const { competitionId, group, teams, provisional = false, coverageStatus = 'upcoming' } = Astro.props;
 const teamNames = new Map(teams.map((team) => [team.id, team.popularName ?? team.name]));
 const teamsById = new Map(teams.map((team) => [team.id, team]));
 const coverageLabel = coverageStatus === 'upcoming' ? 'ainda não iniciada' : 'parcial';
 ---
 
-<section class="standing-group" aria-labelledby={`group-${group.stageId}-${group.groupId}`}>
-	<h3 id={`group-${group.stageId}-${group.groupId}`}>Grupo {group.groupId}</h3>
+<section class="standing-group" aria-labelledby={`group-${competitionId}-${group.stageId}-${group.groupId}`}>
+	<h3 id={`group-${competitionId}-${group.stageId}-${group.groupId}`}>Grupo {group.groupId}</h3>
 	<div class="standing-table-scroll" tabindex="0" aria-label={`Tabela do Grupo ${group.groupId}; use a rolagem horizontal para consultar todas as colunas`}>
 		<table class="standing-table">
 			<caption class="visually-hidden">Classificação do Grupo {group.groupId}</caption>
@@ -36,7 +37,7 @@ const coverageLabel = coverageStatus === 'upcoming' ? 'ainda não iniciada' : 'p
 			</thead>
 			<tbody>
 				{group.rows.map((row) => (
-					<tr>
+					<tr class:list={{ 'national-row': row.teamId === '100' }}>
 						<td>{provisional ? `${row.position}*` : row.position}</td>
 						<th scope="row">
 							<span class="standing-table__team">
