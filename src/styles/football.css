@@ -713,3 +713,37 @@
 	}
 	.knockout-tie .match-list__fixture { grid-column: 2; }
 }
+
+.classification-heading {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.classification-heading .season-selector { margin: 0; }
+.season-selector noscript a { display: block; }
+
+.competition-tabs {
+	position: relative;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+
+.competition-tabs a:focus-visible {
+	outline: 3px solid var(--color-focus);
+	outline-offset: -3px;
+}
+
+@media (max-width: 32rem) {
+	.knockout-tie .match-list__fixture { align-items: start; }
+	.knockout-tie .match-list__team {
+		flex-direction: column;
+		text-align: center;
+		overflow-wrap: anywhere;
+		font-size: 0.8rem;
+	}
+	.knockout-tie .match-list__team-name { order: 1; }
+	.knockout-tie .match-list__score { line-height: 2.5rem; }
+}

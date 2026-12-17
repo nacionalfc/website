@@ -1,0 +1,112 @@
+---
+import KnockoutList from '../../components/football/KnockoutList.astro';
+import { getCampaign, turn } from '../../lib/campaign';
+import Layout from '../../layouts/Layout.astro';
+import StandingsTable from '../../components/football/StandingsTable.astro';
+import { getCompetitionStandings, getResultCoverage, getTeams } from '../../lib/football';
+import '../../styles/football.css';
+
+import { classificationSeasons } from '../../lib/classification';
+import type { InferGetStaticPropsType } from 'astro';
+
+export function getStaticPaths() {
+	const seasons = classificationSeasons();
+	const current = seasons.find(({ season }) => season.status === 'active')
+		?? [...seasons].reverse().find(({ season }) => season.status === 'upcoming')
+		?? seasons.at(-1);
+	return seasons.flatMap(entry => {
+		const { season, tabs, defaultTab } = entry;
+		const route = (path: string | undefined, selected = defaultTab) => ({
+			params: { path }, props: { season, tabs, selected },
+		});
+		return [
+			...(entry === current ? [route(undefined)] : []),
+			route(season.seasonId),
+			...tabs.map(tab => route(`${season.seasonId}/${tab.segment}`, tab)),
+		];
+	});
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { season, tabs, selected } = Astro.props;
+const { competition } = selected;
+const seasons = classificationSeasons();
+const teams = getTeams(season.seasonId);
+const campaign = getCampaign(competition);
+const standings = getCompetitionStandings(season.seasonId, competition);
+const coverage = getResultCoverage(season.seasonId, competition);
+const coverageLabel = (status: 'upcoming' | 'partial' | 'complete') => ({
+	upcoming: 'cobertura futura',
+	partial: 'dados parciais',
+	complete: 'dados completos',
+})[status];
+---
+
+<Layout
+	title={`Classificação | ${competition.name} | Nacional Futebol Clube`}
+	description={`Acompanhe a campanha do Nacional Futebol Clube na competição ${competition.name}, com classificação e resultados por fase.`}
+	canonicalPath={selected.href}
+>
+	<main id="main-content" class="football-page" tabindex="-1">
+		<header class="football-page__heading classification-heading">
+			<h1>Classificação</h1>
+			<div class="season-selector">
+				<select id="classification-season" aria-label="Temporada" autocomplete="off">
+					{seasons.map(({ season: item }) => (
+						<option value={`/classificacao/${item.seasonId}/`} selected={item.seasonId === season.seasonId}>
+							{item.name}
+						</option>
+					))}
+				</select>
+				<noscript>
+					<nav aria-label="Temporadas">
+						{seasons.map(({ season: item }) => <a href={`/classificacao/${item.seasonId}/`}>{item.name}</a>)}
+					</nav>
+				</noscript>
+			</div>
+		</header>
+		{tabs.length > 1 && (
+			<nav class="football-section-nav competition-tabs" aria-label="Competições">
+				{tabs.map(tab => (
+					<a href={tab.href} aria-current={tab.href === selected.href ? 'page' : undefined}>{tab.label}</a>
+				))}
+			</nav>
+		)}
+		<section class="football-section" aria-labelledby={`competition-${competition.id}`}>
+			<div class="football-section__heading">
+				<h2 id={`competition-${competition.id}`}>{competition.name}</h2>
+				<p class="football-status" role="status">
+					{campaign.summary || `${season.name} · ${coverage.resultCount} resultados · ${coverageLabel(coverage.status)}`}
+				</p>
+			</div>
+			{['1º turno', '2º turno', ''].map(title => {
+				const groups = standings.filter(group => turn(group.stageId) === title);
+				const rounds = campaign.rounds.filter(row => row.turn === title);
+				return (groups.length > 0 || rounds.length > 0) && (
+					<div class="campaign-section">
+						{title && <h3>{title}</h3>}
+						{groups.map(group => (
+							<StandingsTable group={group} teams={teams} competitionId={competition.id}
+								provisional={!group.complete} coverageStatus={coverage.status} />
+						))}
+						{rounds.length > 0 && <KnockoutList rounds={rounds} teams={teams} />}
+					</div>
+				);
+			})}
+			{!standings.length && !campaign.rounds.length && (
+				<p class="football-empty">A classificação desta competição ainda não está disponível.</p>
+			)}
+		</section>
+	</main>
+</Layout>
+
+<script>
+	const seasonSelector = document.querySelector<HTMLSelectElement>('#classification-season');
+	seasonSelector?.addEventListener('change', () => location.assign(seasonSelector.value));
+
+	const active = document.querySelector<HTMLElement>('.competition-tabs [aria-current="page"]');
+	if (active && active.parentElement) {
+		const tabs = active.parentElement;
+		tabs.scrollLeft = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
+	}
+</script>

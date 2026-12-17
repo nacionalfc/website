@@ -1,3 +1,4 @@
+import { classificationSeasons } from '../lib/classification';
 import type { APIRoute } from 'astro';
 import { getNewsPath, getVisibleNews, getVisiblePages } from '../lib/editorial';
 
@@ -15,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
 		new URL('/noticias/', site).href,
 		new URL('/calendario/', site).href,
 		new URL('/resultados/', site).href,
-		new URL('/classificacao/', site).href,
+		...classificationSeasons().flatMap(({ tabs }) => tabs.map(tab => new URL(tab.href, site).href)),
 		...articles.map((article) => new URL(getNewsPath(article), site).href),
 		...pages
 			.filter((page) => !['jogos-e-resultados', 'competicoes', 'calendario', 'resultados', 'classificacao'].includes(page.id))

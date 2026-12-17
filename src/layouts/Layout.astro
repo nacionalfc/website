@@ -6,6 +6,7 @@ import '../styles/global.css';
 import '../styles/site-shell.css';
 
 interface Props {
+	canonicalPath?: string;
 	title?: string;
 	description?: string;
 	openGraphType?: 'website' | 'article';
@@ -27,7 +28,7 @@ if (!siteUrl) {
 	throw new Error('Set the production site URL in astro.config.mjs to generate canonical metadata.');
 }
 
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const canonicalUrl = new URL(Astro.props.canonicalPath ?? Astro.url.pathname, siteUrl).href;
 const socialImageUrl = image ? new URL(image, siteUrl).href : undefined;
 ---
 
