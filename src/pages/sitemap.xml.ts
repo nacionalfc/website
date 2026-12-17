@@ -1,3 +1,4 @@
+import { archivePages } from '../lib/archives';
 import { classificationSeasons } from '../lib/classification';
 import type { APIRoute } from 'astro';
 import { getEditorial, getVisiblePages } from '../lib/editorial';
@@ -13,8 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
 	const [{ posts, categories }, pages] = await Promise.all([getEditorial(), getVisiblePages()]);
 	const urls = [
 		new URL('/', site).href,
-		new URL('/arquivo/', site).href,
-		...categories.map(category => new URL(`/${category.id}/`, site).href),
+		...archivePages({ posts, categories }).map(page => new URL(page.path, site).href),
 		new URL('/calendario/', site).href,
 		new URL('/resultados/', site).href,
 		...classificationSeasons().flatMap(({ tabs }) => tabs.map(tab => new URL(tab.href, site).href)),

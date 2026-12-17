@@ -37,7 +37,8 @@ Use season-scoped JSON source files validated by `scripts/validate-football-data
 - Categories, tags and authors each have a required name and optional description. Categories also support order and sidebar visibility. Reserve fixed routes, page roots, API and archive paths.
 - Optional `featuredImage` uses a public URL under `/images/editorial/`. Supply `featuredImageAlt` with the image, explicitly empty only for decorative images. Caption and credit use `featuredImageCaption` and `featuredImageCredit`.
 For posts, optional `thumbnailImage` selects a 4:3 archive crop of the featured image. Archives fall back to `featuredImage`.
-- At the first build on or after the publication anniversary, move visibility from current feeds to `/arquivo/`. Use February 28 for leap-day anniversaries. Keep files, article URLs and sitemap entries stable.
+- At the first build on or after the publication anniversary, exclude the Post from current feeds. Use February 28 for leap-day anniversaries. Keep files, article URLs and sitemap entries stable.
+- The global directory at `/arquivo/` and category directories link to year and month archives, including recent and older Posts. Tag archives at `/tag/<slug>/` cover all visible dates. Skip empty periods and tags. Listings use ten entries per page and append `pagina/2/` onwards.
 
 ### Pages (fixed site pages)
 Initial schema decisions:

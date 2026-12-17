@@ -49,7 +49,7 @@ export async function getEditorial() {
 		if (paths.has(path)) throw new Error(`Duplicate post path: ${path}`);
 		paths.add(path);
 		return {
-			entry, data, category, path, author: authorFor(data.author), tags: data.tags.map(tagFor),
+			entry, data, category, path, author: authorFor(data.author), tags: [...new Set(data.tags)].map(tagFor),
 			params: { category: category.id, year, month, slug },
 			archived: isArchived(data.publishedAt, now),
 		};

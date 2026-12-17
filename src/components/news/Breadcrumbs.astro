@@ -1,0 +1,32 @@
+---
+import type { ArchiveLink } from '../../lib/archives';
+
+interface Props {
+	parents: ArchiveLink[];
+	current: string;
+}
+
+const { parents, current } = Astro.props;
+---
+
+<nav class="post-trail" aria-label="Caminho de navegação">
+	<a href="/">Início</a>
+	{parents.map(link => <a href={link.path}>{link.label}</a>)}
+	<span aria-current="page">{current}</span>
+</nav>
+
+<style>
+	.post-trail {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		font-size: 0.875rem;
+		margin-bottom: 1rem;
+		overflow-wrap: anywhere;
+	}
+	a::after {
+		content: '/';
+		display: inline-block;
+		margin-left: 0.4rem;
+	}
+</style>

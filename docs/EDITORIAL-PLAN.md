@@ -1,6 +1,6 @@
 # Nacional FC editorial Posts implementation plan
 
-**Status** Phase 1 in review. Pages CMS acceptance is pending. Phases 2 and 3 remain planned.
+**Status** Phase 1 accepted. Phase 2A in review on `feature/editorial-archives`. Phases 2B and 3 remain planned.
 
 Use Astro content collections, Markdown, Pages CMS and static generation. Keep the existing Páginas workflow. Follow [Architecture](ARCHITECTURE.md), [Data model](DATA-MODEL.md) and [Design system](DESIGN-SYSTEM.md). The decisions below guide the migration from the current flat news collection.
 
@@ -37,11 +37,15 @@ public/images/editorial/posts/2026/
 
 ## Phase 2 — Editorial templates and archives
 
-Create `feature/editorial-archives` from updated `dev` after Phase 1 acceptance and merge.
+### Phase 2A — Archive routes and listings
 
 - Share one archive layout across category, tag and date views. Use horizontal thumbnails, headlines, dates and excerpts, with text-only rows when images are absent. Show ten entries per page with numbered links under `/pagina/2/`. Stack the sidebar below content on mobile.
 - Expand `/arquivo/` into a year and month directory with counts. Generate `/arquivo/YYYY/`, `/arquivo/YYYY/MM/`, equivalent category date paths and `/tag/{slug}/`. Date and tag archives include all published ages. Skip empty periods and tags. Omit a general Posts index.
-- Add breadcrumbs and editorial sidebar widgets for categories, archives and recent Posts after the existing football widgets. Keep current football context clear on old articles.
+- Add breadcrumbs and link article tags to their archives. Category directories show all publication years below the current feed.
+
+### Phase 2B — Editorial navigation
+
+- Add editorial sidebar widgets for categories, archives and recent Posts after the existing football widgets. Keep current football context clear on old articles.
 - Add previous and next links and up to three related Posts. Prefer shared tags, then category, then recency. Exclude the current Post and hide empty sections.
 
 ## Phase 3 — Distribution and enhancements

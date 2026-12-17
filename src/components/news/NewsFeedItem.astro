@@ -10,7 +10,7 @@ const articlePath = article.path;
 ---
 
 <article class="news-feed-item">
-	{article.data.featuredImage && (
+	{(article.data.thumbnailImage || article.data.featuredImage) && (
 		<a class="news-feed-item__image-link" href={articlePath} tabindex="-1" aria-hidden="true">
 			<img
 				class="news-feed-item__image"

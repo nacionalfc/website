@@ -1,7 +1,7 @@
 ---
-import type { Page } from 'astro';
-import type { Post } from '../../lib/editorial';
+import type { ArchivePage } from '../../lib/archives';
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
 import NewsFeedItem from './NewsFeedItem.astro';
 import ClubFootballSidebar from '../football/ClubFootballSidebar.astro';
 import '../../styles/editorial.css';
@@ -9,43 +9,57 @@ import '../../styles/football.css';
 import '../../styles/news.css';
 
 interface Props {
-	page: Page<Post>;
-	heading: string;
-	description?: string;
-	archive: boolean;
+	page: ArchivePage;
 }
 
-const { page, heading, description, archive } = Astro.props;
-const title = page.currentPage === 1 ? heading : `${heading} — página ${page.currentPage}`;
+const { page } = Astro.props;
+const { heading, description, links, index, directory, articles } = page;
+const title = index ? `${heading} — página ${index + 1}` : heading;
+const archive = page.path === '/arquivo/';
 ---
 
-<Layout title={`${title} | Nacional Futebol Clube`} description={description || `${heading} | Nacional Futebol Clube`}>
+<Layout title={`${title} | Nacional Futebol Clube`} description={description || `Publicações do Nacional Futebol Clube — ${title}`}>
 	<main id="main-content" class="page-main news-archive" tabindex="-1">
 		<div class="news-archive__layout">
 			<section class="news-archive__feed" aria-labelledby="news-archive-title">
+				<Breadcrumbs parents={page.parents} current={page.label} />
 				<h1 id="news-archive-title">{heading}</h1>
 				{description && <p>{description}</p>}
-				{!archive && <a href="/arquivo/">Arquivo</a>}
-
-				{page.data.length > 0 ? (
-					<>
-						<div class="news-feed">
-							{page.data.map((article) => <NewsFeedItem article={article} />)}
-						</div>
-
-						{page.lastPage > 1 && (
-							<nav class="news-pagination" aria-label="Paginação de notícias">
-								{page.url.prev ? <a href={page.url.prev}>Mais recentes</a> : <span></span>}
-								<p>Página {page.currentPage} de {page.lastPage}</p>
-								{page.url.next ? <a href={page.url.next}>Anteriores</a> : <span></span>}
-							</nav>
-						)}
-					</>
-				) : (
-					<p class="empty-state">{archive ? "Ainda não há publicações arquivadas." : "Ainda não há publicações recentes."}</p>
+				{directory && !archive && <a href="/arquivo/">Arquivo completo</a>}
+				{articles.length > 0 && (
+					<div class="news-feed">
+						{articles.map(article => <NewsFeedItem article={article} />)}
+					</div>
+				)}
+				{!articles.length && (
+					!archive ? <p class="empty-state">Ainda não há publicações recentes.</p>
+						: !directory?.length && <p class="empty-state">Ainda não há publicações.</p>
+				)}
+				{links.length > 1 && (
+					<nav class="news-pagination" aria-label="Paginação">
+						{index > 0 && <a href={links[index - 1]} rel="prev">Anterior</a>}
+						{links.map((url, i) => (
+							<a href={url} aria-label={`Página ${i + 1}`} aria-current={index === i ? 'page' : undefined}>{i + 1}</a>
+						))}
+						{links[index + 1] && <a href={links[index + 1]} rel="next">Próxima</a>}
+					</nav>
+				)}
+				{directory && directory.length > 0 && (
+					<nav class="archive-periods" aria-label="Publicações por data">
+						{!archive && <h2>Arquivo da categoria</h2>}
+						{directory.map(year => (
+							<div>
+								<a href={year.path}>{year.label} ({year.count})</a>
+								<ul>
+									{year.months.map(month => (
+										<li><a href={month.path} aria-label={`${month.label} de ${year.label} (${month.count})`}>{month.label} ({month.count})</a></li>
+									))}
+								</ul>
+							</div>
+						))}
+					</nav>
 				)}
 			</section>
-
 			<ClubFootballSidebar />
 		</div>
 	</main>

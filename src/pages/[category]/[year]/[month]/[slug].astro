@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from '../../../../components/news/Breadcrumbs.astro';
 import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../../../layouts/Layout.astro';
@@ -34,8 +35,8 @@ const { Content } = await render(article.entry);
 		<div class="editorial-content-layout">
 			<article class="editorial-content-layout__main">
 				<header class="article-header">
-					<a href={`/${article.category.id}/`}>{article.category.data.name}</a>
-					{article.archived && <small> · Publicação do arquivo</small>}
+					<Breadcrumbs parents={[{ label: article.category.data.name, path: `/${article.category.id}/` }]} current={article.data.title} />
+					{article.archived && <small>Publicação do arquivo</small>}
 					<h1>{article.data.title}</h1>
 					<p class="article-header__summary">{article.data.summary}</p>
 					<div class="article-meta">
@@ -69,7 +70,7 @@ const { Content } = await render(article.entry);
 				<div class="article-body">
 					<Content />
 				</div>
-				{article.tags.length > 0 && <p>Tags: {article.tags.map(tag => tag.data.name).join(', ')}</p>}
+				{article.tags.length > 0 && <p>Tags: {article.tags.map((tag, index) => <>{index > 0 && ', '}<a href={`/tag/${tag.id}/`}>{tag.data.name}</a></>)}</p>}
 			</article>
 			<ClubFootballSidebar />
 		</div>
