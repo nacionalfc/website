@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isArchived, publicationTime, formatEditorialDate } from '../src/lib/postDates.ts';
 import { archivePages } from '../src/lib/archives.ts';
+import { articleNavigation, sidebarContent } from '../src/lib/postNavigation.ts';
 
 test('date-only posts expire at midnight in Manaus', () => {
 	assert.equal(isArchived('2026-12-17', Date.parse('2027-12-17T03:59:59Z')), false);
@@ -44,4 +45,42 @@ test('archive counts, pagination and tags include older posts without reviving t
 test('empty archives retain navigation destinations but no dates or tags', () => {
 	const categories = [{ id: 'noticias', data: { name: 'Notícias' } }];
 	assert.deepEqual(archivePages({ categories, posts: [] }).map(page => page.path), ['/arquivo/', '/noticias/']);
+});
+
+function post(id, category, tags = [], archived = false) {
+	return {
+		path: '/' + id + '/', data: { title: id }, category: { id: category },
+		tags: tags.map(id => ({ id })), archived,
+	};
+}
+
+test('article navigation follows chronology and ranks shared tags, category and recency', () => {
+	const posts = [
+		post('unrelated', 'other'),
+		post('same', 'news'),
+		post('current', 'news', ['a', 'b']),
+		post('more-recent', 'news', ['a']),
+		post('less-recent', 'news', ['a']),
+		post('different', 'other', ['a']),
+		post('both', 'other', ['a', 'b'], true),
+	];
+	const result = articleNavigation(posts, 2);
+	assert.equal(result.previous.label, 'more-recent');
+	assert.equal(result.next.label, 'same');
+	assert.deepEqual(result.related.map(item => item.label), ['both', 'more-recent', 'less-recent']);
+	assert.equal(articleNavigation(posts, 0).next, undefined);
+	assert.equal(articleNavigation(posts, posts.length - 1).previous, undefined);
+	assert.deepEqual(articleNavigation(posts.slice(0, 2), 0).related, []);
+	assert.deepEqual(articleNavigation([posts[1], posts[2]], 0).related.map(item => item.label), ['current']);
+});
+
+test('sidebar respects category order, visibility and current publication window', () => {
+	const categories = ['last', 'first', 'hidden'].map((id, index) => ({
+		id, data: { name: id, order: 2 - index, showInSidebar: id !== 'hidden' },
+	}));
+	const posts = [post('new', 'last'), post('old', 'first', [], true)];
+	const sidebar = sidebarContent({ posts, categories }, []);
+	assert.deepEqual(sidebar.categories.map(item => item.label), ['first', 'last']);
+	assert.deepEqual(sidebar.recent.map(item => item.label), ['new']);
+	assert.deepEqual(sidebar.years, []);
 });

@@ -104,6 +104,13 @@ Football widgets are build-time rendered from canonical data and should use clea
 - Provide crawlable pagination and collapse the sidebar below the feed on smaller screens.
 - Clear empty state only if appropriate.
 
+### Editorial navigation
+
+- Posts and archive views use a scrolling sidebar. Keep the football group first and identify the current season context on historical content. Institutional pages retain their existing football-only sidebar.
+- Follow with visible categories in CMS order and a keyboard-operable year/month directory with counts. Omit the directory widget on the global archive landing page, which already lists all periods.
+- Show up to five current Posts on articles and archive views, excluding the open article. Omit the widget on current category feeds.
+- Place chronological previous and next links after article tags across all visible categories. Show up to three related Posts ranked by shared tag count, matching category and recency. Hide empty groups.
+
 ### News article
 - Clear headline, category, publication date, and byline.
 - Featured image with appropriate alternative text.

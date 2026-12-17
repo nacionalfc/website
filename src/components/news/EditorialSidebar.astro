@@ -1,0 +1,83 @@
+---
+import ClubFootballSidebar from '../football/ClubFootballSidebar.astro';
+import type { SidebarContent } from '../../lib/postNavigation';
+
+interface Props {
+	content: SidebarContent;
+	historical?: boolean;
+	showRecent?: boolean;
+}
+
+const { content, historical, showRecent = true } = Astro.props;
+const path = Astro.url.pathname;
+const recent = showRecent ? content.recent.filter(item => item.path !== path).slice(0, 5) : [];
+const current = (url: string) => path === url ? 'page' : undefined;
+---
+
+<div class="post-sidebar">
+	{historical && <p>Futebol na temporada atual</p>}
+	<ClubFootballSidebar />
+	{content.categories.length > 0 && (
+		<nav aria-label="Categorias">
+			<h2>Categorias</h2>
+			{content.categories.map(item => <a href={item.path} aria-current={current(item.path)}>{item.label}</a>)}
+		</nav>
+	)}
+	{content.years.length > 0 && path !== '/arquivo/' && (
+		<nav aria-label="Arquivo por ano">
+			<h2>Arquivo</h2>
+			{content.years.map(year => (
+				<details open={path.startsWith(year.path)}>
+					<summary>{year.label} ({year.count})</summary>
+					<a href={year.path} aria-current={current(year.path)}>Todo o ano de {year.label}</a>
+					{year.months.map(month => (
+						<a href={month.path} aria-current={current(month.path)}>{month.label} ({month.count})</a>
+					))}
+				</details>
+			))}
+			<a href="/arquivo/">Arquivo completo</a>
+		</nav>
+	)}
+	{recent.length > 0 && (
+		<nav aria-label="Últimas publicações">
+			<h2>Últimas publicações</h2>
+			{recent.map(item => <a href={item.path}>{item.label}</a>)}
+		</nav>
+	)}
+</div>
+
+<style>
+	.post-sidebar {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 1rem;
+		overflow-wrap: anywhere;
+	}
+	nav {
+		padding: 1.25rem;
+		background: white;
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+	}
+	h2, p {
+		margin: 0;
+		color: var(--color-brand-blue-dark);
+		font: 700 1.125rem var(--font-display);
+	}
+	h2 { margin-bottom: 0.5rem; }
+	a, summary {
+		padding: 0.625rem 0;
+		cursor: pointer;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+	a {
+		display: block;
+		color: var(--color-brand-blue-dark);
+	}
+	nav > a, details { border-top: 1px solid var(--color-border); }
+	details a { padding-left: 1rem; }
+	[aria-current], summary { font-weight: 700; }
+	summary:hover, a:hover { text-decoration: underline; }
+</style>

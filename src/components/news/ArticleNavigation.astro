@@ -1,0 +1,69 @@
+---
+import type { ArticleNavigation } from '../../lib/postNavigation';
+import { formatEditorialDate } from '../../lib/postDates';
+
+interface Props {
+	navigation: ArticleNavigation;
+}
+
+const { previous, next, related } = Astro.props.navigation;
+---
+
+{(previous || next) && (
+	<nav aria-label="Publicações em ordem cronológica">
+		{previous && <a href={previous.path} rel="prev"><span>Publicação anterior</span>{previous.label}</a>}
+		{next && <a href={next.path} rel="next"><span>Próxima publicação</span>{next.label}</a>}
+	</nav>
+)}
+{related.length > 0 && (
+	<section aria-labelledby="related-title">
+		<h2 id="related-title">Leia também</h2>
+		<div>
+			{related.map(item => (
+				<a href={item.path}>
+					{item.image && <img loading="lazy" src={item.image} alt="" />}
+					<time datetime={item.date}>{formatEditorialDate(item.date)}</time>
+					{item.label}
+				</a>
+			))}
+		</div>
+	</section>
+)}
+
+<style>
+	nav, div {
+		display: grid;
+		gap: 1.25rem;
+	}
+	nav {
+		margin-block: 2rem;
+		padding-block: 1.25rem;
+		border-block: 1px solid var(--color-border);
+	}
+	a, h2 { color: var(--color-brand-blue-dark); }
+	a {
+		font-weight: 700;
+		line-height: 1.4;
+		overflow-wrap: anywhere;
+	}
+	span, time {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 400;
+		color: var(--color-muted);
+		margin-bottom: 0.375rem;
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0.5rem;
+		margin-bottom: 0.75rem;
+	}
+	@media (min-width: 40rem) {
+		nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		[rel="next"] { grid-column: 2; text-align: right; }
+		div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+</style>

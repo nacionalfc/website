@@ -2,14 +2,18 @@
 import type { GetStaticPaths } from 'astro';
 import NewsArchive from '../../components/news/NewsArchive.astro';
 import { getEditorial } from '../../lib/editorial';
+import { sidebarContent } from '../../lib/postNavigation';
 import { archivePages } from '../../lib/archives';
 
 export const getStaticPaths = (async () => {
-	return archivePages(await getEditorial()).map(page => {
+	const editorial = await getEditorial();
+	const pages = archivePages(editorial);
+	const sidebar = sidebarContent(editorial, pages);
+	return pages.map(page => {
 		const [category, ...segments] = page.path.slice(1, -1).split('/');
-		return { params: { category, page: segments.join('/') || undefined }, props: { page } };
+		return { params: { category, page: segments.join('/') || undefined }, props: { page, sidebar } };
 	});
 }) satisfies GetStaticPaths;
 ---
 
-<NewsArchive page={Astro.props.page} />
+<NewsArchive {...Astro.props} />

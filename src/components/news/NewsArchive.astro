@@ -3,13 +3,15 @@ import type { ArchivePage } from '../../lib/archives';
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import NewsFeedItem from './NewsFeedItem.astro';
-import ClubFootballSidebar from '../football/ClubFootballSidebar.astro';
+import EditorialSidebar from './EditorialSidebar.astro';
+import type { SidebarContent } from '../../lib/postNavigation';
 import '../../styles/editorial.css';
 import '../../styles/football.css';
 import '../../styles/news.css';
 
 interface Props {
 	page: ArchivePage;
+	sidebar: SidebarContent;
 }
 
 const { page } = Astro.props;
@@ -60,7 +62,7 @@ const archive = page.path === '/arquivo/';
 					</nav>
 				)}
 			</section>
-			<ClubFootballSidebar />
+			<EditorialSidebar content={Astro.props.sidebar} historical={archive || articles.some(post => post.archived)} showRecent={!directory || archive} />
 		</div>
 	</main>
 </Layout>

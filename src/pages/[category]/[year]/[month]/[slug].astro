@@ -3,20 +3,26 @@ import Breadcrumbs from '../../../../components/news/Breadcrumbs.astro';
 import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../../../layouts/Layout.astro';
-import ClubFootballSidebar from '../../../../components/football/ClubFootballSidebar.astro';
+import EditorialSidebar from '../../../../components/news/EditorialSidebar.astro';
+import ArticleNavigation from '../../../../components/news/ArticleNavigation.astro';
+import { archivePages } from '../../../../lib/archives';
+import { articleNavigation, sidebarContent, type SidebarContent } from '../../../../lib/postNavigation';
 import { formatEditorialDate, getEditorial, type Post } from '../../../../lib/editorial';
 import '../../../../styles/editorial.css';
 import '../../../../styles/football.css';
 
 interface Props {
 	article: Post;
+	sidebar: SidebarContent;
+	navigation: ReturnType<typeof articleNavigation>;
 }
 
 export const getStaticPaths = (async () => {
-	const { posts } = await getEditorial();
-	return posts.map(article => ({
+	const editorial = await getEditorial();
+	const sidebar = sidebarContent(editorial, archivePages(editorial));
+	return editorial.posts.map((article, index) => ({
 		params: article.params,
-		props: { article },
+		props: { article, sidebar, navigation: articleNavigation(editorial.posts, index) },
 	}));
 }) satisfies GetStaticPaths;
 
@@ -71,8 +77,9 @@ const { Content } = await render(article.entry);
 					<Content />
 				</div>
 				{article.tags.length > 0 && <p>Tags: {article.tags.map((tag, index) => <>{index > 0 && ', '}<a href={`/tag/${tag.id}/`}>{tag.data.name}</a></>)}</p>}
+				<ArticleNavigation navigation={Astro.props.navigation} />
 			</article>
-			<ClubFootballSidebar />
+			<EditorialSidebar content={Astro.props.sidebar} historical={article.archived} />
 		</div>
 	</main>
 </Layout>
