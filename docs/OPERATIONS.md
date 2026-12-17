@@ -44,7 +44,15 @@ For football record changes, follow [the football data update guide](templates/f
 
 ## Editorial content
 
-News and institutional pages are Markdown content managed through Pages CMS and stored in GitHub. New entries default to draft. Local development and the configured `dev` branch preview may include drafts; production filters them out. Follow the content schemas in [DATA-MODEL.md](DATA-MODEL.md). Only use approved facts and media. Pages CMS commits through GitHub; confirm the target branch in Pages CMS before saving editorial changes.
+Posts and institutional pages are Markdown content managed through Pages CMS and stored in GitHub. New entries default to draft. Local development and the configured `dev` branch preview may include drafts; production filters them out. Follow the content schemas in [DATA-MODEL.md](DATA-MODEL.md). Only use approved facts and media. Pages CMS commits through GitHub; confirm the target branch in Pages CMS before saving editorial changes.
+
+For [Phase 1](EDITORIAL-PLAN.md), test Pages CMS on the feature branch only. Use a local preview for drafts. The hosted draft preview is enabled on dev.
+
+1. Choose Posts, select a category, optionally assign tags and author, and enter dates in Manaus time. Check the saved Markdown path and time, especially around New Year. If the editor uses creation year, move the draft into its publication year before publishing. Keep the filename stable.
+2. Upload approved photographs under the publication year in editorial/posts. Check image selection, replacement and removal. Verify the saved alt field including explicit empty quotes for decorative images. Preserve credits.
+3. Preview the article, category and homepage. The homepage selects up to three current Notícias entries. Check the production build excludes drafts and retains older published URLs.
+4. Run `npm test` for football and editorial date tests. The Astro check excludes the downloaded third-party scripts in the saved zerozero example.
+
 
 ## Preview and production publishing
 

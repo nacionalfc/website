@@ -28,20 +28,15 @@ Use season-scoped JSON source files validated by `scripts/validate-football-data
 
 ## 3. Editorial content conventions
 
-### News
-Initial schema decisions:
-- `title` — required string.
-- Slug — derived from the Markdown filename; do not duplicate it in frontmatter. Pages CMS creates filenames from the title and disables renaming.
-- Public route — `/noticias/{year}/{month}/{filename-slug}/`, where year and month are derived from `publishedAt`. Changing `publishedAt` changes the URL.
-- `publishedAt` — required date-only value in `YYYY-MM-DD` format. It represents the club's calendar date and is not a timestamp.
-- `updatedAt` — optional date-only value in `YYYY-MM-DD` format.
-- `summary` — required text, maximum 280 characters.
-- `draft` — boolean, defaults to `true`; drafts are visible in local development and Cloudflare Workers Builds for the `dev` branch. Production builds exclude drafts.
-- `featuredImage` — optional path to an approved image under `public/images/editorial/`.
-- `featuredImageAlt` — required when an image is set; an empty string is allowed for decorative images.
-- `body` — Markdown content.
+### Posts
 
-Category and author/byline fields are deferred until the club approves category values and byline conventions.
+- Store Markdown in `src/content/posts/YYYY/<slug>.md`. The folder must match the Manaus publication year. Keep the filename stable when editing the title.
+- Generate `/<category>/YYYY/MM/<slug>/` from the category filename, publication date and post filename. Arrange redirects before changing a published path.
+- Require `title`, `summary` (up to 280 characters), `publishedAt`, one `category` and Markdown body. Optional `updatedAt` follows the same date rules. Posts default to `draft: true`.
+- References use repository-relative paths such as `src/content/categories/noticias.md`. Optional `tags` is a list of tag paths. Optional `author` defaults to `src/content/authors/ascom.md`. Preserve credited authors after departure.
+- Categories, tags and authors each have a required name and optional description. Categories also support order and sidebar visibility. Reserve fixed routes, page roots, API and archive paths.
+- Optional `featuredImage` uses a public URL under `/images/editorial/`. Supply `featuredImageAlt` with the image, explicitly empty only for decorative images. Caption and credit use `featuredImageCaption` and `featuredImageCredit`.
+- At the first build on or after the publication anniversary, move visibility from current feeds to `/arquivo/`. Use February 28 for leap-day anniversaries. Keep files, article URLs and sitemap entries stable.
 
 ### Pages (fixed site pages)
 Initial schema decisions:
@@ -234,7 +229,7 @@ The club's local time zone is `America/Manaus` (UTC-4).
 - Store match kickoff timestamps with explicit offsets, or use UTC consistently and convert for display.
 - Do not store ambiguous local timestamps without a timezone convention.
 - Display fixture times in the club's local timezone unless product requirements say otherwise.
-- Editorial publication dates use date-only `YYYY-MM-DD` values. They represent calendar dates and must not be converted through a visitor's timezone.
+- Keep legacy dates as `YYYY-MM-DD` (midnight in Manaus for sorting). CMS date-times use Manaus wall time `YYYY-MM-DDTHH:mm`, normalised to an explicit -04:00 offset. Never use visitor timezone.
 - Test date formatting around timezone boundaries.
 
 ## 7. Validation

@@ -1,31 +1,26 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../../../layouts/Layout.astro';
 import ClubFootballSidebar from '../../../../components/football/ClubFootballSidebar.astro';
-import { formatEditorialDate, getVisibleNews } from '../../../../lib/editorial';
+import { formatEditorialDate, getEditorial, type Post } from '../../../../lib/editorial';
 import '../../../../styles/editorial.css';
 import '../../../../styles/football.css';
 
 interface Props {
-	article: CollectionEntry<'news'>;
+	article: Post;
 }
 
 export const getStaticPaths = (async () => {
-	const articles = await getVisibleNews();
-
-	return articles.map((article) => ({
-		params: {
-			year: article.data.publishedAt.slice(0, 4),
-			month: article.data.publishedAt.slice(5, 7),
-			slug: article.id,
-		},
+	const { posts } = await getEditorial();
+	return posts.map(article => ({
+		params: article.params,
 		props: { article },
 	}));
 }) satisfies GetStaticPaths;
 
 const { article } = Astro.props;
-const { Content } = await render(article);
+const { Content } = await render(article.entry);
 ---
 
 <Layout
@@ -39,9 +34,12 @@ const { Content } = await render(article);
 		<div class="editorial-content-layout">
 			<article class="editorial-content-layout__main">
 				<header class="article-header">
+					<a href={`/${article.category.id}/`}>{article.category.data.name}</a>
+					{article.archived && <small> · Publicação do arquivo</small>}
 					<h1>{article.data.title}</h1>
 					<p class="article-header__summary">{article.data.summary}</p>
 					<div class="article-meta">
+						<span>Por {article.author.data.name}</span>
 						<time datetime={article.data.publishedAt}>
 							Publicado em {formatEditorialDate(article.data.publishedAt)}
 						</time>
@@ -62,9 +60,16 @@ const { Content } = await render(article);
 					/>
 				)}
 
+				{article.data.featuredImage && (article.data.featuredImageCaption || article.data.featuredImageCredit) && (
+					<small>
+						{article.data.featuredImageCaption}
+						{article.data.featuredImageCredit && ` Foto: ${article.data.featuredImageCredit}`}
+					</small>
+				)}
 				<div class="article-body">
 					<Content />
 				</div>
+				{article.tags.length > 0 && <p>Tags: {article.tags.map(tag => tag.data.name).join(', ')}</p>}
 			</article>
 			<ClubFootballSidebar />
 		</div>

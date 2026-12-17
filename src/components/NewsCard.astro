@@ -1,9 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { formatEditorialDate, getNewsPath } from '../lib/editorial';
+import { formatEditorialDate, type Post } from '../lib/editorial';
 
 interface Props {
-	article: CollectionEntry<'news'>;
+	article: Post;
 	featured?: boolean;
 }
 
@@ -26,7 +25,7 @@ const { article, featured = false } = Astro.props;
 			{formatEditorialDate(article.data.publishedAt)}
 		</time>
 		<h2 class="news-card__title">
-			<a href={getNewsPath(article)}>{article.data.title}</a>
+			<a href={article.path}>{article.data.title}</a>
 		</h2>
 		<p class="news-card__summary">{article.data.summary}</p>
 	</div>

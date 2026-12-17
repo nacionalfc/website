@@ -8,7 +8,10 @@ summary: >-
   anos.
 publishedAt: 2026-12-17
 draft: true
+category: src/content/categories/noticias.md
+author: src/content/authors/ascom.md
 featuredImage: /images/editorial/news/atacante-sassa.jpg
+featuredImageAlt: Três jogadores do Nacional com uniformes azuis se aproximam em campo.
 ---
 Em março, o grito de “é campeão!” voltou a ecoar na Vila Municipal. Em setembro, foi a vez de festejar um feito inédito no Brasileirão. Com a 44ª taça do Barezão e o primeiro acesso de sua história, o Nacional deu à torcida azulina dois grandes motivos para guardar 2026 na memória.
 

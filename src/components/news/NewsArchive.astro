@@ -1,6 +1,6 @@
 ---
 import type { Page } from 'astro';
-import type { CollectionEntry } from 'astro:content';
+import type { Post } from '../../lib/editorial';
 import Layout from '../../layouts/Layout.astro';
 import NewsFeedItem from './NewsFeedItem.astro';
 import ClubFootballSidebar from '../football/ClubFootballSidebar.astro';
@@ -9,18 +9,23 @@ import '../../styles/football.css';
 import '../../styles/news.css';
 
 interface Props {
-	page: Page<CollectionEntry<'news'>>;
+	page: Page<Post>;
+	heading: string;
+	description?: string;
+	archive: boolean;
 }
 
-const { page } = Astro.props;
-const title = page.currentPage === 1 ? 'Notícias' : `Notícias — página ${page.currentPage}`;
+const { page, heading, description, archive } = Astro.props;
+const title = page.currentPage === 1 ? heading : `${heading} — página ${page.currentPage}`;
 ---
 
-<Layout title={`${title} | Nacional Futebol Clube`} description="Notícias publicadas pelo Nacional Futebol Clube.">
+<Layout title={`${title} | Nacional Futebol Clube`} description={description || `${heading} | Nacional Futebol Clube`}>
 	<main id="main-content" class="page-main news-archive" tabindex="-1">
 		<div class="news-archive__layout">
 			<section class="news-archive__feed" aria-labelledby="news-archive-title">
-				<h1 id="news-archive-title">Notícias</h1>
+				<h1 id="news-archive-title">{heading}</h1>
+				{description && <p>{description}</p>}
+				{!archive && <a href="/arquivo/">Arquivo</a>}
 
 				{page.data.length > 0 ? (
 					<>
@@ -30,14 +35,14 @@ const title = page.currentPage === 1 ? 'Notícias' : `Notícias — página ${pa
 
 						{page.lastPage > 1 && (
 							<nav class="news-pagination" aria-label="Paginação de notícias">
-								{page.url.prev ? <a href={page.url.prev}>Notícias mais recentes</a> : <span></span>}
+								{page.url.prev ? <a href={page.url.prev}>Mais recentes</a> : <span></span>}
 								<p>Página {page.currentPage} de {page.lastPage}</p>
-								{page.url.next ? <a href={page.url.next}>Notícias anteriores</a> : <span></span>}
+								{page.url.next ? <a href={page.url.next}>Anteriores</a> : <span></span>}
 							</nav>
 						)}
 					</>
 				) : (
-					<p class="empty-state">Ainda não há notícias publicadas.</p>
+					<p class="empty-state">{archive ? "Ainda não há publicações arquivadas." : "Ainda não há publicações recentes."}</p>
 				)}
 			</section>
 

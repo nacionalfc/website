@@ -60,8 +60,11 @@ website/
 │   │   ├── pages/
 │   │   └── ui/
 │   ├── content/
-│   │   ├── news/
-│   │   └── institutional/
+│   │   ├── posts/<year>/
+│   │   ├── categories/
+│   │   ├── tags/
+│   │   ├── authors/
+│   │   └── pages/
 │   ├── data/
 │   │   └── football/        # canonical season-scoped source data
 │   ├── domain/
@@ -95,7 +98,7 @@ Astro pages/components may call domain functions at build time. Domain calculati
 Use Astro Content Collections for editorial content where appropriate. Define explicit schemas and validate frontmatter. News and institutional content should use Markdown/MDX only if there is a demonstrated need for MDX components; prefer Markdown for ordinary editorial writing.
 
 Initial collections:
-- `news`
+- `posts` with `categories`, `tags` and `authors`
 - `pages` for fixed site pages, including institutional pages.
 
 Player profiles may later be a collection or structured records, but this should be decided when that feature is scoped. Do not prematurely commit to a CMS editing model for sports data.
@@ -112,11 +115,11 @@ The `.pages.yml` configuration must:
 - Avoid asking editors to enter derived values.
 - Be validated against current Pages CMS documentation and actual UI behaviour before acceptance.
 
-The `pages` collection allows subfolders so institutional Markdown files can be organised under route prefixes such as `clube/` and `historia/`. Page IDs preserve those relative paths, and Astro's catch-all editorial route emits matching nested URLs. News remains a flat collection.
+The `pages` collection allows subfolders so institutional Markdown files can be organised under route prefixes such as `clube/` and `historia/`. Page IDs preserve those relative paths, and Astro's catch-all editorial route emits matching nested URLs. Posts use year folders and filename slugs. The editorial module validates references, derives category permalinks and selects current or archived posts during the build. Editorial layouts consume football widgets. Football domain logic and widgets never query Posts. The shared build can still fail on invalid editorial input.
 
 The publishing decision is to commit editorial changes directly to the production branch. Pages CMS reads configuration per branch, so editors must select the production branch when working in the CMS; `.pages.yml` does not redirect writes to another branch. Confirm the production branch name and GitHub App access when connecting the repository. Do not assume GitHub permissions map perfectly to CMS roles.
 
-New news and page entries default to draft status. Local development and Cloudflare Workers Builds for the `dev` branch show drafts; production builds filter them out. The preview layout displays a banner to identify its illustrative content. The frontmatter schema and CMS fields are documented in `docs/DATA-MODEL.md` and configured in `src/content.config.ts` and `.pages.yml`.
+New post and page entries default to draft status. Local development and Cloudflare Workers Builds for the `dev` branch show drafts; production builds filter them out. The preview layout displays a banner to identify its illustrative content. The frontmatter schema and CMS fields are documented in `docs/DATA-MODEL.md` and configured in `src/content.config.ts` and `.pages.yml`.
 
 ## 7. Styling and UI
 

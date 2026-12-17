@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import NewsArchive from '../../components/news/NewsArchive.astro';
+import { currentPosts, getEditorial } from '../../lib/editorial';
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const { posts, categories } = await getEditorial();
+	const lists = [
+		...categories.map(({ id, data }) => ({
+			id, heading: data.name, description: data.description, articles: currentPosts(posts, id),
+		})),
+		{ id: 'arquivo', heading: 'Arquivo', description: '', articles: posts.filter(post => post.archived) },
+	];
+	return lists.flatMap(({ id, heading, description, articles }) => paginate(articles, {
+		pageSize: 10,
+		params: { category: id },
+		props: { heading, description, archive: id === 'arquivo' },
+		format: url => url.endsWith('/') ? url : url + '/',
+	}));
+}) satisfies GetStaticPaths;
+---
+
+<NewsArchive {...Astro.props} />

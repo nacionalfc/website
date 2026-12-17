@@ -18,6 +18,11 @@
 	line-height: 1.1;
 }
 
+.news-archive__feed > a {
+	display: inline-block;
+	margin-bottom: 1rem;
+}
+
 .news-feed {
 	display: grid;
 	gap: 1.5rem;
@@ -44,6 +49,10 @@
 	aspect-ratio: 4 / 3;
 	border-radius: inherit;
 	object-fit: cover;
+}
+
+.news-feed-item__content:only-child {
+	grid-column: 1 / -1;
 }
 
 .news-feed-item__content {

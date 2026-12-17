@@ -1,13 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { formatEditorialDate, getNewsPath } from '../../lib/editorial';
+import { formatEditorialDate, type Post } from '../../lib/editorial';
 
 interface Props {
-	article: CollectionEntry<'news'>;
+	article: Post;
 }
 
 const { article } = Astro.props;
-const articlePath = getNewsPath(article);
+const articlePath = article.path;
 ---
 
 <article class="news-feed-item">
@@ -22,6 +21,7 @@ const articlePath = getNewsPath(article);
 		</a>
 	)}
 	<div class="news-feed-item__content">
+		{article.archived && <a href={`/${article.category.id}/`}>{article.category.data.name}</a>}
 		<h2 class="news-feed-item__title"><a href={articlePath}>{article.data.title}</a></h2>
 		<time class="news-feed-item__date" datetime={article.data.publishedAt}>
 			{formatEditorialDate(article.data.publishedAt)}

@@ -14,13 +14,13 @@ media:
         rename: "content: rename media {oldFilename} to {newFilename}"
 
 content:
-  - name: news
-    label: Notícias
+  - name: posts
+    label: Posts
     type: collection
-    path: src/content/news
+    path: src/content/posts
     format: yaml-frontmatter
-    filename: "{primary}.md"
-    subfolders: false
+    filename: "/{year}/{primary}.md"
+    subfolders: true
     operations:
       rename: false
     view:
@@ -47,18 +47,52 @@ content:
         label: Conteúdo
         type: rich-text
         required: true
+        options:
+          format: markdown
+          media: editorial-images
+          path: public/images/editorial/posts
+          extensions: [jpg, jpeg, png, webp, avif]
+          rename: safe
+      - name: category
+        label: Categoria
+        type: reference
+        required: true
+        options:
+          collection: categories
+          label: "{primary}"
+          value: "{path}"
+          multiple: false
+      - name: tags
+        label: Tags
+        type: reference
+        options:
+          collection: tags
+          label: "{primary}"
+          value: "{path}"
+          multiple: true
+      - name: author
+        label: Autor
+        type: reference
+        default: src/content/authors/ascom.md
+        options:
+          collection: authors
+          label: "{primary}"
+          value: "{path}"
+          multiple: false
       - name: publishedAt
-        label: Data de publicação
+        label: Data de publicação (Manaus)
         type: date
         required: true
         options:
-          format: yyyy-MM-dd
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
       - name: updatedAt
-        label: Data de atualização
+        label: Data de atualização (Manaus)
         type: date
         default: ""
         options:
-          format: yyyy-MM-dd
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
       - name: draft
         label: Rascunho
         type: boolean
@@ -68,19 +102,90 @@ content:
         type: image
         options:
           media: editorial-images
-          path: public/images/editorial/news
+          path: public/images/editorial/posts
           extensions: [jpg, jpeg, png, webp, avif]
           rename: safe
       - name: featuredImageAlt
         label: Texto alternativo da imagem
         description: Obrigatório quando houver imagem; deixe vazio se ela for decorativa.
         type: string
-        options:
-          format: markdown
-          media: editorial-images
-          path: public/images/editorial/news
-          extensions: [jpg, jpeg, png, webp, avif]
-          rename: safe
+      - name: featuredImageCaption
+        label: Legenda
+        type: string
+      - name: featuredImageCredit
+        label: Crédito da imagem
+        type: string
+
+  - name: categories
+    label: Categorias
+    type: collection
+    path: src/content/categories
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    operations:
+      rename: false
+    view:
+      primary: name
+      fields: [name]
+    fields:
+      - name: name
+        label: Nome
+        type: string
+        required: true
+      - name: description
+        label: Descrição
+        type: text
+      - name: order
+        label: Ordem
+        type: number
+        default: 0
+      - name: showInSidebar
+        label: Mostrar na barra lateral
+        type: boolean
+        default: true
+
+  - name: tags
+    label: Tags
+    type: collection
+    path: src/content/tags
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    operations:
+      rename: false
+    view:
+      primary: name
+      fields: [name]
+    fields:
+      - name: name
+        label: Nome
+        type: string
+        required: true
+      - name: description
+        label: Descrição
+        type: text
+
+  - name: authors
+    label: Autores
+    type: collection
+    path: src/content/authors
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    operations:
+      rename: false
+    view:
+      primary: name
+      fields: [name]
+    fields:
+      - name: name
+        label: Nome
+        type: string
+        required: true
+      - name: description
+        label: Descrição
+        type: text
 
   - name: pages
     label: Páginas

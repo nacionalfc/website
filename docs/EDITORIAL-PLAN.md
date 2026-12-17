@@ -1,6 +1,6 @@
 # Nacional FC editorial Posts implementation plan
 
-**Status** Planning complete. Phase 1 awaits a separate Tech Lead request.
+**Status** Phase 1 in review. Pages CMS acceptance is pending. Phases 2 and 3 remain planned.
 
 Use Astro content collections, Markdown, Pages CMS and static generation. Keep the existing Páginas workflow. Follow [Architecture](ARCHITECTURE.md), [Data model](DATA-MODEL.md) and [Design system](DESIGN-SYSTEM.md). The decisions below guide the migration from the current flat news collection.
 

@@ -3,22 +3,41 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const editorialDate = z.preprocess(
-	(value) => {
-		if (value instanceof Date && !Number.isNaN(value.getTime())) {
-			return value.toISOString().slice(0, 10);
-		}
-
-		return value;
-	},
-	z.iso.date(),
+	(value) => value instanceof Date ? value.toISOString().slice(0, 10) : value,
+	z.union([
+		z.iso.date(),
+		z.iso.datetime({ local: true, precision: -1 }).refine(value => value.length === 16)
+			.transform(value => value + ':00-04:00'),
+		z.iso.datetime({ offset: true }).refine(value => value.endsWith('-04:00')),
+	]),
 );
 
-const news = defineCollection({
-	loader: glob({ base: './src/content/news', pattern: '**/*.md' }),
+const taxonomy = z.object({
+	name: z.string().trim().min(1),
+	description: z.string().optional(),
+});
+
+const categories = defineCollection({
+	loader: glob({ base: './src/content/categories', pattern: '*.md' }),
+	schema: taxonomy.extend({
+		order: z.number().int().default(0),
+		showInSidebar: z.boolean().default(true),
+	}),
+});
+const tags = defineCollection({ loader: glob({ base: './src/content/tags', pattern: '*.md' }), schema: taxonomy });
+const authors = defineCollection({ loader: glob({ base: './src/content/authors', pattern: '*.md' }), schema: taxonomy });
+
+const posts = defineCollection({
+	loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
 	schema: z
 		.object({
 			title: z.string().trim().min(1),
 			publishedAt: editorialDate,
+			category: z.string(),
+			author: z.string().nullish().transform(value => value || 'src/content/authors/ascom.md'),
+			tags: z.array(z.string()).default([]),
+			featuredImageCaption: z.string().optional(),
+			featuredImageCredit: z.string().optional(),
 			updatedAt: z.preprocess(
 				(value) => (value === '' || value === null ? undefined : value),
 				editorialDate.optional(),
@@ -61,4 +80,4 @@ const pages = defineCollection({
 		}),
 });
 
-export const collections = { news, pages };
+export const collections = { posts, categories, tags, authors, pages };

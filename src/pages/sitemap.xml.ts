@@ -1,6 +1,6 @@
 import { classificationSeasons } from '../lib/classification';
 import type { APIRoute } from 'astro';
-import { getNewsPath, getVisibleNews, getVisiblePages } from '../lib/editorial';
+import { getEditorial, getVisiblePages } from '../lib/editorial';
 
 const escapeXml = (value: string): string =>
 	value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -10,14 +10,15 @@ export const GET: APIRoute = async ({ site }) => {
 		throw new Error('Set the production site URL in astro.config.mjs to generate sitemap.xml.');
 	}
 
-	const [articles, pages] = await Promise.all([getVisibleNews(), getVisiblePages()]);
+	const [{ posts, categories }, pages] = await Promise.all([getEditorial(), getVisiblePages()]);
 	const urls = [
 		new URL('/', site).href,
-		new URL('/noticias/', site).href,
+		new URL('/arquivo/', site).href,
+		...categories.map(category => new URL(`/${category.id}/`, site).href),
 		new URL('/calendario/', site).href,
 		new URL('/resultados/', site).href,
 		...classificationSeasons().flatMap(({ tabs }) => tabs.map(tab => new URL(tab.href, site).href)),
-		...articles.map((article) => new URL(getNewsPath(article), site).href),
+		...posts.map((article) => new URL(article.path, site).href),
 		...pages
 			.filter((page) => !['jogos-e-resultados', 'competicoes', 'calendario', 'resultados', 'classificacao'].includes(page.id))
 			.map((page) => new URL(`/${page.id}/`, site).href),
