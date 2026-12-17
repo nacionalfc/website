@@ -1,10 +1,15 @@
 ---
-title: "Retrospectiva 2026: Nacional conquista o 44º título amazonense e volta à Série C"
-summary: "Em março, o Naça levantou a taça do Barezão no Carlos Zamith. Em setembro, garantiu em Maceió o retorno à terceira divisão do futebol brasileiro após 20 anos."
+title: >-
+  Retrospectiva 2026: Nacional conquista o 44º título amazonense e volta à Série
+  C
+summary: >-
+  Em março, o Naça levantou a taça do Barezão no Carlos Zamith. Em setembro,
+  garantiu em Maceió o retorno à terceira divisão do futebol brasileiro após 20
+  anos.
 publishedAt: 2026-12-17
 draft: true
+featuredImage: /images/editorial/news/atacante-sassa.jpg
 ---
-
 Em março, o grito de “é campeão!” voltou a ecoar na Vila Municipal. Em setembro, foi a vez de festejar um feito inédito no Brasileirão. Com a 44ª taça do Barezão e o primeiro acesso de sua história, o Nacional deu à torcida azulina dois grandes motivos para guardar 2026 na memória.
 
 Ao longo da temporada, o Leão da Vila Municipal disputou 42 partidas, marcou 60 gols e ainda conquistou o vice-campeonato da Copa Norte.
