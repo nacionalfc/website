@@ -8,6 +8,10 @@ category: src/content/categories/noticias.md
 author: src/content/authors/ascom.md
 publishedAt: 2026-10-21T10:00
 draft: true
+featuredImage: /images/editorial/posts/treinador-luan-carlos-16x9.webp
+featuredImageAlt: Treinador Luan Carlos
+featuredImageCaption: Luan Carlos, treinador do Nacional para 2027
+featuredImageCredit: Instagram Luan Carlos
 tags: []
 ---
 O Nacional tem novo técnico para a temporada 2027. Luan Carlos, de 34 anos, assume o comando do Leão da Vila, trazendo no currículo conquistas importantes e uma trajetória de destaque no futebol brasileiro.
