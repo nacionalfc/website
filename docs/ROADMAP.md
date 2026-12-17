@@ -2,6 +2,8 @@
 
 See the [next-session handoff](NEXT-SESSION.md) for the production readiness audit, Resultados proposal and release checklist.
 
+See the [editorial Posts implementation plan](EDITORIAL-PLAN.md) for the pre-launch foundation and subsequent archive and distribution phases.
+
 ## Guiding principle
 
 Launch a useful football and club-information website quickly, then evolve it through verified content and match updates. News publication is optional until editorial staffing is available.
