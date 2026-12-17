@@ -34,6 +34,12 @@ A Estrela Azul faz parte da identidade do Nacional desde a fundação do clube. 
 
 O azul e o branco são as cores oficiais do Nacional. O primeiro uniforme é azul-royal e traz o Escudo de Gala. No segundo uniforme, a Estrela Azul se destaca sobre o branco.
 
+Segundo Manoel do Carmo Chaves Neto, o Maneca, ex-atleta e ex-presidente do Nacional, o primeiro estatuto do clube previa camisa branca, calções brancos e meias pretas.
+
+Maneca conta que, em junho de 1963, o Nacional passou a usar também a camisa azul com a Águia Nacionalina bordada no peito. Na época, ele estudava no Rio de Janeiro e foi o responsável pela compra dos primeiros vinte equipamentos.
+
+[Leia o relato de Maneca sobre a camisa azul](/memoria/2010/01/camisa-azul/)
+
 ## Uso dos escudos
 
 O Nacional recomenda o Escudo de Gala para comunicados à imprensa. Nas redes sociais, tanto o Escudo de Gala quanto o Escudo Tradicional podem representar o clube. Para publicações institucionais, prefira o Brasão. Para placares, tabelas e peças com pouco espaço, prefira o Escudo Tradicional.

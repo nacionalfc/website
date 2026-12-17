@@ -59,7 +59,17 @@ Create `feature/editorial-enhancements` from updated `dev` after Phase 2 accepta
 ### Phase 3 decisions
 
 - Defer static search while category, author and date navigation cover the small collection. When volume warrants it, pilot a post-build index of published article bodies only. Check Portuguese accents, duplicate results, mobile payload and draft exclusion before adding a search dependency.
-- Use the existing Posts model for newly written Memória features. A dedicated category view can group them by historical subject tags while retaining publication dates and original permalinks. Keep the homepage scoped to Notícias. Preserve the separate research and transfer process for recovered documents, undated material and historical football records. No transfer or new category is authorised by this evaluation.
+- Use the existing Posts model for Memória. Keep the homepage scoped to Notícias. A specialised view grouped by historical subject remains a future option. Follow the separate [Memória plan](MEMORIA-PLAN.md) for archival transfers, undated material and historical football records.
+
+## Memória republications
+
+The pilot on dev includes two unpublished posts by Maneca, [Parabéns Nacional](../src/content/posts/2010/parabens-nacional.md) and [O surgimento da camisa azul do Nacional](../src/content/posts/2010/camisa-azul.md).
+
+1. Use the original publication date for `publishedAt` and the year folder. Choose a short, stable slug. Reference `src/content/categories/memoria.md` and the original author explicitly so the byline does not default to ASCOM. Add relevant tags when available.
+2. Keep the author's wording and punctuation intact. Separate the **Nota da redação**, original text and **Sobre a publicação original**. Link the original title, identify the source and date, and credit editorial additions. Explain period-specific figures where needed. Attribute later comments separately with a direct link and date.
+3. Record evidence and open questions in [Clube context](CLUB-CONTEXT.md) when reusing a recollection in institutional copy. Attribute the account and check historical claims independently before presenting them as established facts.
+4. Keep `draft: true` pending editorial and republication clearance. Local and hosted dev previews can show drafts. Confirm rights before sharing externally, including through a dev deployment.
+5. Check older posts through the category year archive and author page. Drafts stay out of RSS. Production omits the Memória category and feed while it has no published posts. Check that institutional links have a published destination before releasing the referring page.
 
 ## Acceptance and release for every phase
 

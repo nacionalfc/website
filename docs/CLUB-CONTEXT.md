@@ -126,3 +126,17 @@ Origem das informações — relato do Tech Lead nesta sessão, sem documentaç�
 - **Águia Nacionalina** — O Tech Lead atribui o verde e o amarelo da versão moderna à bandeira brasileira. Não estender essa referência às primeiras versões sem evidência.
 - **Hipótese para Memória** — Investigar se os primeiros desenhos tiveram inspiração na Águia Branca da Polônia (Orzeł Biały). O relato menciona um possível vínculo de um fundador com a Polônia, por afinidade ou residência. Identidade e vínculo desconhecidos. Procurar esboços, correspondência e depoimentos com procedência. Não associar a hipótese a um fundador específico nem publicá-la sem comprovação.
 - **Redes sociais** — O Tech Lead indicou o uso de ambos os escudos. A escolha por contexto é uma recomendação editorial. Ver [orientação para o Press Kit](CLUB-PHASE-2.md).
+
+## T5 — Maneca e a camisa azul, 17/12/2026
+
+O Tech Lead confirmou que Manoel do Carmo Chaves Neto (Maneca) foi atleta e depois presidente do Nacional. Fontes consultadas em 17/12/2026 para Memória e Clube → Símbolos.
+
+- **M1** — [Relato de 29/01/2010](https://manecaneto.blogspot.com/2010/01/curiosidade-nacionalina-o-surgimento-da.html). Nos parágrafos 2 a 9, Maneca recorda a carta de abril de 1963, a compra no Rio e o uso da camisa azul a partir de junho. No primeiro parágrafo, atribui a aprovação do brasão a 1922. Verificar em atas e jornais antes de associar as cores da primeira águia ao centenário da Independência.
+- **M2** — [Comentário do autor de 02/02/2010 às 14h37](https://manecaneto.blogspot.com/2010/01/curiosidade-nacionalina-o-surgimento-da.html#c7338189832702725000). Complemento de M1 pelo mesmo participante. Registra vinte equipamentos, sem detalhar a composição, e descreve o uniforme inicial e a troca das meias. Conferir o primeiro estatuto. Maneca chama a camisa branca de número 1 em 2010. Investigar a evolução da numeração em regulamentos e registros datados, mantendo a orientação atual em Símbolos.
+- **Pendente** — Confirmar autorização para republicar antes de compartilhar a prévia externamente. Publicar o link em Símbolos somente quando o artigo estiver disponível.
+
+## T6 — Maneca e os 97 anos do Nacional, 17/12/2026
+
+- **M3** — [Parabéns Nacional, 13/01/2010](https://manecaneto.blogspot.com/2010/01/parabens-nacional.html). Texto e endereço fornecidos pelo Tech Lead. A página externa não foi conferida nesta revisão. O [rascunho de Memória](../src/content/posts/2010/parabens-nacional.md) preserva a mensagem original.
+- **Relato do autor** — Nos parágrafos 2 e 3, Maneca registra o ingresso no infantojuvenil em 1959 e a participação em 15 dos 40 títulos que menciona, um como atleta profissional e 14 como dirigente. A contagem reflete o relato de 2010. Verificar os períodos e as conquistas em registros do clube antes de usar esses números em biografias ou no histórico de títulos.
+- **Pendente** — Confirmar autorização para republicação e compartilhamento externo. Seguir o [procedimento editorial de Memória](EDITORIAL-PLAN.md#memória-republications).

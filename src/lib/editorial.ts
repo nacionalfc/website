@@ -56,7 +56,11 @@ export async function getEditorial() {
 	}).filter(post => isPreviewBuild || !post.data.draft)
 		.sort((a, b) => publicationTime(b.data.publishedAt) - publicationTime(a.data.publishedAt)
 			|| a.path.localeCompare(b.path));
-	return { posts, categories };
+	// Keep the Memória archive and feed private until its first published article.
+	const visibleCategories = categories.filter(category =>
+		category.id !== 'memoria' || isPreviewBuild || posts.some(post => post.category.id === category.id)
+	);
+	return { posts, categories: visibleCategories };
 }
 
 export type Post = Awaited<ReturnType<typeof getEditorial>>['posts'][number];
