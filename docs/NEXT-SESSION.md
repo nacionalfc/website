@@ -8,7 +8,7 @@ The read-only audit is complete. Start with the first unresolved action within t
 
 ### Suggested opening prompt
 
-> Read AGENTS.md and docs/NEXT-SESSION.md. Start with the institutional content review using the news-editor role. Compare the current Institucional and Presidência drafts with approved material. Return proposed Brazilian Portuguese edits, sources, missing information and decisions for the Tech Lead. Keep drafts unpublished and wait for review before applying edits.
+> Read AGENTS.md and the [Clube handoff](CLUB-NEXT-SESSION.md). Follow its current opening prompt and [institutional roadmap](CLUB-ROADMAP.md). Keep drafts unpublished.
 
 ### Audit baseline — 17 December 2026
 

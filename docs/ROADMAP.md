@@ -1,5 +1,7 @@
 # Delivery Roadmap
 
+See the [Clube roadmap](CLUB-ROADMAP.md) for institutional content phases and page briefs.
+
 See the [next-session handoff](NEXT-SESSION.md) for the audit findings, prioritised launch actions and final release checklist.
 
 See the [editorial Posts implementation plan](EDITORIAL-PLAN.md) for the implemented publishing, archive and distribution features.
