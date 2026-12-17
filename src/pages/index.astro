@@ -10,11 +10,11 @@ import '../styles/news.css';
 import '../styles/football.css';
 ---
 
-<Layout description="Notícias e páginas do Nacional Futebol Clube, de Manaus, Amazonas.">
+<Layout feed="/noticias/feed.xml" description="Notícias e páginas do Nacional Futebol Clube, de Manaus, Amazonas.">
 	<main id="main-content" class="page-main" tabindex="-1">
 		<HomeHero backgroundImage={homeHero.backgroundImage} />
 		<FootballSummary />
-		<PostSection category="noticias" title="Mais notícias" limit={3} />
+		<PostSection slug="noticias" title="Mais notícias" limit={3} />
 		<div class="home-sponsors"></div>
 	</main>
 </Layout>

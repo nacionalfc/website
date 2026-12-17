@@ -1,8 +1,9 @@
+import { articleMetadata, breadcrumbMetadata, categoryFeed, jsonLd } from '../src/lib/distribution.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isArchived, publicationTime, formatEditorialDate } from '../src/lib/postDates.ts';
 import { archivePages } from '../src/lib/archives.ts';
-import { articleNavigation, sidebarContent } from '../src/lib/postNavigation.ts';
+import { articleNavigation, sidebarContent, postSection } from '../src/lib/postNavigation.ts';
 
 test('date-only posts expire at midnight in Manaus', () => {
 	assert.equal(isArchived('2026-12-17', Date.parse('2027-12-17T03:59:59Z')), false);
@@ -24,9 +25,9 @@ test('archive counts, pagination and tags include older posts without reviving t
 	const categories = ['noticias', 'other'].map(id => ({ id, data: { name: id } }));
 	const tags = [{ id: 'topic', data: { name: 'Topic' } }];
 	const posts = Array.from({ length: 11 }, () => ({
-		category: categories[0], params: { year: '2026', month: '12' }, tags, archived: false,
+		author: { id: 'ascom', data: { name: 'ASCOM' } }, category: categories[0], params: { year: '2026', month: '12' }, tags, archived: false,
 	}));
-	posts.push({ category: categories[1], params: { year: '2024', month: '02' }, tags, archived: true });
+	posts.push({ author: posts[0].author, category: categories[1], params: { year: '2024', month: '02' }, tags, archived: true });
 	const pages = archivePages({ posts, categories });
 	const index = new Map(pages.map(page => [page.path, page]));
 	assert.equal(index.size, pages.length);
@@ -35,6 +36,7 @@ test('archive counts, pagination and tags include older posts without reviving t
 		assert.equal(index.get(root + 'pagina/2/').articles.length, 1);
 		assert.equal(index.has(root + 'pagina/1/'), false);
 	}
+	assert.equal(index.get('/autor/ascom/pagina/2/').articles.length, 2);
 	assert.equal(index.get('/tag/topic/pagina/2/').articles.length, 2);
 	assert.equal(index.get('/other/').articles.length, 0);
 	assert.equal(index.get('/other/2024/02/').articles.length, 1);
@@ -83,4 +85,44 @@ test('sidebar respects category order, visibility and current publication window
 	assert.deepEqual(sidebar.categories.map(item => item.label), ['first', 'last']);
 	assert.deepEqual(sidebar.recent.map(item => item.label), ['new']);
 	assert.deepEqual(sidebar.years, []);
+});
+
+const site = new URL('https://example.org/');
+const sample = {
+	...post('public', 'news', ['topic']),
+	author: { id: 'ascom', data: { name: 'ASCOM' } },
+	category: { id: 'news', data: { name: 'News' } },
+	data: { title: 'A & B', summary: '</script>', publishedAt: '2026-10-21T10:00:00-04:00' },
+};
+
+test('RSS escapes editorial content, converts Manaus times and excludes drafts and other categories', () => {
+	const draft = { ...sample, data: { ...sample.data, draft: true } };
+	const other = post('other', 'other');
+	const feed = categoryFeed(site, 'news', 'News', [draft, sample, other]);
+	assert.equal(feed.match(/<item>/g).length, 1);
+	assert.match(feed, /A &amp; B/);
+	assert.match(feed, /&lt;\/script&gt;/);
+	assert.match(feed, /21 Oct 2026 14:00:00 GMT/);
+	assert.ok(feed.includes('<link>https://example.org/public/</link>'));
+	const legacy = { ...sample, data: { ...sample.data, publishedAt: '2026-10-21' } };
+	assert.ok(categoryFeed(site, 'news', 'News', [legacy]).includes('<dc:date>2026-10-21</dc:date>'));
+});
+
+test('article and breadcrumb data use absolute URLs and safe inline JSON', () => {
+	const json = jsonLd(articleMetadata(sample, site));
+	assert.ok(!json.includes('</script>'));
+	const data = JSON.parse(json);
+	assert.equal(data.description, '</script>');
+	assert.equal(data.author.url, 'https://example.org/autor/ascom/');
+	assert.equal(data.author['@type'], 'Organization');
+	const trail = breadcrumbMetadata([{ path: '/', label: 'Início' }], site);
+	assert.equal(trail.itemListElement[0].position, 1);
+	assert.equal(trail.itemListElement[0].item, site.href);
+});
+
+test('reusable sections select current Posts and link to their corresponding archives', () => {
+	for (const [source, slug, path] of [['category','news','/news/'], ['tag','topic','/tag/topic/'], ['author','ascom','/autor/ascom/']]) {
+		const posts = [{ ...sample, archived: true }, sample];
+		assert.deepEqual(postSection(posts, source, slug, 1), { path, articles: [sample] });
+	}
 });

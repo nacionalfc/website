@@ -1,27 +1,29 @@
 ---
-import { currentPosts, getEditorial } from '../../lib/editorial';
+import { getEditorial } from '../../lib/editorial';
+import { postSection } from '../../lib/postNavigation';
 import NewsCard from '../NewsCard.astro';
 
 interface Props {
-	category: string;
+	source?: 'category' | 'author' | 'tag';
+	slug: string;
 	title: string;
 	limit?: number;
 }
 
-const { category, title, limit = 3 } = Astro.props;
+const { source = 'category', slug, title, limit = 3 } = Astro.props;
 const { posts } = await getEditorial();
-const articles = currentPosts(posts, category).slice(0, limit);
-const heading = `latest-${category}-title`;
+const section = postSection(posts, source, slug, limit);
+const heading = `latest-${source}-${slug}-title`;
 ---
 
-{articles.length > 0 && (
+{section.articles.length > 0 && (
 	<section class="home-section" aria-labelledby={heading}>
 		<div class="home-section__heading">
 			<h2 id={heading}>{title}</h2>
-			<a href={`/${category}/`}>Ver todas</a>
+			<a href={section.path}>Ver todas</a>
 		</div>
 		<div class="news-list">
-			{articles.map((article) => <NewsCard article={article} />)}
+			{section.articles.map((article) => <NewsCard article={article} />)}
 		</div>
 	</section>
 )}

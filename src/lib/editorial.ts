@@ -23,7 +23,7 @@ export async function getEditorial() {
 		getCollection('authors'), getCollection('pages'),
 	]);
 	const pageRoots = new Set(pages.map(page => page.id.split('/')[0]));
-	if (pageRoots.has('arquivo') || pageRoots.has('tag') || pageRoots.has('api')) {
+	if (pageRoots.has('autor') || pageRoots.has('arquivo') || pageRoots.has('tag') || pageRoots.has('api')) {
 		throw new Error('Static page conflicts with a reserved route');
 	}
 	for (const { id } of categories) {
@@ -60,10 +60,6 @@ export async function getEditorial() {
 }
 
 export type Post = Awaited<ReturnType<typeof getEditorial>>['posts'][number];
-
-export function currentPosts(posts: Post[], category: string) {
-	return posts.filter(post => !post.archived && post.category.id === category);
-}
 
 export async function getVisiblePages(): Promise<CollectionEntry<'pages'>[]> {
 	const entries = await getCollection('pages', ({ data }) => isPreviewBuild || !data.draft);

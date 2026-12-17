@@ -20,17 +20,18 @@ const title = index ? `${heading} — página ${index + 1}` : heading;
 const archive = page.path === '/arquivo/';
 ---
 
-<Layout title={`${title} | Nacional Futebol Clube`} description={description || `Publicações do Nacional Futebol Clube — ${title}`}>
+<Layout feed={page.feed} title={`${title} | Nacional Futebol Clube`} description={description || `Publicações do Nacional Futebol Clube — ${title}`}>
 	<main id="main-content" class="page-main news-archive" tabindex="-1">
 		<div class="news-archive__layout">
 			<section class="news-archive__feed" aria-labelledby="news-archive-title">
 				<Breadcrumbs parents={page.parents} current={page.label} />
 				<h1 id="news-archive-title">{heading}</h1>
 				{description && <p>{description}</p>}
-				{directory && !archive && <a href="/arquivo/">Arquivo completo</a>}
+				{page.taxonomy && <p>{page.count === 1 ? '1 publicação' : `${page.count} publicações`}</p>}
+				{page.feed && <p><a href="/arquivo/">Arquivo completo</a> · <a href={page.feed}>Assinar RSS</a></p>}
 				{articles.length > 0 && (
 					<div class="news-feed">
-						{articles.map(article => <NewsFeedItem article={article} />)}
+						{articles.map(article => <NewsFeedItem article={article} showCategory={page.taxonomy} />)}
 					</div>
 				)}
 				{!articles.length && (

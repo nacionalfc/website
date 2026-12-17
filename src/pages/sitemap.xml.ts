@@ -3,8 +3,7 @@ import { classificationSeasons } from '../lib/classification';
 import type { APIRoute } from 'astro';
 import { getEditorial, getVisiblePages } from '../lib/editorial';
 
-const escapeXml = (value: string): string =>
-	value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+import { escapeXml } from '../lib/distribution';
 
 export const GET: APIRoute = async ({ site }) => {
 	if (!site) {

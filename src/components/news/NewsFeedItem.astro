@@ -3,6 +3,7 @@ import { formatEditorialDate, type Post } from '../../lib/editorial';
 
 interface Props {
 	article: Post;
+	showCategory?: boolean;
 }
 
 const { article } = Astro.props;
@@ -21,7 +22,7 @@ const articlePath = article.path;
 		</a>
 	)}
 	<div class="news-feed-item__content">
-		{article.archived && <a href={`/${article.category.id}/`}>{article.category.data.name}</a>}
+		{(Astro.props.showCategory || article.archived) && <a href={`/${article.category.id}/`}>{article.category.data.name}</a>}
 		<h2 class="news-feed-item__title"><a href={articlePath}>{article.data.title}</a></h2>
 		<time class="news-feed-item__date" datetime={article.data.publishedAt}>
 			{formatEditorialDate(article.data.publishedAt)}

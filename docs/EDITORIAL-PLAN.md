@@ -1,6 +1,6 @@
 # Nacional FC editorial Posts implementation plan
 
-**Status** Phase 1 accepted. Phase 2A committed. Phase 2B in review on `feature/editorial-archives`. Phase 3 remains planned.
+**Status** Phases 1 and 2 merged into dev. Phase 3 in review on `feature/editorial-enhancements`.
 
 Use Astro content collections, Markdown, Pages CMS and static generation. Keep the existing Páginas workflow. Follow [Architecture](ARCHITECTURE.md), [Data model](DATA-MODEL.md) and [Design system](DESIGN-SYSTEM.md). The decisions below guide the migration from the current flat news collection.
 
@@ -55,6 +55,11 @@ Create `feature/editorial-enhancements` from updated `dev` after Phase 2 accepta
 - Generate category RSS feeds at `/{category}/feed.xml`, article and breadcrumb JSON-LD, author archives and enhanced taxonomy views.
 - Extend reusable editorial sections. Evaluate static search and a specialised Memória presentation using the same Posts and taxonomy model. Coordinate future transfers with the [Memória plan](MEMORIA-PLAN.md).
 - Defer scheduling, sticky posts and advanced editorial workflows until separately approved.
+
+### Phase 3 decisions
+
+- Defer static search while category, author and date navigation cover the small collection. When volume warrants it, pilot a post-build index of published article bodies only. Check Portuguese accents, duplicate results, mobile payload and draft exclusion before adding a search dependency.
+- Use the existing Posts model for newly written Memória features. A dedicated category view can group them by historical subject tags while retaining publication dates and original permalinks. Keep the homepage scoped to Notícias. Preserve the separate research and transfer process for recovered documents, undated material and historical football records. No transfer or new category is authorised by this evaluation.
 
 ## Acceptance and release for every phase
 

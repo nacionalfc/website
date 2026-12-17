@@ -12,6 +12,7 @@ interface Props {
 	openGraphType?: 'website' | 'article';
 	image?: string;
 	imageAlt?: string;
+	feed?: string;
 }
 
 const {
@@ -38,6 +39,7 @@ const socialImageUrl = image ? new URL(image, siteUrl).href : undefined;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
+		{Astro.props.feed && <link rel="alternate" type="application/rss+xml" title={title} href={Astro.props.feed} />}
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/png" href="/images/favicon.png" />
 		<link rel="sitemap" href="/sitemap.xml" />

@@ -40,6 +40,12 @@ For posts, optional `thumbnailImage` selects a 4:3 archive crop of the featured 
 - At the first build on or after the publication anniversary, exclude the Post from current feeds. Use February 28 for leap-day anniversaries. Keep files, article URLs and sitemap entries stable.
 - The global directory at `/arquivo/` and category directories link to year and month archives, including recent and older Posts. Tag archives at `/tag/<slug>/` cover all visible dates. Skip empty periods and tags. Listings use ten entries per page and append `pagina/2/` onwards.
 
+### Editorial distribution
+
+- Each category exposes `/<category>/feed.xml` with the latest 20 published summaries across all ages. Drafts are excluded even in preview. An empty category keeps a stable feed. Timed entries use UTC RSS dates. Legacy calendar dates use Dublin Core dates to avoid inventing times.
+- Byline links point to `/autor/<id>/`. Author and tag archives are generated only for visible entries, list all ages and include counts and optional descriptions. Articles use Article JSON-LD with ASCOM as an organisation and other authors as people. BreadcrumbList follows the visible trail.
+- Reusable PostSection accepts a source of `category` (default), `tag` or `author`, a slug, title and optional limit (default three). All three select current Posts and link to the corresponding archive.
+
 ### Pages (fixed site pages)
 Initial schema decisions:
 - `title` — required string; the filename-derived slug is canonical.

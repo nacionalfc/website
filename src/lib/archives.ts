@@ -13,6 +13,8 @@ interface Listing extends ArchiveLink {
 	parents: ArchiveLink[];
 	articles: Post[];
 	description?: string;
+	feed?: string;
+	taxonomy?: boolean;
 	directory?: (Period & { months: Period[] })[];
 }
 
@@ -44,35 +46,40 @@ export function archivePages({ categories, posts }: Awaited<ReturnType<typeof ge
 		const root = { label: data.name, path: `/${id}/` };
 		const all = posts.filter(post => post.category.id === id);
 		listings.push({
-			...root, parents: [], description: data.description,
+			...root, parents: [], feed: root.path + 'feed.xml', description: data.description,
 			articles: all.filter(post => !post.archived), directory: periods(root, all),
 		});
 	}
-	const tagged = new Map<string, Listing>();
+	const groups = new Map<string, Listing>();
 	for (const post of posts) {
-		for (const tag of post.tags) {
-			let listing = tagged.get(tag.id);
+		const terms = [
+			{ term: post.author, prefix: 'autor', label: 'Publicações de ' },
+			...post.tags.map(term => ({ term, prefix: 'tag', label: 'Tag: ' })),
+		];
+		for (const { term, prefix, label } of terms) {
+			const path = `/${prefix}/${term.id}/`;
+			let listing = groups.get(path);
 			if (!listing) {
 				listing = {
-					path: `/tag/${tag.id}/`, label: `Tag: ${tag.data.name}`,
-					description: tag.data.description, parents: [archive], articles: [],
+					path, label: label + term.data.name, taxonomy: true,
+					description: term.data.description, parents: [archive], articles: [],
 				};
-				tagged.set(tag.id, listing);
+				groups.set(path, listing);
 			}
 			listing.articles.push(post);
 		}
 	}
-	listings.push(...tagged.values());
+	listings.push(...groups.values());
 
 	return listings.flatMap(({ articles, ...listing }) => {
 		const total = Math.max(1, Math.ceil(articles.length / pageSize));
 		const links = Array.from({ length: total }, (_, index) =>
 			index ? `${listing.path}pagina/${index + 1}/` : listing.path);
 		const context = listing.parents.map(parent => parent.label);
-		const heading = listing.path.startsWith('/tag/') ? listing.label
+		const heading = listing.taxonomy ? listing.label
 			: [listing.label, ...context.reverse()].join(' — ');
 		return links.map((path, index) => ({
-			...listing, path, heading, links, index,
+			...listing, path, heading, links, index, count: articles.length,
 			articles: articles.slice(index * pageSize, (index + 1) * pageSize),
 		}));
 	});

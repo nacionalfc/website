@@ -45,3 +45,13 @@ export function sidebarContent({ posts, categories }: Editorial, pages: ArchiveP
 
 export type SidebarContent = ReturnType<typeof sidebarContent>;
 export type ArticleNavigation = ReturnType<typeof articleNavigation>;
+
+export function postSection(posts: Post[], source: 'category' | 'author' | 'tag', slug: string, limit: number) {
+	const prefix = { category: '/', author: '/autor/', tag: '/tag/' }[source];
+	const articles = posts.filter(post => {
+		if (post.archived) return false;
+		if (source === 'tag') return post.tags.some(tag => tag.id === slug);
+		return post[source].id === slug;
+	});
+	return { path: prefix + slug + '/', articles: articles.slice(0, limit) };
+}
